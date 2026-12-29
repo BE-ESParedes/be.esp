@@ -1426,7 +1426,7 @@ function construirIndice(C) {
   };
   (C.noticias || []).forEach(n => põe('Notícia', n.titulo, n.data, n.url || 'participar.html'));
   agendaPorVir().forEach(a => põe('Agenda', a.titulo, [a.dia, a.mes, a.ano].filter(Boolean).join(' '), a.url || 'participar.html#calendario'));
-  (C.projetos || []).forEach(p => põe('Projeto', p.nome, p.descricao, 'participar.html#projetos'));
+  publicados('projetos').filter(p => p.estado !== 'arquivo').forEach(p => põe('Projeto', p.nome, p.descricao, 'participar.html#projetos'));
   publicados('iniciativasNacionais').filter(i => dentroDoPrazo(i))
     .forEach(i => põe('Iniciativa', i.nome, [i.publico, i.prazo].filter(temTexto).join(' · '), i.url));
   (C.exposicoes || []).forEach(e => põe('Exposição', e.titulo, e.periodo, 'participar.html#exposicoes'));

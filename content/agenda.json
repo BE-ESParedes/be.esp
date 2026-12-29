@@ -26,22 +26,6 @@
       "url": ""
     },
     {
-      "dia": "09",
-      "mes": "Dez",
-      "ano": "2026",
-      "titulo": "Vozes da Família · primeiro desafio de leitura em família",
-      "local": "Em casa, com a família",
-      "url": ""
-    },
-    {
-      "dia": "28",
-      "mes": "Jan",
-      "ano": "2027",
-      "titulo": "Vozes da Família · primeiro encontro",
-      "local": "Alunos e famílias",
-      "url": "participar.html#projeto-palavras"
-    },
-    {
       "dia": "02",
       "mes": "Fev",
       "ano": "2027",
@@ -77,12 +61,12 @@
       "ate": "2027-03-18"
     },
     {
-      "dia": "15",
+      "dia": "18",
       "mes": "Mar",
       "ano": "2027",
-      "titulo": "Vozes da Família · segundo desafio",
-      "local": "Alunos e famílias",
-      "url": "participar.html#projeto-palavras"
+      "titulo": "Primavera a Ler · final concelhia",
+      "local": "Alunos escolhidos na fase de escola",
+      "url": "participar.html#concursos"
     },
     {
       "dia": "19",
@@ -93,27 +77,11 @@
       "url": "participar.html#projeto-palavras"
     },
     {
-      "dia": "22",
-      "mes": "Abr",
-      "ano": "2027",
-      "titulo": "Vozes da Família · segundo encontro e terceiro desafio",
-      "local": "Alunos e famílias",
-      "url": "participar.html#projeto-palavras"
-    },
-    {
       "dia": "23",
       "mes": "Abr",
       "ano": "2027",
       "titulo": "Roteiro literário 4",
       "local": "Comunidade escolar",
-      "url": "participar.html#projeto-palavras"
-    },
-    {
-      "dia": "09",
-      "mes": "Jun",
-      "ano": "2027",
-      "titulo": "Vozes da Família · encontro de fecho",
-      "local": "Alunos e famílias",
       "url": "participar.html#projeto-palavras"
     }
   ]

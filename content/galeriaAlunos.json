@@ -24,11 +24,11 @@
     {
       "faixa": "Podcasts",
       "icone": "microfone",
-      "nota": "Leituras Partilhadas em Família e gravações do Clube de Leitura.",
+      "nota": "Leituras e conversas sobre livros, gravadas pelos alunos.",
       "itens": [
         {
           "titulo": "Título do episódio",
-          "turma": "Clube de Leitura",
+          "turma": "10.º A",
           "ano": "2026/2027",
           "imagem": "",
           "alt": "",

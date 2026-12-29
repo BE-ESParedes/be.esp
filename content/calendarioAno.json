@@ -99,26 +99,14 @@
     {
       "mes": "Janeiro",
       "ano": "2027",
-      "lema": "Leituras partilhadas",
-      "icone": "microfone",
-      "texto": "Primeiro encontro de «Vozes da Família», a 28 de janeiro. O 9.º ano começa a preparar as Partilhas Literárias.",
+      "lema": "Preparar as partilhas",
+      "icone": "livro",
+      "texto": "O 9.º ano começa a preparar as Partilhas Literárias, que apresenta em março.",
       "atividades": [
-        {
-          "nome": "Palavras em Ação · Vozes da Família · encontro a 28 de janeiro",
-          "dominio": "B",
-          "publico": "Alunos e famílias",
-          "tema": "leitura"
-        },
         {
           "nome": "Partilhas Literárias do 9.º ano · preparação",
           "dominio": "C",
           "publico": "Turmas do 9.º ano",
-          "tema": "leitura"
-        },
-        {
-          "nome": "Clube de Leitura do Secundário",
-          "dominio": "B",
-          "publico": "Alunos do secundário",
           "tema": "leitura"
         }
       ]
@@ -141,12 +129,6 @@
           "dominio": "B",
           "publico": "Comunidade escolar",
           "tema": "leitura"
-        },
-        {
-          "nome": "Clube de Leitura do Secundário",
-          "dominio": "B",
-          "publico": "Alunos do secundário",
-          "tema": "leitura"
         }
       ]
     },
@@ -155,7 +137,7 @@
       "ano": "2027",
       "lema": "Semana da Leitura",
       "icone": "livro",
-      "texto": "De 8 a 19 de março, a Semana (Concelhia) da Leitura: as Partilhas Literárias do 9.º ano, o concurso de leitura do concelho e um encontro do Clube de Leitura aberto à comunidade.",
+      "texto": "De 8 a 19 de março, a Semana (Concelhia) da Leitura, com as Partilhas Literárias do 9.º ano. A 18 de março, a final concelhia do Primavera a Ler.",
       "atividades": [
         {
           "nome": "Semana (Concelhia) da Leitura, 8 a 19 de março",
@@ -170,15 +152,9 @@
           "tema": "leitura"
         },
         {
-          "nome": "Concurso de leitura do concelho",
+          "nome": "Primavera a Ler · final concelhia, a 18 de março",
           "dominio": "C",
           "publico": "Alunos do 3.º ciclo e do secundário",
-          "tema": "leitura"
-        },
-        {
-          "nome": "Palavras em Ação · Vozes da Família · desafio 2, a 15 de março",
-          "dominio": "B",
-          "publico": "Alunos e famílias",
           "tema": "leitura"
         },
         {
@@ -192,26 +168,14 @@
     {
       "mes": "Abril",
       "ano": "2027",
-      "lema": "Ouvir os leitores",
-      "icone": "microfone",
-      "texto": "Segundo encontro de «Vozes da Família», a 22 de abril, com o lançamento do último desafio, e o quarto roteiro literário pela escola.",
+      "lema": "Roteiros pela escola",
+      "icone": "livro",
+      "texto": "O quarto roteiro literário abre a 23 de abril, Dia Mundial do Livro.",
       "atividades": [
-        {
-          "nome": "Palavras em Ação · Vozes da Família · encontro e desafio 3, a 22 de abril",
-          "dominio": "B",
-          "publico": "Alunos e famílias",
-          "tema": "leitura"
-        },
         {
           "nome": "Palavras em Ação · Roteiro literário 4, a partir de 23 de abril",
           "dominio": "B",
           "publico": "Comunidade escolar",
-          "tema": "leitura"
-        },
-        {
-          "nome": "Clube de Leitura do Secundário",
-          "dominio": "B",
-          "publico": "Alunos do secundário",
           "tema": "leitura"
         }
       ]
@@ -219,16 +183,10 @@
     {
       "mes": "Maio",
       "ano": "2027",
-      "lema": "Clube de Leitura",
-      "icone": "estrela",
-      "texto": "Último encontro do Clube de Leitura do Secundário, com a entrega dos certificados.",
+      "lema": "Roteiros pela escola",
+      "icone": "livro",
+      "texto": "O quarto roteiro literário continua pelos espaços da escola.",
       "atividades": [
-        {
-          "nome": "Clube de Leitura do Secundário · último encontro e certificados",
-          "dominio": "B",
-          "publico": "Alunos do secundário",
-          "tema": "leitura"
-        },
         {
           "nome": "Palavras em Ação · Roteiro literário 4",
           "dominio": "B",
@@ -242,14 +200,8 @@
       "ano": "2027",
       "lema": "Balanço",
       "icone": "estrela",
-      "texto": "Encontro de fecho de «Vozes da Família», a 9 de junho, newsletter do 3.º período e balanço do ano.",
+      "texto": "Newsletter do 3.º período e balanço do ano.",
       "atividades": [
-        {
-          "nome": "Palavras em Ação · Vozes da Família · encontro de fecho, a 9 de junho",
-          "dominio": "B",
-          "publico": "Alunos e famílias",
-          "tema": "leitura"
-        },
         {
           "nome": "Comunicação digital · newsletter do 3.º período",
           "dominio": "D",

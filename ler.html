@@ -57,7 +57,7 @@
 /* ═══ CABEÇALHO DE SECÇÃO: o verbo ═══
    Cada formato abre com um ícone grande e um verbo — ler, ouvir, ver.
    É o que torna a hierarquia legível antes de se ler uma única linha. */
-.cfam{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3)}
+.cfam{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--e-3)}
 .cfam-c{display:flex;flex-direction:column;align-items:flex-start;background:var(--branco);
   border:1px solid var(--linha);border-radius:var(--r-cartao);padding:var(--e-4)}
 .cfam-c h3{font-size:var(--t-corpo);font-weight:800;margin:0 0 var(--e-2);color:var(--tinta)}
@@ -270,7 +270,7 @@
     </div>
   </section>
 
-  <!-- ═══ LER EM FAMÍLIA ═══ Entrou a 29/12/2026, ligada às «Vozes da Família». -->
+  <!-- ═══ LER EM FAMÍLIA ═══ Entrou a 29/12/2026. -->
   <section class="csec de-areia para-menta" data-amb id="familia" aria-labelledby="t-fam">
     <div class="cwrap">
       <div class="cverbo"><span class="cv-ico" data-ico="pessoas"></span>
@@ -279,10 +279,6 @@
             em casa: basta um livro emprestado e alguém com quem falar dele.</p></div>
       </div>
       <div class="cfam">
-        <div class="cfam-c"><h3>Vozes da Família</h3>
-          <p>Desafios de leitura partilhada em casa, gravados em podcast. Fazem parte do projeto
-            «Palavras em Ação».</p>
-          <a class="cbt linha peq" href="participar.html#projeto-palavras">Conhecer o projeto</a></div>
         <div class="cfam-c"><h3>Um livro para os dois</h3>
           <p>Os livros que o teu ano lê nas aulas de Português servem bem para começar. Os
             encarregados de educação podem requisitar dois documentos por 15 dias.</p>
@@ -414,6 +410,6 @@ window.renderPagina = function(){
   });
 };
 </script>
-<script src="motor.js?v=95904c60"></script>
+<script src="motor.js?v=7e4f1e38"></script>
 </body>
 </html>

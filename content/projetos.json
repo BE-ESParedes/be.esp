@@ -2,7 +2,7 @@
   "projetos": [
     {
       "nome": "Palavras em Ação · Ler com a Biblioteca",
-      "descricao": "Projeto financiado pela Rede de Bibliotecas Escolares, no programa «Leituras… com a biblioteca», selecionado entre dezasseis candidaturas a nível nacional. Três ações: sequências de leitura orientada no 8.º ano, roteiros literários pela escola e leituras partilhadas em família com o podcast «Vozes da Família». No secundário, um clube de leitura aberto.",
+      "descricao": "Projeto financiado pela Rede de Bibliotecas Escolares, no programa «Leituras… com a biblioteca», selecionado entre dezasseis candidaturas a nível nacional. Este ano, sequências de leitura orientada no 8.º ano e roteiros literários pela escola.",
       "estado": "ativo",
       "imagem": "imagens/projetos/leituras-com-a-biblioteca.jpg",
       "alt": "Jovem a ler sentada num cadeirão junto a uma janela, numa biblioteca",
@@ -13,7 +13,7 @@
     {
       "nome": "Clube de Leitura do Secundário",
       "descricao": "Clube aberto aos alunos do secundário, com as obras do secundário compradas pelo projeto Palavras em Ação. As datas dos encontros estão por marcar.",
-      "estado": "ativo",
+      "estado": "arquivo",
       "imagem": "imagens/projetos/cartaz-clube-leitura-secundario.jpg",
       "alt": "Cartaz provisório do projeto «Clube de Leitura do Secundário», com o nome e a descrição do projeto sobre fundo escuro e o logótipo da Biblioteca Escolar",
       "icone": "livro"
@@ -28,11 +28,12 @@
     },
     {
       "nome": "Primavera a Ler",
-      "descricao": "Concurso de leitura das bibliotecas escolares do concelho com a Biblioteca Municipal de Paredes, na Semana (Concelhia) da Leitura.",
+      "descricao": "A 3.ª edição tem um modelo novo: cada aluno apresenta um livro à sua escolha em três minutos, de memória. Depois da fase de escola, a final concelhia é a 18 de março de 2027, na Festa da Flor, com a Biblioteca Municipal de Paredes.",
       "estado": "ativo",
       "imagem": "imagens/projetos/primavera-a-ler.jpg",
       "alt": "Cartaz do concurso Primavera a Ler, com livros abertos entre flores",
-      "icone": "estrela"
+      "icone": "estrela",
+      "url": "participar.html#concursos"
     },
     {
       "nome": "Partilhas Literárias",
