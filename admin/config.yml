@@ -76,6 +76,7 @@ collections:
               - { name: estadoAoVivo, label: Mostrar o estado da Biblioteca, widget: boolean, required: false, default: false, hint: 'Em vez dos botões, mostra se está aberta ou fechada agora e as regras da sala. Use num cartaz só.' }
               - { name: logotipo, label: A imagem é um logótipo, widget: boolean, required: false, default: false, hint: 'Assenta a imagem inteira no fundo da página, sem a cortar numa caixa.' }
               - { name: marcaDagua, label: Imagem esbatida ao fundo, widget: boolean, required: false, default: false }
+              - { name: projetoDoAno, label: É o projeto do ano, widget: boolean, required: false, default: false, hint: 'Junta ao cartaz a linha «A seguir», tirada do calendário do ano.' }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int, hint: 'Número. Menor aparece primeiro.' }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
@@ -98,6 +99,26 @@ collections:
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
+
+      - name: missoes
+        label: O que te traz cá? (atalhos do Início)
+        file: content/missoes.json
+        icon: target
+        fields:
+          - name: missoes
+            hint: 'Os quatro atalhos logo abaixo da entrada. Cada um diz uma necessidade, nas palavras de quem chega, e leva a uma página do site.'
+            label: Atalhos
+            widget: list
+            label_singular: atalho
+            summary: '{{fields.rotulo}}'
+            fields:
+              - { name: rotulo, label: O atalho, widget: string, hint: 'Na primeira pessoa. Ex.: Quero um livro.' }
+              - { name: texto, label: Explicação, widget: string }
+              - { name: icone, label: Ícone, widget: select, options: [livro, ficheiro, calendario, camara, monitor, maos, lupa, alvo, estrela, globo, local, auscultador, pessoas] }
+              - { name: url, label: Para onde leva, widget: string }
+
+              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atalhos, public_folder: imagens/atalhos, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
+              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: livrosSemana
         label: Livros da semana (Início e Encontrar)
@@ -234,6 +255,43 @@ collections:
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int, hint: 'Número. Menor aparece primeiro; em branco vai para o fim.' }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho], hint: 'Em rascunho fica escrito mas não aparece no site.' }
 
+      - name: estantesTematicas
+        label: Obras do teu ano e Paredes e a região
+        file: content/estantesTematicas.json
+        icon: collections_bookmark
+        fields:
+          - name: estantesTematicas
+            hint: 'Só entram títulos que existem na Biblioteca. Copie a cota do catálogo tal como lá está.'
+            label: Estantes
+            widget: list
+            label_singular: estante
+            summary: '{{fields.nome}}'
+            fields:
+              - { name: nome, label: Nome, widget: string, required: true, hint: 'Ex.: 7.º ano' }
+              - { name: grupo, label: Onde aparece, widget: select, required: true, options: [{ label: Obras do teu ano, value: ano }, { label: Paredes e a região, value: regiao }] }
+              - { name: nota, label: Nota, widget: text, required: false }
+              - name: livros
+                label: Livros
+                widget: list
+                label_singular: livro
+                summary: '{{fields.titulo}} · {{fields.cota}}'
+                fields:
+                  - { name: titulo, label: Título, widget: string, required: true }
+                  - { name: autor, label: Autor, widget: string, required: false }
+                  - { name: cota, label: Cota, widget: string, required: false }
+              - name: ligacoes
+                label: Ligações (só em Paredes e a região)
+                widget: list
+                required: false
+                label_singular: ligação
+                summary: '{{fields.titulo}}'
+                fields:
+                  - { name: titulo, label: Nome, widget: string, required: true }
+                  - { name: descricao, label: Para que serve, widget: string, required: false }
+                  - { name: url, label: Endereço, widget: string, required: true }
+              - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
+              - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
+
       - name: prateleiraExemplo
         label: A prateleira do exemplo
         file: content/prateleiraExemplo.json
@@ -258,7 +316,7 @@ collections:
   - name: aprender
     label: '3 · Aprender'
     icon: school
-    description: 'Apoio ao estudo e à pesquisa: disciplinas, guiões, percursos e fontes.'
+    description: 'Apoio ao estudo e à pesquisa: percursos, disciplinas, cidadania e a área de docentes.'
     format: json
     files:
 
@@ -298,7 +356,7 @@ collections:
         file: content/disciplinas.json
         fields:
           - name: disciplinas
-            hint: 'Os recursos por disciplina. Cada disciplina tem áreas (Leituras, Fontes, Dados…) e, dentro delas, os recursos. O formulário estava desatualizado: editava campos que a página já não lê.'
+            hint: 'Três a cinco recursos por disciplina. Cada ligação abre a página que interessa, diz para que anos serve e, se for o caso, que está noutra língua ou pede registo.'
             label: Disciplinas
             widget: list
             label_singular: disciplina
@@ -306,34 +364,17 @@ collections:
             fields:
               - { name: nome, label: Disciplina, widget: string, required: true }
               - { name: icone, label: Ícone, widget: select, required: false, options: [livro, lupa, ficheiro, camara, monitor, maos, alvo, estrela, globo, balao, cerebro, calendario] }
-              - name: areas
-                label: Áreas
-                widget: list
-                required: false
-                label_singular: área
-                summary: '{{fields.nome}}'
-                hint: 'Os agrupamentos que aparecem dentro da disciplina. Ex.: Leituras, Fontes, Dados e estatística.'
-                fields:
-                  - { name: nome, label: Nome da área, widget: string, required: true }
-                  - name: itens
-                    label: Recursos desta área
-                    widget: list
-                    required: false
-                    label_singular: recurso
-                    summary: '{{fields.titulo}}'
-                    fields:
-                      - { name: titulo, label: Título, widget: string, required: true }
-                      - { name: url, label: Endereço, widget: string, required: false }
               - name: recursos
-                label: Recursos (lista completa, com imagem)
+                label: Recursos
                 widget: list
                 required: false
                 label_singular: recurso
                 summary: '{{fields.titulo}} · {{fields.area}}'
-                hint: 'A mesma lista, em plano, com a imagem de cada recurso. O título e a área têm de coincidir com os de cima.'
                 fields:
                   - { name: titulo, label: Título, widget: string, required: true }
-                  - { name: area, label: Área a que pertence, widget: string, required: false }
+                  - { name: area, label: Etiqueta, widget: string, required: false, hint: 'Ex.: Gramática, Mapas, Simulações.' }
+                  - { name: nivel, label: Para quem, widget: string, required: false, hint: 'Ex.: 3.º ciclo; Secundário; 7.º ao 12.º ano; Docentes.' }
+                  - { name: descricao, label: Para que serve, widget: text, required: false, hint: 'Uma frase.' }
                   - { name: url, label: Endereço, widget: string, required: false }
                   - { name: imagem, label: Logótipo ou imagem, widget: image, required: false, media_folder: /imagens/logos, public_folder: imagens/logos, hint: 'Exportar até 300 KB.' }
                   - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
@@ -342,19 +383,49 @@ collections:
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
+      - name: cidadania
+        label: Cidadania e Desenvolvimento
+        file: content/cidadania.json
+        icon: flag
+        fields:
+          - name: cidadania
+            hint: 'As oito dimensões da Estratégia Nacional de Educação para a Cidadania de 2025.'
+            label: Dimensões
+            widget: list
+            label_singular: dimensão
+            summary: '{{fields.nome}}'
+            fields:
+              - { name: nome, label: Dimensão, widget: string, required: true }
+              - { name: grupo, label: Quando se trabalha, widget: select, required: true, options: [{ label: Em todos os anos, value: todos }, { label: Em alguns anos de cada ciclo, value: ciclo }] }
+              - { name: icone, label: Ícone, widget: select, required: false, options: [maos, bandeira, globo, alvo, estrela, escudo, pessoas, microfone] }
+              - { name: texto, label: O que é, widget: text, required: false, hint: 'Uma frase.' }
+              - name: recursos
+                label: Por onde começar
+                widget: list
+                required: false
+                label_singular: recurso
+                summary: '{{fields.titulo}}'
+                fields:
+                  - { name: titulo, label: Nome, widget: string, required: true }
+                  - { name: url, label: Endereço, widget: string, required: true }
+              - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
+              - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
+
       - name: guioes
-        label: Guiões e métodos de estudo
+        label: Referenciais e programas (docentes)
         file: content/guioes.json
         fields:
           - name: guioes
-            label: Guiões
+            hint: 'As duas faixas que aparecem por baixo dos pedidos, na área de docentes de Aprender.'
+            label: Referenciais e programas
             widget: list
-            label_singular: guião
+            label_singular: recurso
             summary: '{{fields.titulo}}'
             fields:
               - { name: titulo, label: Título, widget: string }
+              - { name: grupo, label: Faixa, widget: select, required: false, default: referenciais, options: [{ label: Referenciais e recursos, value: referenciais }, { label: Programas a que uma turma se pode juntar, value: programas }] }
               - { name: descricao, label: Descrição, widget: text, required: false }
-              - { name: url, label: Ligação (PDF do OneDrive), widget: string, required: false }
+              - { name: url, label: Ligação, widget: string, required: false }
               - { name: fonte, label: Fonte, widget: string, required: false, hint: 'Quem publica. Ex.: Rede de Bibliotecas Escolares.' }
               - { name: nivel, label: Etiqueta, widget: string, required: false, hint: 'Ex.: Referencial oficial, Guião, Recursos selecionados.' }
               - name: icone
@@ -365,6 +436,8 @@ collections:
 
               - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/guioes, public_folder: imagens/guioes, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
+              - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
+              - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
       - name: percursos
         label: Percursos «hoje quero…»
@@ -449,44 +522,12 @@ collections:
               - { name: icone, label: Ícone, widget: select, required: false, options: [maos, livro, calendario, alvo, estrela, lupa, ficheiro, monitor, camara, globo, ligacao] }
               - { name: acao, label: Texto do botão, widget: string, required: false, hint: 'Ex.: Propor uma sessão' }
               - { name: campoLink, label: Que formulário usa, widget: select, required: false, options: ['', linkArticulacao, linkSalaAula, linkMarcacao, linkSugestao, linkFormulario], hint: 'O endereço vem de «Informação geral». Deixe vazio se usar a Ligação direta abaixo.' }
-              - { name: url, label: Ligação direta, widget: string, required: false, hint: 'Só se o destino não for um formulário. Ex.: #guioes' }
+              - { name: url, label: Ligação direta, widget: string, required: false, hint: 'Só se o destino não for um formulário. Ex.: #objetivos' }
               - { name: assunto, label: Assunto do correio, widget: string, required: false, hint: 'Preenche o assunto quando não houver formulário.' }
               - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/apoio, public_folder: imagens/apoio, hint: 'Exportar até 300 KB.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
-
-      - name: ligacoesUteis
-        label: Ligações úteis
-        file: content/ligacoesUteis.json
-        fields:
-          - name: ligacoesUteis
-            label: Ligações
-            widget: list
-            label_singular: ligação
-            summary: '{{fields.grupo}} — {{fields.nome}}'
-            fields:
-              - name: grupo
-                label: Grupo
-                widget: select
-                # Têm de ser exatamente os cinco grupos que a página Aprender desenha
-                # (GRUPOS, em aprender.html). Um grupo que não esteja lá não aparece no
-                # site. «Cidadania» saiu a 20/10/2026 por isso, e entrou «Aprender
-                # digitalmente», que já estava em uso em quatro ligações.
-                options: [Ler, Investigar, Escrever, Criar, Aprender digitalmente]
-              - { name: nome, label: Nome, widget: string }
-              - { name: url, label: Ligação, widget: string, required: false }
-              - { name: para, label: Para que serve, widget: text, required: false, hint: 'Uma frase, que aparece por baixo do nome.' }
-              - name: acesso
-                label: Tipo de acesso
-                widget: select
-                options:
-                  - { label: 'Livre', value: livre }
-                  - { label: 'Com registo', value: registo }
-                  - { label: 'Só na escola', value: escola }
-
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/sites, public_folder: imagens/sites, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: explica
         label: A Biblioteca explica
@@ -532,7 +573,7 @@ collections:
         file: content/semana.json
         fields:
           - name: semana
-            hint: 'Quatro escolhas da equipa, uma por formato. Aparecem na página Ler e no Início. São referências, não cópias.'
+            hint: 'Quatro escolhas da equipa, uma por formato. Aparecem as quatro na página Ler e as duas primeiras no Início. São referências, não cópias.'
             label: A descoberta da semana
             widget: object
             fields:
@@ -602,18 +643,18 @@ collections:
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
       - name: plataformas
-        label: Plataformas de leitura (Ler e Aprender)
+        label: Plataformas de leitura (Ler)
         file: content/plataformas.json
         fields:
           - name: plataformas
-            hint: 'Os sítios onde se lê, ouve e vê, agrupados nos cinco separadores da página Ler. São plataformas, não obras: uma obra envelhece e um endereço morre, uma plataforma dura.'
+            hint: 'Os sítios onde se lê, ouve e vê, agrupados nos três separadores da página Ler. São plataformas, não obras: uma obra envelhece e um endereço morre, uma plataforma dura.'
             label: Plataformas
             widget: list
             label_singular: plataforma
             summary: '{{fields.nome}} ({{fields.grupo}})'
             fields:
               - { name: nome, label: Nome, widget: string, required: true }
-              - { name: grupo, label: Separador, widget: select, required: true, options: [{ label: 'Ler no ecrã', value: ler }, { label: Ouvir, value: ouvir }, { label: Escutar, value: escutar }, { label: Ver, value: ver }, { label: Aceder, value: aceder }] }
+              - { name: grupo, label: Separador, widget: select, required: true, options: [{ label: 'Ler no ecrã', value: ler }, { label: Ouvir, value: ouvir }, { label: Noutra língua, value: linguas }] }
               - { name: descricao, label: Descrição, widget: text, required: false, hint: 'Uma ou duas frases. O que lá está e para que serve.' }
               - { name: meta, label: Condições de acesso, widget: string, required: false, hint: 'Separe por · . O PRIMEIRO pedaço vira a etiqueta do cartão, porque é o que decide se a pessoa pode usar aquilo; o resto fica em letra pequena. Ex.: Acesso livre · Sem registo · ePub, Kindle, HTML' }
               - { name: url, label: Endereço, widget: string, required: true, hint: 'Confirme que abre antes de gravar. Um endereço morto é pior do que nenhum.' }
@@ -951,6 +992,8 @@ collections:
                   - { label: 'Ativo', value: ativo }
                   - { label: 'Concluído', value: concluido }
                   - { label: 'Arquivo', value: arquivo }
+              - { name: url, label: Ligação, widget: string, required: false }
+              - { name: projetoDoAno, label: É o projeto do ano, widget: boolean, required: false, default: false, hint: 'Tem caixa própria no topo de Participar e não se repete na lista.' }
               - { name: imagem, label: Imagem, widget: image, required: false, media_folder: /imagens/projetos, public_folder: imagens/projetos, hint: 'Opcional. Exportar até 300 KB.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
               - name: icone
@@ -959,16 +1002,37 @@ collections:
                 required: false
                 options: [livro, estrela, calendario, balao, monitor, pasta, maos, bandeira, microfone, camara, alvo]
 
+      - name: concursos
+        label: Concursos do concelho e da escola
+        file: content/concursos.json
+        icon: award
+        fields:
+          - name: concursos
+            label: Concursos
+            widget: list
+            label_singular: Concurso
+            summary: '{{fields.nome}} · {{fields.estado}}'
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: estado, label: Estado, widget: select, options: ['aberto', 'em breve', 'terminado'] }
+              - { name: quando, label: Quando, widget: string }
+              - { name: quem, label: Para quem, widget: string }
+              - { name: texto, label: Descrição, widget: text }
+              - { name: ate, label: Último dia, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false, hint: 'Depois deste dia o cartão sai do site sozinho.' }
+              - { name: url, label: Ligação, widget: string, required: false }
+              - { name: imagem, label: Imagem, widget: image, required: false }
+              - { name: alt, label: Descrição da imagem, widget: string, required: false }
+
       - name: iniciativasNacionais
-        label: Iniciativas nacionais (Participar e Início)
+        label: Iniciativas de fora (Participar)
         file: content/iniciativasNacionais.json
         fields:
           - name: iniciativasNacionais
-            hint: Rever no início de cada ano letivo.
+            hint: 'Só o que serve o 3.º ciclo ou o secundário e tem inscrição ou data este ano. Rever no início de cada ano letivo. Os programas para docentes estão em Aprender, em «Referenciais e programas».'
             label: Iniciativas
             widget: list
             label_singular: iniciativa
-            summary: '{{fields.nome}} — {{fields.estado}}'
+            summary: '{{fields.nome}} · {{fields.prazo}}'
             fields:
               - { name: nome, label: Nome, widget: string }
               - name: area
@@ -978,14 +1042,10 @@ collections:
                 # exceto a primeira, não eram usadas por nenhuma ficha.
                 options: ['Leitura e escrita', 'Media e informação', 'Artes, cultura e efemérides', 'Ciência e outras literacias', 'Cidadania e participação']
               - { name: descricao, label: Descrição, widget: text }
-              - name: estado
-                label: Estado
-                widget: select
-                options:
-                  - { label: 'Participamos', value: participamos }
-                  - { label: 'Já participámos', value: 'já participámos' }
-                  - { label: 'Aberta a inscrições', value: 'aberta a inscrições' }
-                  - { label: 'Arquivo', value: arquivo }
+              - { name: publico, label: Para quem, widget: string, required: false, hint: 'Ex.: 3.º ciclo e secundário.' }
+              - { name: prazo, label: Prazo ou data, widget: string, required: false, hint: 'Como se lê no cartão. Ex.: Até 24 de março.' }
+              - { name: ate, label: Último dia, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false, hint: 'Depois deste dia a iniciativa sai do site sozinha.' }
+              - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho], hint: 'Em rascunho fica escrita mas não aparece no site.' }
               - { name: url, label: Ligação oficial, widget: string, required: false }
               - { name: imagem, label: Imagem, widget: image, required: false, media_folder: /imagens/projetos, public_folder: imagens/projetos, hint: 'Opcional. Exportar até 300 KB.' }
               - name: icone
@@ -1122,6 +1182,7 @@ collections:
             label_singular: pergunta
             summary: '{{fields.pergunta}}'
             fields:
+              - { name: id, label: Identificador, widget: string, required: false, hint: 'Só para ligar diretamente a esta resposta: conhecer.html#agenda-faq=familias. Não mudar «familias»: é usado no Início.' }
               - { name: pergunta, label: Pergunta, widget: string }
               - { name: resposta, label: Resposta, widget: text }
 
@@ -1177,7 +1238,7 @@ collections:
               - { name: nome, label: Nome, widget: string }
               - { name: url, label: Ligação, widget: string, required: false }
               - { name: descricao, label: Descrição, widget: text, required: false }
-              - { name: grupo, label: Grupo, widget: string, required: false, hint: 'Ex.: Projetos. Agrupa os cartões na página.' }
+              - { name: grupo, label: Grupo, widget: string, required: false, hint: 'Clubes, Projetos ou Parceiros. Agrupa os cartões na página.' }
               - { name: imagem, label: Imagem, widget: image, required: false, media_folder: /imagens/projetos, public_folder: imagens/projetos, hint: 'Opcional. Exportar até 300 KB.' }
               - name: icone
                 label: Ícone
@@ -1219,6 +1280,7 @@ collections:
                   - { name: nome, label: Nome, widget: string, hint: 'Ex.: Interrupção letiva do Natal' }
                   - { name: inicio, label: Primeiro dia fechado, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false }
                   - { name: fim, label: Último dia fechado, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false }
+              - { name: ligacoesVerificadas, label: Última verificação das ligações, widget: string, required: false, hint: 'Ex.: 29 de dezembro de 2026. Aparece em Aprender e em Ler. Verificar em setembro e em fevereiro.' }
               - { name: localizacao, label: Localização, widget: string }
               - { name: lugares, label: Lugares, widget: string }
               - { name: codigoRBE, label: Código RBE, widget: string }
@@ -1301,25 +1363,6 @@ collections:
     format: json
     files:
 
-      - name: missoes
-        label: 'Quero… (cartões de missão)'
-        file: content/missoes.json
-        icon: target
-        fields:
-          - name: missoes
-            label: Missões
-            widget: list
-            label_singular: Missão
-            summary: '{{fields.rotulo}}'
-            fields:
-              - { name: rotulo, label: 'Quero…', widget: string, hint: 'Comece por um verbo: encontrar, fazer, participar.' }
-              - { name: texto, label: Explicação, widget: string }
-              - { name: icone, label: Ícone, widget: select, options: [livro, ficheiro, calendario, camara, monitor, maos, lupa, alvo, estrela, globo, local, auscultador] }
-              - { name: url, label: Para onde leva, widget: string }
-
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atalhos, public_folder: imagens/atalhos, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
-
       - name: ferramentas
         label: Ferramentas
         file: content/ferramentas.json
@@ -1342,26 +1385,6 @@ collections:
 
               - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/ferramentas, public_folder: imagens/ferramentas, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
-
-      - name: concursos
-        label: Concursos
-        file: content/concursos.json
-        icon: award
-        fields:
-          - name: concursos
-            label: Concursos
-            widget: list
-            label_singular: Concurso
-            summary: '{{fields.nome}} · {{fields.estado}}'
-            fields:
-              - { name: nome, label: Nome, widget: string }
-              - { name: estado, label: Estado, widget: select, options: ['aberto', 'em breve', 'terminado'] }
-              - { name: quando, label: Quando, widget: string }
-              - { name: quem, label: Para quem, widget: string }
-              - { name: texto, label: Descrição, widget: text }
-              - { name: url, label: Ligação, widget: string, required: false }
-              - { name: imagem, label: Imagem, widget: image, required: false }
-              - { name: alt, label: Descrição da imagem, widget: string, required: false }
 
       - name: passosCatalogo
         label: 'Catálogo · Cinco passos do tutorial'

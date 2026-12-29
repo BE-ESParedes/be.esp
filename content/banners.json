@@ -1,6 +1,27 @@
 {
   "banners": [
     {
+      "imagem": "imagens/banners/encontro-escritor.jpg",
+      "alt": "Sessão do projeto na Biblioteca, com a assistência sentada de frente para quem fala",
+      "tag": "Projeto financiado pela RBE",
+      "titulo": "Palavras em <em>Ação</em> · Ler com a Biblioteca",
+      "texto": "O nosso projeto do ano: leitura orientada no 8.º ano, roteiros literários pela escola, leituras em família e um clube de leitura no secundário.",
+      "botoes": [
+        {
+          "rotulo": "Conhecer o projeto",
+          "url": "participar.html#projeto-palavras"
+        }
+      ],
+      "faixa": false,
+      "lado": "esquerda",
+      "estadoAoVivo": false,
+      "logotipo": false,
+      "marcaDagua": false,
+      "ordem": null,
+      "estado": "publicado",
+      "projetoDoAno": true
+    },
+    {
       "imagem": "imagens/banners/biblioteca-aberta.jpg",
       "alt": "Alunos em trabalho de grupo à volta de uma mesa da Biblioteca, com as estantes em fundo",
       "tag": "Ano letivo 2026/2027",
@@ -53,26 +74,6 @@
       ],
       "faixa": false,
       "lado": "direita",
-      "estadoAoVivo": false,
-      "logotipo": false,
-      "marcaDagua": false,
-      "ordem": null,
-      "estado": "publicado"
-    },
-    {
-      "imagem": "imagens/banners/encontro-escritor.jpg",
-      "alt": "Sessão do projeto na Biblioteca, com a assistência sentada de frente para quem fala",
-      "tag": "Projeto financiado pela RBE",
-      "titulo": "Palavras em <em>Ação</em> · Ler com a Biblioteca",
-      "texto": "",
-      "botoes": [
-        {
-          "rotulo": "Conhecer o projeto",
-          "url": "participar.html#projeto-palavras"
-        }
-      ],
-      "faixa": false,
-      "lado": "esquerda",
       "estadoAoVivo": false,
       "logotipo": false,
       "marcaDagua": false,

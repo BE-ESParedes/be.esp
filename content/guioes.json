@@ -2,83 +2,135 @@
   "guioes": [
     {
       "titulo": "Aprender com a Biblioteca Escolar",
+      "grupo": "referenciais",
       "fonte": "Rede de Bibliotecas Escolares",
       "icone": "cerebro",
       "nivel": "Referencial oficial",
-      "descricao": "O referencial de aprendizagens associadas à biblioteca escolar: leitura, pesquisa, avaliação de fontes e produção, por ano de escolaridade.",
+      "descricao": "O referencial de leitura, media e informação, com atividades por ano de escolaridade.",
       "url": "https://rbe.mec.pt/np4/AprendercBE.html",
       "imagem": "imagens/logos/aprender-com-a-biblioteca-escolar.png",
       "alt": "Logótipo de Aprender com a Biblioteca Escolar"
     },
     {
-      "titulo": "Portal MILD",
-      "fonte": "Rede de Bibliotecas Escolares",
-      "icone": "monitor",
-      "nivel": "Para os 14 aos 18",
-      "descricao": "Manual de Instruções para a Literacia Digital: pesquisar, avaliar, criar e partilhar com critério.",
-      "url": "https://mild.rbe.mec.pt",
-      "imagem": "imagens/logos/o-mild.png",
-      "alt": "Logótipo de Portal MILD"
-    },
-    {
       "titulo": "Biblioteca Escolar Digital",
+      "grupo": "referenciais",
       "fonte": "Rede de Bibliotecas Escolares",
       "icone": "livro",
       "nivel": "Recursos selecionados",
-      "descricao": "Recursos digitais escolhidos e organizados pela RBE para o trabalho em sala de aula e para o estudo autónomo.",
+      "descricao": "Tutoriais, guiões e recursos organizados para a sala de aula.",
       "url": "https://www.rbe.mec.pt/np4/bed.html",
       "imagem": "imagens/logos/recursos-selecionados-bed.png",
       "alt": "Logótipo de Biblioteca Escolar Digital"
     },
     {
-      "titulo": "APA Style",
-      "fonte": "American Psychological Association",
-      "icone": "balao",
-      "nivel": "Norma internacional",
-      "descricao": "A fonte oficial das normas APA, com exemplos de todos os tipos de referência. Em inglês; o essencial em português está no percurso «Aprender a citar».",
-      "url": "https://apastyle.apa.org/",
-      "imagem": "imagens/logos/apa-style-logo.png",
-      "alt": "Logótipo de APA Style"
-    },
-    {
-      "titulo": "Ciberdúvidas da Língua Portuguesa",
-      "fonte": "ISCTE",
-      "icone": "balao",
-      "nivel": "Consulta rápida",
-      "descricao": "Respostas fundamentadas a dúvidas de gramática, ortografia e uso da língua. Serve para escrever melhor o trabalho.",
-      "url": "https://ciberduvidas.iscte-iul.pt",
-      "imagem": "imagens/logos/ciberduvidas-iscte-iul.png",
-      "alt": "Logótipo de Ciberdúvidas da Língua Portuguesa"
-    },
-    {
-      "titulo": "IAVE · provas e critérios",
-      "fonte": "Instituto de Avaliação Educativa",
-      "icone": "ficheiro",
-      "nivel": "Preparação para exames",
-      "descricao": "Provas de anos anteriores, critérios de classificação e informações-prova. A melhor forma de te testares a sério.",
-      "url": "https://iave.pt",
-      "imagem": "imagens/logos/iave-logo-background.jpg",
-      "alt": "Logótipo de IAVE"
-    },
-    {
-      "titulo": "Guia para trabalhos escritos",
+      "titulo": "MILD",
+      "grupo": "referenciais",
       "fonte": "Rede de Bibliotecas Escolares",
-      "icone": "ficheiro",
-      "nivel": "Guião",
-      "descricao": "Como se organiza um trabalho escrito do princípio ao fim: estrutura, citações, bibliografia e apresentação.",
-      "url": "https://www.rbe.mec.pt/np4/4948.html",
-      "imagem": "imagens/logos/como-fazer-um-trabalho.jpg",
-      "alt": "Logótipo de Guia para trabalhos escritos"
+      "icone": "monitor",
+      "nivel": "Literacia digital",
+      "descricao": "Manual de instruções para a literacia digital, em nove áreas, incluindo a inteligência artificial.",
+      "url": "https://www.rbe.mec.pt/np4/mild.html",
+      "imagem": "imagens/logos/o-mild.png",
+      "alt": "Logótipo de MILD"
     },
     {
-      "titulo": "Guião para validar sítios web",
+      "titulo": "LEME",
+      "grupo": "referenciais",
+      "fonte": "Literacia mediática",
+      "icone": "balao",
+      "nivel": "Media",
+      "descricao": "Recursos nacionais de literacia mediática para trabalhar com as turmas.",
+      "url": "https://leme.gov.pt/",
+      "imagem": "",
+      "alt": ""
+    },
+    {
+      "titulo": "Estratégia Nacional de Educação para a Cidadania",
+      "grupo": "referenciais",
+      "fonte": "Direção-Geral da Educação",
+      "icone": "ficheiro",
+      "nivel": "Documento oficial",
+      "descricao": "O texto de 2025, com as oito dimensões e os anos em que são obrigatórias. Em PDF.",
+      "url": "https://www.dge.mec.pt/sites/default/files/Curriculo/enec_2025.pdf",
+      "imagem": "",
+      "alt": ""
+    },
+    {
+      "titulo": "Plano Nacional de Leitura",
+      "grupo": "programas",
+      "fonte": "PNL2027",
+      "icone": "livro",
+      "nivel": "Leitura",
+      "descricao": "Listas de livros recomendados, projetos e apoios às escolas.",
+      "url": "https://pnl2027.gov.pt",
+      "imagem": "imagens/logos/pnl2027.png",
+      "alt": "Logótipo de Plano Nacional de Leitura"
+    },
+    {
+      "titulo": "Plano Nacional das Artes",
+      "grupo": "programas",
+      "fonte": "PNA",
+      "icone": "estrela",
+      "nivel": "Artes e património",
+      "descricao": "Recursos e projetos para levar as artes ao currículo.",
+      "url": "https://www.pna.gov.pt",
+      "imagem": "imagens/logos/plano-nacional-das-artes.png",
+      "alt": "Logótipo de Plano Nacional das Artes"
+    },
+    {
+      "titulo": "Plano Nacional de Cinema",
+      "grupo": "programas",
+      "fonte": "PNC",
+      "icone": "monitor",
+      "nivel": "Cinema",
+      "descricao": "Literacia fílmica nas escolas. Enquadra o Cinema na Biblioteca.",
+      "url": "https://pnc.gov.pt",
+      "imagem": "",
+      "alt": ""
+    },
+    {
+      "titulo": "Newton gostava de ler!",
+      "grupo": "programas",
+      "fonte": "Rede de Bibliotecas Escolares",
+      "icone": "cerebro",
+      "nivel": "Leitura e ciência",
+      "descricao": "Atividades experimentais que partem de um livro.",
+      "url": "https://www.rbe.mec.pt/np4/NewtonGostavadeLer.html",
+      "imagem": "",
+      "alt": ""
+    },
+    {
+      "titulo": "LIDERA",
+      "grupo": "programas",
       "fonte": "Rede de Bibliotecas Escolares",
       "icone": "lupa",
-      "nivel": "Guião",
-      "descricao": "Uma grelha para decidir se uma página serve para um trabalho: quem escreveu, quando, com que intenção e o que dizem as outras fontes.",
-      "url": "https://www.rbe.mec.pt/np4/3252.html",
-      "imagem": "imagens/logos/avaliacao-de-paginas-de-internet.jpg",
-      "alt": "Logótipo de Guião para validar sítios web"
+      "nivel": "Leitura de jornalismo",
+      "descricao": "Oficinas de literacia mediática e leitura crítica de conteúdos jornalísticos.",
+      "url": "https://www.rbe.mec.pt/np4/lidera.html",
+      "imagem": "",
+      "alt": ""
+    },
+    {
+      "titulo": "Plano Nacional de Formação Financeira",
+      "grupo": "programas",
+      "fonte": "Rede de Bibliotecas Escolares",
+      "icone": "alvo",
+      "nivel": "Literacia financeira",
+      "descricao": "Materiais e o concurso Todos Contam.",
+      "url": "https://www.rbe.mec.pt/np4/Plano-Nacional-Literacia-Financeira.html",
+      "imagem": "",
+      "alt": ""
+    },
+    {
+      "titulo": "PÚBLICO na Escola",
+      "grupo": "programas",
+      "fonte": "PÚBLICO",
+      "icone": "ficheiro",
+      "nivel": "Jornal escolar",
+      "descricao": "Apoio a quem faz ou quer fazer um jornal na escola.",
+      "url": "https://www.publico.pt/publico-na-escola",
+      "imagem": "",
+      "alt": ""
     }
   ]
 }

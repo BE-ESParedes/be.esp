@@ -1,0 +1,465 @@
+{
+  "estantesTematicas": [
+    {
+      "nome": "7.º ano",
+      "grupo": "ano",
+      "nota": "No 7.º ano leem-se duas narrativas, um texto dramático e, no mínimo, nove poemas de oito autores.",
+      "livros": [
+        {
+          "titulo": "O cavaleiro da Dinamarca",
+          "autor": "Sophia de Mello Breyner Andresen",
+          "cota": "82-93 AND/CAV"
+        },
+        {
+          "titulo": "Leandro, rei da Helíria",
+          "autor": "Alice Vieira",
+          "cota": "82-93 VIE/LEA"
+        },
+        {
+          "titulo": "História de uma gaivota e do gato que a ensinou a voar",
+          "autor": "Luis Sepúlveda",
+          "cota": "82-93 SEP/HIS"
+        },
+        {
+          "titulo": "A ilha do tesouro",
+          "autor": "Robert Louis Stevenson",
+          "cota": "82-93 STE/ILH"
+        },
+        {
+          "titulo": "Sexta-feira ou a vida selvagem",
+          "autor": "Michel Tournier",
+          "cota": "82-93 TOU/SEX"
+        },
+        {
+          "titulo": "A pirata",
+          "autor": "Luísa Costa Gomes",
+          "cota": "821-3 GOM/PIR"
+        },
+        {
+          "titulo": "Dentes de rato",
+          "autor": "Agustina Bessa-Luís",
+          "cota": "82-93 LUÍ/DEN"
+        },
+        {
+          "titulo": "À beira do lago dos encantos",
+          "autor": "Maria Alberta Menéres",
+          "cota": "82-93 MEN/ÀBE"
+        },
+        {
+          "titulo": "Bichos",
+          "autor": "Miguel Torga",
+          "cota": "821-3 TOR/BIC"
+        },
+        {
+          "titulo": "Aldeia nova",
+          "autor": "Manuel da Fonseca",
+          "cota": "821-3 FON/ALD"
+        },
+        {
+          "titulo": "Lendas e narrativas",
+          "autor": "Alexandre Herculano",
+          "cota": "821-3 HER/LEN"
+        },
+        {
+          "titulo": "Os meus amores",
+          "autor": "Trindade Coelho",
+          "cota": "821-3 COE/MEU"
+        },
+        {
+          "titulo": "Uma mão cheia de nada, outra de coisa nenhuma",
+          "autor": "Irene Lisboa",
+          "cota": "82-93 LIS/MÃO"
+        }
+      ],
+      "ligacoes": [],
+      "ordem": 1,
+      "estado": "publicado"
+    },
+    {
+      "nome": "8.º ano",
+      "grupo": "ano",
+      "nota": "",
+      "livros": [
+        {
+          "titulo": "Mar me quer",
+          "autor": "Mia Couto",
+          "cota": "82-93 COU/MAR"
+        },
+        {
+          "titulo": "O gato malhado e a andorinha sinhá",
+          "autor": "Jorge Amado",
+          "cota": "82-93 AMA/GAT"
+        },
+        {
+          "titulo": "O Hobbit",
+          "autor": "J. R. R. Tolkien",
+          "cota": "82-3 TOL/HOB"
+        },
+        {
+          "titulo": "Diário de Anne Frank",
+          "autor": "Anne Frank",
+          "cota": "82-3 FRA/DIA"
+        },
+        {
+          "titulo": "O mundo em que vivi",
+          "autor": "Ilse Losa",
+          "cota": "82-93 LOS/MUN"
+        },
+        {
+          "titulo": "Aquilo que os olhos veem ou o Adamastor",
+          "autor": "Manuel António Pina",
+          "cota": "821-2 PIN/AQU"
+        },
+        {
+          "titulo": "Falar verdade a mentir",
+          "autor": "Almeida Garrett",
+          "cota": "821-2 GAR/FAL"
+        },
+        {
+          "titulo": "Histórias da terra e do mar",
+          "autor": "Sophia de Mello Breyner Andresen",
+          "cota": "821-3 AND/HIS"
+        },
+        {
+          "titulo": "A inaudita guerra da avenida Gago Coutinho",
+          "autor": "Mário de Carvalho",
+          "cota": "821-3 CAR/INA"
+        },
+        {
+          "titulo": "O último Grimm",
+          "autor": "Álvaro Magalhães",
+          "cota": "82-93 MAG/ULT"
+        },
+        {
+          "titulo": "Novos contos da montanha",
+          "autor": "Miguel Torga",
+          "cota": "821-3 TOR/NOV"
+        }
+      ],
+      "ligacoes": [],
+      "ordem": 2,
+      "estado": "publicado"
+    },
+    {
+      "nome": "9.º ano",
+      "grupo": "ano",
+      "nota": "",
+      "livros": [
+        {
+          "titulo": "Os Lusíadas",
+          "autor": "Luís de Camões",
+          "cota": "821-1 CAM/LUS"
+        },
+        {
+          "titulo": "Auto da Barca do Inferno",
+          "autor": "Gil Vicente",
+          "cota": "821-2 VIC/AUT"
+        },
+        {
+          "titulo": "Auto da Índia",
+          "autor": "Gil Vicente",
+          "cota": "821-2 VIC/AUT"
+        },
+        {
+          "titulo": "Maria Moisés",
+          "autor": "Camilo Castelo Branco",
+          "cota": "821-3 CAS/MAR"
+        },
+        {
+          "titulo": "O fantasma de Canterville",
+          "autor": "Oscar Wilde",
+          "cota": "82-3 WIL/FAN"
+        },
+        {
+          "titulo": "A pérola",
+          "autor": "John Steinbeck",
+          "cota": "82-3 STE/PÉR"
+        },
+        {
+          "titulo": "Aventuras de João sem medo",
+          "autor": "José Gomes Ferreira",
+          "cota": "821-3 FER/AVE"
+        },
+        {
+          "titulo": "Meu pé de laranja lima",
+          "autor": "José Mauro de Vasconcelos",
+          "cota": "821(81) VAS/MEU"
+        },
+        {
+          "titulo": "Civilização",
+          "autor": "Eça de Queirós",
+          "cota": "821-3 QUE/CIV"
+        },
+        {
+          "titulo": "Livro de crónicas",
+          "autor": "António Lobo Antunes",
+          "cota": "821-3 ANT/LIV"
+        },
+        {
+          "titulo": "Carta de Pêro Vaz de Caminha",
+          "autor": "Pêro Vaz de Caminha",
+          "cota": "821-9 CAM/CAR"
+        }
+      ],
+      "ligacoes": [],
+      "ordem": 3,
+      "estado": "publicado"
+    },
+    {
+      "nome": "10.º ano",
+      "grupo": "ano",
+      "nota": "",
+      "livros": [
+        {
+          "titulo": "Auto da Feira",
+          "autor": "Gil Vicente",
+          "cota": "821-2 VIC/AUT"
+        },
+        {
+          "titulo": "Crónica de D. João I",
+          "autor": "Fernão Lopes",
+          "cota": "94(469) LOP/CRÓ (v.1)"
+        },
+        {
+          "titulo": "Lírica",
+          "autor": "Luís de Camões",
+          "cota": "821-1 CAM/LÍR"
+        },
+        {
+          "titulo": "Os Lusíadas",
+          "autor": "Luís de Camões",
+          "cota": "821-1 CAM/LUS"
+        }
+      ],
+      "ligacoes": [],
+      "ordem": 4,
+      "estado": "publicado"
+    },
+    {
+      "nome": "11.º ano",
+      "grupo": "ano",
+      "nota": "",
+      "livros": [
+        {
+          "titulo": "Sermão de Santo António",
+          "autor": "Padre António Vieira",
+          "cota": "821-9 VIE/SER"
+        },
+        {
+          "titulo": "Frei Luís de Sousa",
+          "autor": "Almeida Garrett",
+          "cota": "821-2 GAR/FRE"
+        },
+        {
+          "titulo": "Viagens na minha terra",
+          "autor": "Almeida Garrett",
+          "cota": "821-3 GAR/VIA"
+        },
+        {
+          "titulo": "A abóbada",
+          "autor": "Alexandre Herculano",
+          "cota": "82-93 HER/ABO"
+        },
+        {
+          "titulo": "Amor de perdição",
+          "autor": "Camilo Castelo Branco",
+          "cota": "821-3 CAS/AMO"
+        },
+        {
+          "titulo": "Os Maias",
+          "autor": "Eça de Queirós",
+          "cota": "821-3 QUE/MAI"
+        },
+        {
+          "titulo": "A ilustre casa de Ramires",
+          "autor": "Eça de Queirós",
+          "cota": "821-3 QUE/ILU"
+        },
+        {
+          "titulo": "Sonetos completos",
+          "autor": "Antero de Quental",
+          "cota": "821-1 QUE/SON"
+        },
+        {
+          "titulo": "O livro de Cesário Verde",
+          "autor": "Cesário Verde",
+          "cota": "821-1 VER/LIV"
+        }
+      ],
+      "ligacoes": [],
+      "ordem": 5,
+      "estado": "publicado"
+    },
+    {
+      "nome": "12.º ano",
+      "grupo": "ano",
+      "nota": "",
+      "livros": [
+        {
+          "titulo": "Mensagem",
+          "autor": "Fernando Pessoa",
+          "cota": "821-1 PES/MEN"
+        },
+        {
+          "titulo": "Poemas de Alberto Caeiro",
+          "autor": "Fernando Pessoa",
+          "cota": "821-1 PES/OBR (v.3)"
+        },
+        {
+          "titulo": "Odes de Ricardo Reis",
+          "autor": "Fernando Pessoa",
+          "cota": "821-1 PES/OBR (v.4)"
+        },
+        {
+          "titulo": "Poesia de Álvaro de Campos",
+          "autor": "Fernando Pessoa",
+          "cota": "821-1 PES/POE"
+        },
+        {
+          "titulo": "O fogo e as cinzas",
+          "autor": "Manuel da Fonseca",
+          "cota": "821-3 FON/FOG"
+        },
+        {
+          "titulo": "Memorial do convento",
+          "autor": "José Saramago",
+          "cota": "821-3 SAR/MEM"
+        },
+        {
+          "titulo": "O ano da morte de Ricardo Reis",
+          "autor": "José Saramago",
+          "cota": "821-3 SAR/ANO"
+        }
+      ],
+      "ligacoes": [],
+      "ordem": 6,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Paredes e a região",
+      "grupo": "regiao",
+      "nota": "",
+      "livros": [
+        {
+          "titulo": "História do concelho de Paredes",
+          "autor": "Guiomar Macedo",
+          "cota": "908 PAREDES"
+        },
+        {
+          "titulo": "O rei de Paredes em banda desenhada",
+          "autor": "Textos de Ana Almeida",
+          "cota": "908 PAREDES"
+        },
+        {
+          "titulo": "José Guilherme Pacheco: rei de Paredes",
+          "autor": "A. C. de Sousa Maia",
+          "cota": "929 PACHECO, José Guilherme"
+        },
+        {
+          "titulo": "Monografia do concelho de Paredes",
+          "autor": "Manuel Ferreira Coelho",
+          "cota": "908 PAREDES (v.1 e v.2)"
+        },
+        {
+          "titulo": "Monografia de Paredes",
+          "autor": "José do Barreiro, 1922",
+          "cota": "908 PAREDES"
+        },
+        {
+          "titulo": "Paredes: a cidade e o concelho",
+          "autor": "",
+          "cota": "908 PAREDES"
+        },
+        {
+          "titulo": "Herança romana no concelho de Paredes",
+          "autor": "",
+          "cota": "908 PAREDES"
+        },
+        {
+          "titulo": "Respigadores",
+          "autor": "Câmara Municipal de Paredes, 2022",
+          "cota": "908 Paredes"
+        },
+        {
+          "titulo": "Rebordosa-Paredes",
+          "autor": "",
+          "cota": "908 PAREDES Rebordosa"
+        },
+        {
+          "titulo": "Villa Recaredi",
+          "autor": "",
+          "cota": "908 RECAREI"
+        },
+        {
+          "titulo": "Quintandona: as muitas vidas de uma aldeia",
+          "autor": "",
+          "cota": "908 QUINTANDONA"
+        },
+        {
+          "titulo": "Rota do Românico do Vale do Sousa: guia juvenil",
+          "autor": "",
+          "cota": "904 RR/GUI"
+        },
+        {
+          "titulo": "Rota do Românico: estórias com história",
+          "autor": "",
+          "cota": "904 RR/EST"
+        },
+        {
+          "titulo": "Rio, do património imaterial do Tâmega e Sousa",
+          "autor": "",
+          "cota": "904 RR/RIO"
+        },
+        {
+          "titulo": "Serra, do património imaterial do Tâmega e Sousa",
+          "autor": "",
+          "cota": "904 RR/SER"
+        },
+        {
+          "titulo": "Gastronomia, do património imaterial do Tâmega e Sousa",
+          "autor": "",
+          "cota": "904 RR/GAS"
+        },
+        {
+          "titulo": "Papel de Paredes",
+          "autor": "Revista da escola, n.os 2 a 11",
+          "cota": "05 ESP/PP"
+        },
+        {
+          "titulo": "Anuário 2010/2011",
+          "autor": "Escola Secundária de Paredes",
+          "cota": "05 ESP/ANU"
+        },
+        {
+          "titulo": "Timor e outros escritos",
+          "autor": "D. João Gomes Ferreira",
+          "cota": "929 FERREIRA, D.João Gomes"
+        }
+      ],
+      "ligacoes": [
+        {
+          "titulo": "Rota do Românico, os monumentos",
+          "descricao": "Mosteiros, igrejas e torres do Sousa, do Douro e do Tâmega.",
+          "url": "https://www.rotadoromanico.com/pt/monumentos/"
+        },
+        {
+          "titulo": "Parque das Serras do Porto",
+          "descricao": "Geologia, percursos e a mineração romana de ouro.",
+          "url": "https://serrasdoporto.pt/"
+        },
+        {
+          "titulo": "Paredes em números, na PORDATA",
+          "descricao": "Escolhe «Paredes» na lista de municípios.",
+          "url": "https://www.pordata.pt/municipios"
+        },
+        {
+          "titulo": "Câmara Municipal de Paredes",
+          "descricao": "Serviços, cultura e notícias do concelho.",
+          "url": "https://www.cm-paredes.pt/"
+        }
+      ],
+      "ordem": 7,
+      "estado": "publicado"
+    }
+  ]
+}

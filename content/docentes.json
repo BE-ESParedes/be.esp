@@ -63,11 +63,11 @@
     {
       "titulo": "Apoio à pesquisa para os alunos",
       "icone": "lupa",
-      "texto": "A equipa acompanha o aluno na pesquisa, na avaliação crítica das fontes e nas referências bibliográficas segundo a NP 405. Pode ser individual ou em pequeno grupo.",
+      "texto": "A equipa acompanha o aluno na pesquisa, na avaliação crítica das fontes e nas referências bibliográficas em APA, a norma que o site ensina. Pode ser individual ou em pequeno grupo.",
       "requisito": "Não precisa de marcação. Em dias de muita procura, a utilização dos computadores pode ser limitada a 50 minutos por utilizador.",
       "norma": "POP-REF-01",
-      "acao": "Ver os guiões de pesquisa",
-      "url": "#guioes",
+      "acao": "Ver os percursos dos alunos",
+      "url": "#objetivos",
       "ordem": 6,
       "estado": "publicado"
     }

@@ -3,662 +3,552 @@
     {
       "nome": "Português",
       "icone": "livro",
-      "areas": [
-        {
-          "nome": "Leituras",
-          "itens": [
-            {
-              "titulo": "PNL2027 · listas por ano",
-              "url": "https://pnl2027.gov.pt"
-            },
-            {
-              "titulo": "Sugestões de leitura da Biblioteca",
-              "url": "ler.html#livros"
-            }
-          ]
-        },
-        {
-          "nome": "Obras do programa",
-          "itens": [
-            {
-              "titulo": "Biblioteca Digital Camões",
-              "url": "https://www.instituto-camoes.pt/"
-            },
-            {
-              "titulo": "Project Gutenberg · domínio público",
-              "url": "https://www.gutenberg.org"
-            }
-          ]
-        },
-        {
-          "nome": "Gramática",
-          "itens": [
-            {
-              "titulo": "Ciberdúvidas da Língua Portuguesa",
-              "url": "https://ciberduvidas.iscte-iul.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Escrever",
-          "itens": [
-            {
-              "titulo": "Guia para trabalhos escritos",
-              "url": "https://www.rbe.mec.pt/np4/4948.html"
-            }
-          ]
-        },
-        {
-          "nome": "Exames",
-          "itens": [
-            {
-              "titulo": "IAVE · provas e critérios",
-              "url": "https://iave.pt"
-            }
-          ]
-        }
-      ],
       "recursos": [
-        {
-          "titulo": "PNL2027 · listas por ano",
-          "area": "Leituras",
-          "url": "https://pnl2027.gov.pt",
-          "imagem": "imagens/logos/pnl2027.png",
-          "alt": "Logótipo de PNL2027"
-        },
-        {
-          "titulo": "Sugestões de leitura da Biblioteca",
-          "area": "Leituras",
-          "url": "ler.html#livros",
-          "imagem": "imagens/logos/sugestoes-de-leitura-da-biblioteca.png",
-          "alt": "Logótipo de Sugestões de leitura da Biblioteca"
-        },
-        {
-          "titulo": "Biblioteca Digital Camões",
-          "area": "Obras do programa",
-          "url": "https://www.instituto-camoes.pt/",
-          "imagem": "imagens/logos/instituto-camoes.png",
-          "alt": "Logótipo de Biblioteca Digital Camões"
-        },
-        {
-          "titulo": "Project Gutenberg · domínio público",
-          "area": "Obras do programa",
-          "url": "https://www.gutenberg.org",
-          "imagem": "imagens/logos/projeto-gutenberg-capa.jpg",
-          "alt": "Project Gutenberg"
-        },
         {
           "titulo": "Ciberdúvidas da Língua Portuguesa",
           "area": "Gramática",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Respostas fundamentadas a dúvidas de gramática, ortografia e uso da língua.",
           "url": "https://ciberduvidas.iscte-iul.pt",
           "imagem": "imagens/logos/ciberduvidas-iscte-iul.png",
           "alt": "Logótipo de Ciberdúvidas da Língua Portuguesa"
         },
         {
-          "titulo": "Guia para trabalhos escritos",
+          "titulo": "Dicionário Priberam",
           "area": "Escrever",
-          "url": "https://www.rbe.mec.pt/np4/4948.html",
-          "imagem": "imagens/logos/como-fazer-um-trabalho.jpg",
-          "alt": "Logótipo de Guia para trabalhos escritos"
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Significados, sinónimos e conjugação de verbos.",
+          "url": "https://dicionario.priberam.org/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "IAVE · provas e critérios",
-          "area": "Exames",
-          "url": "https://iave.pt",
-          "imagem": "imagens/logos/iave-logo-background.jpg",
-          "alt": "Logótipo de IAVE"
-        }
-      ]
-    },
-    {
-      "nome": "História",
-      "icone": "globo",
-      "areas": [
-        {
-          "nome": "Fontes",
-          "itens": [
-            {
-              "titulo": "Arquivo Nacional Torre do Tombo",
-              "url": "https://digitarq.arquivos.pt"
-            },
-            {
-              "titulo": "Biblioteca Nacional Digital",
-              "url": "https://bndigital.bnportugal.gov.pt"
-            }
-          ]
+          "titulo": "Projecto Adamastor",
+          "area": "Obras",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Clássicos da literatura em português, em livro digital para descarregar.",
+          "url": "https://projectoadamastor.org/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "nome": "Património e museus",
-          "itens": [
-            {
-              "titulo": "Europeana",
-              "url": "https://www.europeana.eu"
-            }
-          ]
+          "titulo": "RTP Ensina",
+          "area": "Autores e obras",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Vídeos curtos sobre escritores e obras. Se a página pedir consentimento para publicidade, recusa.",
+          "url": "https://ensina.rtp.pt/",
+          "imagem": "imagens/logos/rtp-ensina.jpg",
+          "alt": "Logótipo de RTP Ensina"
         },
         {
-          "nome": "Investigação",
-          "itens": [
-            {
-              "titulo": "RCAAP · repositórios científicos",
-              "url": "https://www.rcaap.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Exames",
-          "itens": [
-            {
-              "titulo": "IAVE · provas e critérios",
-              "url": "https://iave.pt"
-            }
-          ]
+          "titulo": "Obras do teu ano",
+          "area": "Na Biblioteca",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Os livros das Aprendizagens Essenciais que temos na estante, com a cota.",
+          "url": "encontrar.html#obras",
+          "imagem": "",
+          "alt": ""
         }
       ],
+      "ordem": 1,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Português Língua Não Materna",
+      "icone": "balao",
       "recursos": [
         {
-          "titulo": "Arquivo Nacional Torre do Tombo",
-          "area": "Fontes",
-          "url": "https://digitarq.arquivos.pt",
-          "imagem": "imagens/logos/torre-do-tombo.png",
-          "alt": "Arquivo Nacional Torre do Tombo"
+          "titulo": "Português Mais Perto",
+          "area": "Aprender português",
+          "nivel": "Alunos recém-chegados",
+          "descricao": "Cursos e exercícios de português por níveis. Exige conta e tem partes pagas: fala connosco antes de te inscreveres.",
+          "url": "https://www.portuguesmaisperto.pt/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "Biblioteca Nacional Digital",
+          "titulo": "Materiais da RBE",
+          "area": "Aprender português",
+          "nivel": "Alunos e docentes",
+          "descricao": "Recursos para aprender e ensinar português como língua não materna.",
+          "url": "https://www.rbe.mec.pt/np4/1624.html",
+          "imagem": "",
+          "alt": ""
+        }
+      ],
+      "ordem": 2,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Inglês",
+      "icone": "balao",
+      "recursos": [
+        {
+          "titulo": "LearnEnglish Teens",
+          "area": "Praticar",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Leituras, vídeos e exercícios do British Council para adolescentes, por nível. Em inglês.",
+          "url": "https://learnenglishteens.britishcouncil.org/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "LibriVox",
+          "area": "Ouvir",
+          "nivel": "Secundário",
+          "descricao": "Audiolivros em domínio público, lidos por voluntários. A maior parte é em inglês.",
+          "url": "https://librivox.org/",
+          "imagem": "imagens/logos/logotipo-librivox.png",
+          "alt": "Logótipo de LibriVox"
+        },
+        {
+          "titulo": "Project Gutenberg",
+          "area": "Ler",
+          "nivel": "Secundário",
+          "descricao": "Clássicos da literatura inglesa e americana no texto original.",
+          "url": "https://www.gutenberg.org/",
+          "imagem": "imagens/logos/projeto-gutenberg.jpg",
+          "alt": "Logótipo de Project Gutenberg"
+        }
+      ],
+      "ordem": 3,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Francês",
+      "icone": "balao",
+      "recursos": [],
+      "ordem": 4,
+      "estado": "rascunho"
+    },
+    {
+      "nome": "Espanhol",
+      "icone": "balao",
+      "recursos": [
+        {
+          "titulo": "Lecturas paso a paso",
+          "area": "Ler",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Leituras do Centro Virtual Cervantes para quem aprende espanhol, com exercícios. Em espanhol.",
+          "url": "https://cvc.cervantes.es/aula/lecturas/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "Centro Virtual Cervantes",
+          "area": "Praticar",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Materiais do Instituto Cervantes para aprender e ensinar espanhol. Em espanhol.",
+          "url": "https://cvc.cervantes.es/ensenanza/",
+          "imagem": "",
+          "alt": ""
+        }
+      ],
+      "ordem": 5,
+      "estado": "publicado"
+    },
+    {
+      "nome": "História e História da Cultura e das Artes",
+      "icone": "globo",
+      "recursos": [
+        {
+          "titulo": "RTP Ensina",
+          "area": "Perceber",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Vídeos curtos sobre acontecimentos e personagens. Se a página pedir consentimento para publicidade, recusa.",
+          "url": "https://ensina.rtp.pt/",
+          "imagem": "imagens/logos/rtp-ensina.jpg",
+          "alt": "Logótipo de RTP Ensina"
+        },
+        {
+          "titulo": "Torre do Tombo, Digitarq",
           "area": "Fontes",
-          "url": "https://bndigital.bnportugal.gov.pt",
-          "imagem": "imagens/logos/biblioteca-nacional.png",
-          "alt": "Logótipo de Biblioteca Nacional Digital"
+          "nivel": "Secundário",
+          "descricao": "Documentos originais digitalizados do Arquivo Nacional.",
+          "url": "https://digitarq.arquivos.pt",
+          "imagem": "imagens/logos/torre-do-tombo.png",
+          "alt": "Logótipo de Torre do Tombo, Digitarq"
         },
         {
           "titulo": "Europeana",
-          "area": "Património e museus",
+          "area": "Imagens e documentos",
+          "nivel": "Secundário",
+          "descricao": "Património de museus, arquivos e bibliotecas da Europa, com a licença de cada imagem.",
           "url": "https://www.europeana.eu",
           "imagem": "imagens/logos/europeana.png",
           "alt": "Logótipo de Europeana"
         },
         {
-          "titulo": "RCAAP · repositórios científicos",
-          "area": "Investigação",
-          "url": "https://www.rcaap.pt",
-          "imagem": "imagens/logos/rcaap.jpg",
-          "alt": "RCAAP, repositórios científicos de acesso aberto"
+          "titulo": "Arquivo.pt",
+          "area": "Fontes",
+          "nivel": "Secundário",
+          "descricao": "Páginas portuguesas da internet guardadas desde os anos 90, para estudar o passado recente.",
+          "url": "https://arquivo.pt/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "IAVE · provas e critérios",
-          "area": "Exames",
-          "url": "https://iave.pt",
-          "imagem": "imagens/logos/iave-logo-background.jpg",
-          "alt": "Logótipo de IAVE"
+          "titulo": "RAIZ",
+          "area": "Museus",
+          "nivel": "Secundário",
+          "descricao": "As coleções dos museus e monumentos nacionais, com fotografia e ficha de cada peça.",
+          "url": "https://raiz.museusemonumentos.pt/",
+          "imagem": "",
+          "alt": ""
         }
-      ]
+      ],
+      "ordem": 6,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Artes Visuais e Geometria Descritiva",
+      "icone": "camara",
+      "recursos": [
+        {
+          "titulo": "Museu Nacional Soares dos Reis",
+          "area": "Museus",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Pintura, escultura e artes decorativas no Porto, a uma visita de estudo de distância.",
+          "url": "https://museusoaresdosreis.gov.pt/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "Museu Calouste Gulbenkian",
+          "area": "Museus",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "As coleções do museu, da Antiguidade à arte moderna portuguesa.",
+          "url": "https://gulbenkian.pt/museu/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "Google Arts & Culture",
+          "area": "Imagens",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Obras de museus de todo o mundo em alta resolução.",
+          "url": "https://artsandculture.google.com/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "GeoGebra",
+          "area": "Geometria",
+          "nivel": "Secundário",
+          "descricao": "Construções e projeções no espaço, para experimentar no ecrã.",
+          "url": "https://www.geogebra.org/?lang=pt-PT",
+          "imagem": "imagens/logos/geogebra.png",
+          "alt": "Logótipo de GeoGebra"
+        }
+      ],
+      "ordem": 7,
+      "estado": "publicado"
     },
     {
       "nome": "Filosofia",
       "icone": "cerebro",
-      "areas": [
-        {
-          "nome": "Textos",
-          "itens": [
-            {
-              "titulo": "Project Gutenberg · clássicos",
-              "url": "https://www.gutenberg.org"
-            }
-          ]
-        },
-        {
-          "nome": "Argumentação",
-          "itens": [
-            {
-              "titulo": "Guia para trabalhos escritos",
-              "url": "https://www.rbe.mec.pt/np4/4948.html"
-            }
-          ]
-        },
-        {
-          "nome": "Investigação",
-          "itens": [
-            {
-              "titulo": "RCAAP",
-              "url": "https://www.rcaap.pt"
-            }
-          ]
-        }
-      ],
       "recursos": [
         {
-          "titulo": "Project Gutenberg · clássicos",
+          "titulo": "Crítica na Rede",
           "area": "Textos",
-          "url": "https://www.gutenberg.org",
-          "imagem": "imagens/logos/projeto-gutenberg.jpg",
-          "alt": "Logótipo de Project Gutenberg"
+          "nivel": "Secundário",
+          "descricao": "Artigos e textos de introdução à filosofia, em português.",
+          "url": "https://criticanarede.com/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "Guia para trabalhos escritos",
-          "area": "Argumentação",
-          "url": "https://www.rbe.mec.pt/np4/4948.html",
-          "imagem": "imagens/logos/como-fazer-um-trabalho.jpg",
-          "alt": "Logótipo de Guia para trabalhos escritos"
-        },
-        {
-          "titulo": "RCAAP",
-          "area": "Investigação",
-          "url": "https://www.rcaap.pt",
-          "imagem": "imagens/logos/portal-rcaap.jpg",
-          "alt": "Logótipo de RCAAP"
+          "titulo": "Ensaio filosófico no ensino secundário",
+          "area": "Escrever",
+          "nivel": "Secundário",
+          "descricao": "O regulamento e o modelo do concurso, que servem também de guia para escrever um ensaio.",
+          "url": "https://www.rbe.mec.pt/np4/EnsaioFilosofico.html",
+          "imagem": "",
+          "alt": ""
         }
-      ]
+      ],
+      "ordem": 8,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Psicologia",
+      "icone": "cerebro",
+      "recursos": [
+        {
+          "titulo": "eu sinto.me",
+          "area": "Bem-estar",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Informação em português sobre saúde psicológica e bem-estar.",
+          "url": "https://eusinto.me/",
+          "imagem": "",
+          "alt": ""
+        }
+      ],
+      "ordem": 9,
+      "estado": "publicado"
     },
     {
       "nome": "Geografia",
       "icone": "globo",
-      "areas": [
-        {
-          "nome": "Dados e estatística",
-          "itens": [
-            {
-              "titulo": "INE · Instituto Nacional de Estatística",
-              "url": "https://www.ine.pt"
-            },
-            {
-              "titulo": "PORDATA",
-              "url": "https://www.pordata.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Mapas",
-          "itens": [
-            {
-              "titulo": "Direção-Geral do Território",
-              "url": "https://www.dgterritorio.gov.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Ambiente",
-          "itens": [
-            {
-              "titulo": "Agência Portuguesa do Ambiente",
-              "url": "https://apambiente.pt"
-            }
-          ]
-        }
-      ],
       "recursos": [
         {
-          "titulo": "INE · Instituto Nacional de Estatística",
-          "area": "Dados e estatística",
-          "url": "https://www.ine.pt",
-          "imagem": "imagens/logos/instituto-nacional-estatisticas.jpg",
-          "alt": "Logótipo de INE"
+          "titulo": "PORDATA Municípios",
+          "area": "Dados",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Escolhe «Paredes» na lista e compara o concelho com o resto do país.",
+          "url": "https://www.pordata.pt/municipios",
+          "imagem": "imagens/logos/pordata.jpg",
+          "alt": "Logótipo de PORDATA Municípios"
+        },
+        {
+          "titulo": "SNIG",
+          "area": "Mapas",
+          "nivel": "Secundário",
+          "descricao": "A informação geográfica oficial de Portugal, reunida num só sítio.",
+          "url": "https://snig.dgterritorio.gov.pt/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "IPMA",
+          "area": "Clima e sismos",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Previsão do tempo, clima e atividade sísmica.",
+          "url": "https://www.ipma.pt/pt/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "Parque das Serras do Porto",
+          "area": "Perto de nós",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "A paisagem protegida que inclui terras de Paredes: geologia, percursos e a mineração romana de ouro.",
+          "url": "https://serrasdoporto.pt/",
+          "imagem": "",
+          "alt": ""
+        }
+      ],
+      "ordem": 10,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Economia, Sociologia e Contabilidade",
+      "icone": "alvo",
+      "recursos": [
+        {
+          "titulo": "BPstat",
+          "area": "Dados",
+          "nivel": "Secundário",
+          "descricao": "As estatísticas do Banco de Portugal, com gráficos que se podem descarregar.",
+          "url": "https://bpstat.bportugal.pt/",
+          "imagem": "",
+          "alt": ""
         },
         {
           "titulo": "PORDATA",
-          "area": "Dados e estatística",
+          "area": "Dados",
+          "nivel": "Secundário",
+          "descricao": "Estatísticas sobre população, trabalho, rendimentos e educação em Portugal e na Europa.",
           "url": "https://www.pordata.pt",
           "imagem": "imagens/logos/pordata.jpg",
           "alt": "Logótipo de PORDATA"
         },
         {
-          "titulo": "Direção-Geral do Território",
-          "area": "Mapas",
-          "url": "https://www.dgterritorio.gov.pt",
-          "imagem": "imagens/logos/logodgt.png",
-          "alt": "Logótipo de Direção-Geral do Território"
-        },
-        {
-          "titulo": "Agência Portuguesa do Ambiente",
-          "area": "Ambiente",
-          "url": "https://apambiente.pt",
-          "imagem": "imagens/logos/agencia-portuguesa-ambiente.png",
-          "alt": "Agência Portuguesa do Ambiente"
-        }
-      ]
-    },
-    {
-      "nome": "Ciências",
-      "icone": "alvo",
-      "areas": [
-        {
-          "nome": "Simulações",
-          "itens": [
-            {
-              "titulo": "PhET · simulações interativas",
-              "url": "https://phet.colorado.edu/pt/"
-            }
-          ]
-        },
-        {
-          "nome": "Investigação",
-          "itens": [
-            {
-              "titulo": "RCAAP",
-              "url": "https://www.rcaap.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Divulgação",
-          "itens": [
-            {
-              "titulo": "Ciência Viva",
-              "url": "https://www.cienciaviva.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Exames",
-          "itens": [
-            {
-              "titulo": "IAVE · provas e critérios",
-              "url": "https://iave.pt"
-            }
-          ]
+          "titulo": "DECOJovem",
+          "area": "Consumo",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Educação para o consumo: sessões mensais em linha, com o professor.",
+          "url": "https://www.rbe.mec.pt/np4/DECOJovem.html",
+          "imagem": "",
+          "alt": ""
         }
       ],
+      "ordem": 11,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Ciências, Física e Química",
+      "icone": "lupa",
       "recursos": [
         {
-          "titulo": "PhET · simulações interativas",
+          "titulo": "PhET",
           "area": "Simulações",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Simulações para experimentar o que não cabe no laboratório.",
           "url": "https://phet.colorado.edu/pt/",
           "imagem": "imagens/logos/phet.png",
           "alt": "Logótipo de PhET"
         },
         {
-          "titulo": "RCAAP",
-          "area": "Investigação",
-          "url": "https://www.rcaap.pt",
-          "imagem": "imagens/logos/portal-rcaap.jpg",
-          "alt": "Logótipo de RCAAP"
-        },
-        {
           "titulo": "Ciência Viva",
           "area": "Divulgação",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Centros, atividades e divulgação científica em Portugal.",
           "url": "https://www.cienciaviva.pt",
           "imagem": "imagens/logos/ciencia-viva-ancct.png",
           "alt": "Logótipo de Ciência Viva"
         },
         {
-          "titulo": "IAVE · provas e critérios",
-          "area": "Exames",
-          "url": "https://iave.pt",
-          "imagem": "imagens/logos/iave-logo-background.jpg",
-          "alt": "Logótipo de IAVE"
+          "titulo": "CiVESP",
+          "area": "Na nossa escola",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "O Clube de Ciência Viva da Escola Secundária de Paredes.",
+          "url": "https://sites.google.com/view/civesp/in%C3%ADcio",
+          "imagem": "imagens/logos/civesp.jpg",
+          "alt": "Logótipo de CiVESP"
+        },
+        {
+          "titulo": "Casa das Ciências",
+          "area": "Para a aula",
+          "nivel": "Docentes",
+          "descricao": "Materiais para o ensino das ciências, em português.",
+          "url": "https://www.casadasciencias.org/",
+          "imagem": "",
+          "alt": ""
+        },
+        {
+          "titulo": "ESERO Portugal",
+          "area": "Para a aula",
+          "nivel": "Docentes",
+          "descricao": "O espaço como contexto para ensinar ciências e tecnologia.",
+          "url": "https://www.esero.pt/",
+          "imagem": "",
+          "alt": ""
         }
-      ]
+      ],
+      "ordem": 12,
+      "estado": "publicado"
     },
     {
       "nome": "Matemática",
       "icone": "alvo",
-      "areas": [
-        {
-          "nome": "Ferramentas",
-          "itens": [
-            {
-              "titulo": "GeoGebra",
-              "url": "https://www.geogebra.org/?lang=pt-PT"
-            }
-          ]
-        },
-        {
-          "nome": "Simulações",
-          "itens": [
-            {
-              "titulo": "PhET · matemática",
-              "url": "https://phet.colorado.edu/pt/simulations/filter?subjects=math"
-            }
-          ]
-        },
-        {
-          "nome": "Exames",
-          "itens": [
-            {
-              "titulo": "IAVE · provas e critérios",
-              "url": "https://iave.pt"
-            }
-          ]
-        }
-      ],
       "recursos": [
         {
           "titulo": "GeoGebra",
-          "area": "Ferramentas",
+          "area": "Ferramenta",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Gráficos, geometria e cálculo no mesmo ecrã.",
           "url": "https://www.geogebra.org/?lang=pt-PT",
           "imagem": "imagens/logos/geogebra.png",
           "alt": "Logótipo de GeoGebra"
         },
         {
-          "titulo": "PhET · matemática",
-          "area": "Simulações",
-          "url": "https://phet.colorado.edu/pt/simulations/filter?subjects=math",
-          "imagem": "imagens/logos/phet.png",
-          "alt": "Logótipo de PhET"
+          "titulo": "Khan Academy",
+          "area": "Praticar",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Explicações e exercícios por ano. Tem partes em português do Brasil.",
+          "url": "https://pt-pt.khanacademy.org/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "IAVE · provas e critérios",
-          "area": "Exames",
-          "url": "https://iave.pt",
-          "imagem": "imagens/logos/iave-logo-background.jpg",
-          "alt": "Logótipo de IAVE"
-        }
-      ]
-    },
-    {
-      "nome": "Línguas estrangeiras",
-      "icone": "balao",
-      "areas": [
-        {
-          "nome": "Leitura",
-          "itens": [
-            {
-              "titulo": "Project Gutenberg · outras línguas",
-              "url": "https://www.gutenberg.org"
-            }
-          ]
-        },
-        {
-          "nome": "Cultura",
-          "itens": [
-            {
-              "titulo": "Europeana",
-              "url": "https://www.europeana.eu"
-            }
-          ]
-        },
-        {
-          "nome": "Aprender português",
-          "itens": [
-            {
-              "titulo": "PT-PT · Learn European Portuguese",
-              "url": "https://www.learnptpt.com/index.html"
-            }
-          ]
+          "titulo": "Atractor",
+          "area": "Explorar",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Matemática interativa, feita em Portugal.",
+          "url": "https://www.atractor.pt/",
+          "imagem": "",
+          "alt": ""
         }
       ],
-      "recursos": [
-        {
-          "titulo": "Project Gutenberg · outras línguas",
-          "area": "Leitura",
-          "url": "https://www.gutenberg.org",
-          "imagem": "imagens/logos/projeto-gutenberg.jpg",
-          "alt": "Logótipo de Project Gutenberg"
-        },
-        {
-          "titulo": "Europeana",
-          "area": "Cultura",
-          "url": "https://www.europeana.eu",
-          "imagem": "imagens/logos/europeana.png",
-          "alt": "Logótipo de Europeana"
-        },
-        {
-          "titulo": "PT-PT · Learn European Portuguese",
-          "area": "Aprender português",
-          "url": "https://www.learnptpt.com/index.html",
-          "imagem": "imagens/logos/pt-pt.png",
-          "alt": "Logótipo de PT-PT"
-        }
-      ]
+      "ordem": 13,
+      "estado": "publicado"
     },
     {
-      "nome": "Cidadania e Desenvolvimento",
+      "nome": "Técnico Auxiliar de Saúde",
       "icone": "maos",
-      "areas": [
-        {
-          "nome": "Direitos",
-          "itens": [
-            {
-              "titulo": "CNPD · proteção de dados",
-              "url": "https://www.cnpd.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Literacia digital",
-          "itens": [
-            {
-              "titulo": "Portal MILD da RBE",
-              "url": "https://mild.rbe.mec.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Participação",
-          "itens": [
-            {
-              "titulo": "CiVESP",
-              "url": "conhecer.html#projetos-escola"
-            }
-          ]
-        }
-      ],
       "recursos": [
         {
-          "titulo": "CNPD · proteção de dados",
-          "area": "Direitos",
-          "url": "https://www.cnpd.pt",
-          "imagem": "imagens/logos/comissao-nacional-de-protecao-de-dados.png",
-          "alt": "Logótipo de CNPD"
+          "titulo": "SNS 24",
+          "area": "Informação de saúde",
+          "nivel": "Ensino profissional",
+          "descricao": "Temas de saúde explicados pelo Serviço Nacional de Saúde.",
+          "url": "https://www.sns24.gov.pt/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "Portal MILD da RBE",
-          "area": "Literacia digital",
-          "url": "https://mild.rbe.mec.pt",
-          "imagem": "imagens/logos/o-mild.png",
-          "alt": "Logótipo de Portal MILD da RBE"
+          "titulo": "Direção-Geral da Saúde",
+          "area": "Normas",
+          "nivel": "Ensino profissional",
+          "descricao": "Normas, orientações e programas nacionais de saúde.",
+          "url": "https://www.dgs.pt/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "CiVESP",
-          "area": "Participação",
-          "url": "conhecer.html#projetos-escola",
-          "imagem": "imagens/logos/civesp.jpg",
-          "alt": "Logótipo de CiVESP"
+          "titulo": "Catálogo Nacional de Qualificações",
+          "area": "O teu curso",
+          "nivel": "Ensino profissional",
+          "descricao": "O perfil da tua qualificação e as unidades de formação que a compõem.",
+          "url": "https://catalogo.snq.gov.pt/",
+          "imagem": "",
+          "alt": ""
         }
-      ]
+      ],
+      "ordem": 14,
+      "estado": "publicado"
     },
     {
-      "nome": "Tecnologias",
+      "nome": "TIC e segurança digital",
       "icone": "monitor",
-      "areas": [
-        {
-          "nome": "Criar",
-          "itens": [
-            {
-              "titulo": "Plano Nacional das Artes",
-              "url": "https://pna.gov.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Literacia digital",
-          "itens": [
-            {
-              "titulo": "Portal MILD da RBE",
-              "url": "https://mild.rbe.mec.pt"
-            }
-          ]
-        },
-        {
-          "nome": "Direitos de autor",
-          "itens": [
-            {
-              "titulo": "Guião para validar sítios web",
-              "url": "https://www.rbe.mec.pt/np4/3252.html"
-            }
-          ]
-        },
-        {
-          "nome": "Segurança na rede",
-          "itens": [
-            {
-              "titulo": "SeguraNet",
-              "url": "https://seguranet.pt/"
-            }
-          ]
-        },
-        {
-          "nome": "Recursos educativos digitais",
-          "itens": [
-            {
-              "titulo": "ERTE · Equipa de Recursos e Tecnologias Educativas",
-              "url": "https://erte.dge.mec.pt/"
-            }
-          ]
-        },
-        {
-          "nome": "Inclusão",
-          "itens": [
-            {
-              "titulo": "Educação inclusiva · DGE",
-              "url": "https://www.dge.mec.pt/educacao-inclusiva"
-            }
-          ]
-        }
-      ],
       "recursos": [
-        {
-          "titulo": "Plano Nacional das Artes",
-          "area": "Criar",
-          "url": "https://pna.gov.pt",
-          "imagem": "imagens/logos/plano-nacional-das-artes.png",
-          "alt": "Logótipo de Plano Nacional das Artes"
-        },
-        {
-          "titulo": "Portal MILD da RBE",
-          "area": "Literacia digital",
-          "url": "https://mild.rbe.mec.pt",
-          "imagem": "imagens/logos/o-mild.png",
-          "alt": "Logótipo de Portal MILD da RBE"
-        },
-        {
-          "titulo": "Guião para validar sítios web",
-          "area": "Direitos de autor",
-          "url": "https://www.rbe.mec.pt/np4/3252.html",
-          "imagem": "imagens/logos/avaliacao-de-paginas-de-internet.jpg",
-          "alt": "Logótipo de Guião para validar sítios web"
-        },
         {
           "titulo": "SeguraNet",
-          "area": "Segurança na rede",
+          "area": "Segurança",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Desafios e recursos sobre a utilização segura da internet.",
           "url": "https://seguranet.pt/",
           "imagem": "imagens/logos/seguranet.svg",
           "alt": "Logótipo de SeguraNet"
         },
         {
-          "titulo": "ERTE · Equipa de Recursos e Tecnologias Educativas",
-          "area": "Recursos educativos digitais",
-          "url": "https://erte.dge.mec.pt/",
-          "imagem": "imagens/logos/erte.jpg",
-          "alt": "Logótipo de ERTE"
+          "titulo": "Centro Internet Segura",
+          "area": "Segurança",
+          "nivel": "7.º ao 12.º ano",
+          "descricao": "Informação e ajuda para quando algo corre mal na internet.",
+          "url": "https://www.internetsegura.pt/",
+          "imagem": "",
+          "alt": ""
         },
         {
-          "titulo": "Educação inclusiva · DGE",
-          "area": "Inclusão",
-          "url": "https://www.dge.mec.pt/educacao-inclusiva",
-          "imagem": "imagens/logos/educacao-inclusiva.png",
-          "alt": "Logótipo de Educação inclusiva"
+          "titulo": "CNPD",
+          "area": "Dados pessoais",
+          "nivel": "Secundário",
+          "descricao": "Os teus direitos sobre os dados que os outros guardam de ti.",
+          "url": "https://www.cnpd.pt",
+          "imagem": "imagens/logos/comissao-nacional-de-protecao-de-dados.png",
+          "alt": "Logótipo de CNPD"
         }
-      ]
+      ],
+      "ordem": 15,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Exames e ensino superior",
+      "icone": "ficheiro",
+      "recursos": [
+        {
+          "titulo": "Arquivo de provas",
+          "area": "Exames",
+          "nivel": "9.º ano e secundário",
+          "descricao": "Provas e exames de anos anteriores, com os critérios de classificação.",
+          "url": "https://arquivo-provas.s3.eu-west-1.amazonaws.com/index.html",
+          "imagem": "imagens/logos/iave-logo-background.jpg",
+          "alt": "Logótipo de Arquivo de provas"
+        },
+        {
+          "titulo": "Instituto para o Ensino Superior",
+          "area": "Candidaturas",
+          "nivel": "12.º ano",
+          "descricao": "Informação oficial sobre o acesso ao ensino superior.",
+          "url": "https://iesuperior.pt/",
+          "imagem": "",
+          "alt": ""
+        }
+      ],
+      "ordem": 16,
+      "estado": "publicado"
     }
   ]
 }

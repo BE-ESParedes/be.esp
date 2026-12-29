@@ -90,10 +90,10 @@ cinco atalhos.
 | Página | Para que serve | Para quem |
 |---|---|---|
 | **Início** (`index.html`) | A porta de entrada. Diz onde se está, o que se pode fazer e o que está a acontecer. | Todos |
-| **Encontrar** (`encontrar.html`) | Procurar um livro: o catálogo, a cota, a estante, e sugestões de leitura. | Sobretudo alunos |
-| **Aprender** (`aprender.html`) | Fazer um trabalho: percursos, guiões, fontes por disciplina, e o que a Biblioteca oferece aos docentes. | Alunos e docentes |
-| **Ler** (`ler.html`) | Ler por gosto: livros em destaque, e o que há em ecrã, áudio e vídeo. | Sobretudo alunos |
-| **Participar** (`participar.html`) | O que acontece: agenda, projetos, exposições, trabalhos dos alunos, notícias. | Todos |
+| **Encontrar** (`encontrar.html`) | Procurar um livro: o catálogo, a cota, a estante, as obras de cada ano, Paredes e a região, e a BiblioLED. | Sobretudo alunos |
+| **Aprender** (`aprender.html`) | Fazer um trabalho passo a passo, recursos por disciplina, as oito dimensões da cidadania, e a área de docentes. | Alunos e docentes |
+| **Ler** (`ler.html`) | Ler por gosto: livros em destaque, o que há para ler no ecrã, ouvir e ler noutra língua, e a leitura em família. | Sobretudo alunos |
+| **Participar** (`participar.html`) | O que acontece: o projeto do ano, o calendário, os trabalhos dos alunos, os concursos com prazo, notícias. | Todos |
 | **Conhecer** (`conhecer.html`) | A Biblioteca: o espaço, a equipa, como funciona, os documentos. | Todos, e quem chega de fora |
 
 E ainda:
@@ -138,7 +138,7 @@ também a razão pela qual convém sempre confirmar no site depois de gravar.
 
 ### Rascunho e publicado
 
-Vinte e sete dos 52 formulários têm um campo **Estado**, com duas opções:
+Mais de metade dos 53 formulários têm um campo **Estado**, com duas opções:
 
 - **publicado** — aparece no site;
 - **rascunho** — fica gravado mas o site não o mostra.
@@ -201,25 +201,25 @@ em *GitHub → Settings → Developer settings → Tokens* e gere outra.
 ## 6. Conhecer o painel
 
 O painel **segue a estrutura do site**: uma secção por página, pela ordem do
-menu, mais duas no fim. São **52 formulários** ao todo, e cada um corresponde a
+menu, mais duas no fim. São **53 formulários** ao todo, e cada um corresponde a
 um ficheiro de conteúdo. Para mudar uma página, abre-se a secção com o nome
 dela — não é preciso saber em que género de conteúdo ela cai.
 
 | Secção | O que lá está | Formulários |
 |---|---|---|
-| **1 · Início** | A primeira página: topo, áreas e destaques do dia | 5 |
-| **2 · Encontrar** | Estantes, catálogo e o exemplo da cota | 3 |
-| **3 · Aprender** | Disciplinas, guiões, percursos e fontes | 8 |
+| **1 · Início** | A primeira página: topo, áreas, atalhos e destaques do dia | 6 |
+| **2 · Encontrar** | Estantes, catálogo, obras de cada ano, Paredes e o exemplo da cota | 4 |
+| **3 · Aprender** | Percursos, disciplinas, cidadania e área de docentes | 8 |
 | **4 · Ler** | O que se dá a ler e a ouvir, em papel e em ecrã | 8 |
-| **5 · Participar** | Notícias, agenda, exposições, projetos, trabalhos | 11 |
+| **5 · Participar** | Notícias, agenda, exposições, projetos, concursos, trabalhos | 12 |
 | **6 · Conhecer** | A Biblioteca, o espaço, a equipa, os documentos | 8 |
 | **Em todo o site** | Contactos, cartões fixos e a área da equipa | 3 |
-| **Sem efeito no site** | Fichas que gravam e não aparecem. A decidir. | 6 |
+| **Sem efeito no site** | Fichas que gravam e não aparecem. A decidir. | 4 |
 
 ### Campos que se repetem por todo o painel
 
 Estes aparecem em dezenas de formulários e querem sempre dizer o mesmo. Ficam
-explicados uma vez, para não se repetirem 52 vezes.
+explicados uma vez, para não se repetirem 53 vezes.
 
 | Campo | O que é | O que escrever |
 |---|---|---|
@@ -234,7 +234,7 @@ explicados uma vez, para não se repetirem 52 vezes.
 | **Texto do botão** (`cta`) | O que o botão diz | Um verbo: «Abrir», «Ver», «Requisitar». |
 | **Destacar** | Marca este item para aparecer também noutro sítio | Caixa de sim/não. |
 
-### Onde estão os 52 formulários, campo a campo
+### Onde estão os 53 formulários, campo a campo
 
 Este manual explica as operações do dia a dia. A lista completa dos **52
 formulários com todos os seus campos** está no anexo:
@@ -361,7 +361,7 @@ Em qualquer deles:
 
 > **Onde é que a frase do porquê se lê.** Desde 31 de agosto de 2026 os cartões
 > dos **destaques da semana** mostram só a etiqueta do formato sobre a capa e,
-> por baixo, o para quem, o título e o autor. São oito cartões seguidos: com a
+> por baixo, o para quem, o título e o autor. São seis cartões seguidos: com a
 > frase de cada um, a página passava a ser uma parede de texto por baixo das
 > capas, e eram as capas que se queriam ver. A frase continua a aparecer nos
 > **Livros em destaque** e nas **Sugestões de leitura**, na página Ler, onde há
@@ -377,12 +377,15 @@ Em qualquer deles:
 
 1. Painel → **3 · Aprender** → **Aprender por disciplina**.
 2. Escolher a disciplina na lista.
-3. Dentro dela há duas listas, e **é preciso mexer nas duas**:
-   - **Áreas** → **itens**: a ligação, agrupada por tema. É o que se vê nos
-     separadores.
-   - **Recursos**: o cartão com logótipo. É o que se vê nas faixas que deslizam.
-4. Acrescentar nas duas, com o mesmo título e o mesmo endereço.
-5. **Publish**, esperar, confirmar em **Aprender**, no separador da disciplina.
+3. Em **Recursos**, acrescentar o nome, a **Etiqueta** (Gramática, Mapas…),
+   **Para quem** é, uma frase em **Para que serve** e o endereço. O logótipo é
+   opcional: sem ele, o cartão mostra o endereço.
+4. **Publish**, esperar, confirmar em **Aprender**, no separador da disciplina.
+
+Regra da casa, desde 29 de dezembro de 2026: três a cinco recursos por
+disciplina, gratuitos sempre que possível, a abrir a página que interessa e não
+a página inicial. Uma disciplina em **rascunho** não aparece. É o caso do
+Francês, à espera das escolhas do grupo.
 
 ### 7.7 Alterar o horário, os contactos ou os endereços dos formulários
 
@@ -673,8 +676,13 @@ Devolve **«Tudo verificado. Sem falhas.»** ou a lista do que está partido.
   feriados*: nesses dias o site diz que a Biblioteca está fechada.
 - **Rever a agenda**: acrescentar o que vem aí. O que já passou sai sozinho do site.
 - **Trocar os destaques**: os livros da semana e os livros em destaque.
-- **Abrir as ligações externas** dos formulários de *Ligações úteis* e *Aprender
-  por disciplina*. Sítios institucionais mudam de endereço sem avisar.
+- **Abrir as ligações externas**, em setembro e em fevereiro, nos formulários
+  *Aprender por disciplina*, *Cidadania*, *Referenciais e programas* e
+  *Plataformas de leitura*. Depois, atualizar a data em *Informação geral* →
+  *Última verificação das ligações*. Sítios institucionais mudam de endereço
+  sem avisar.
+- **Rever os concursos e as iniciativas**. Os que têm **Último dia** preenchido
+  saem sozinhos do site quando a data passa.
 
 ### Uma vez por ano
 
@@ -902,7 +910,7 @@ Em ficheiros na pasta `content/`, um por bloco do site. O painel escreve-os.
 Não. Acrescentar páginas é **gestão técnica**.
 
 **Porque é que alguns formulários do painel não mudam nada no site?**
-Porque há oito que editam conteúdo que o site não mostra. Estão todos juntos na
+Porque há quatro que editam conteúdo que o site não mostra. Estão todos juntos na
 última secção do painel, **Sem efeito no site**, para não se editarem por
 engano. Ver a nota abaixo.
 
@@ -911,7 +919,7 @@ Não. Não há rastreio, não há publicidade, não há cookies de terceiros.
 
 ### Nota: a secção «Sem efeito no site»
 
-Seis formulários gravam sem dar erro e **nenhuma página mostra o que eles
+Quatro formulários gravam sem dar erro e **nenhuma página mostra o que eles
 guardam**. Ficaram de versões anteriores do site, e o conteúdo foi mantido de
 propósito, caso volte a ser preciso. A 29 de agosto de 2026 passaram todos para
 uma secção própria, no fim do painel: antes estavam misturados com os que
@@ -919,15 +927,17 @@ funcionam, e não havia como distingui-los sem os experimentar.
 
 | Formulário | Porque não aparece |
 |---|---|
-| Quero… (cartões de missão) | o motor não carrega o ficheiro |
 | Ferramentas | o motor não carrega o ficheiro |
-| Concursos | o motor não carrega o ficheiro |
 | Catálogo · Cinco passos do tutorial | o motor não carrega o ficheiro |
 | Catálogo · Campos de pesquisa | o motor não carrega o ficheiro |
 | Vídeos | o motor lê-o, mas **nenhuma página tem o contentor** onde apareceria |
 
 **Editá-los não estraga nada, mas também não muda nada no site.** Ligar algum
 deles ao site é **gestão técnica**.
+
+**A 29/12/2026 dois formulários voltaram a ter efeito:** «O que te traz cá?», em
+*1 · Início*, e «Concursos do concelho e da escola», em *5 · Participar*. No mesmo
+dia saiu «Ligações úteis», cujas ligações repetiam as das disciplinas.
 
 **Um formulário foi retirado do painel a 29/08/2026:** «Escolhas da Biblioteca».
 O bloco das três montras por público saiu da página Ler a 25/08, por dizer pela

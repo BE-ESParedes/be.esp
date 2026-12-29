@@ -8,12 +8,12 @@
       "corpo": "**Quem escreveu?** Procura um nome e uma instituição. Uma página sem autor não é necessariamente falsa, mas obriga-te a desconfiar mais.\n\n**Quando?** Uma página sem data é um problema em quase tudo o que muda: ciência, leis, estatística. Em literatura, nem por isso.\n\n**Para quê?** Informar, vender ou convencer? Um site que quer vender-te alguma coisa não está a mentir por isso, mas escolhe o que te conta.\n\n**Mais alguém diz o mesmo?** Se só encontras aquilo num sítio, ou é muito recente ou é falso. Procura uma segunda fonte independente antes de usar.",
       "recursos": [
         {
-          "titulo": "Portal MILD · Media, Informação e Literacia Digital",
-          "url": "https://mild.rbe.mec.pt"
+          "titulo": "MILD, literacia digital · RBE",
+          "url": "https://www.rbe.mec.pt/np4/mild.html"
         },
         {
           "titulo": "Percurso «Fazer um trabalho»",
-          "url": "#objetivos"
+          "url": "#percurso-trabalho"
         }
       ],
       "estado": "publicado",
@@ -25,15 +25,15 @@
       "categoria": "Escrita",
       "icone": "ficheiro",
       "resumo": "Citar é dizer de onde veio. Duas partes: uma marca no texto e a lista no fim.",
-      "corpo": "**No texto**, logo a seguir à ideia que não é tua: (Apelido, ano). Exemplo: (Saramago, 1982).\n\n**No fim**, a lista completa, por ordem alfabética de apelido. Um livro escreve-se assim:\n\nApelido, Inicial. (ano). *Título em itálico*. Editora.\n\nUma página web leva também a data em que a consultaste e o endereço.\n\n**Se usaste inteligência artificial**, diz qual e para quê. Não é proibido. É obrigatório dizer.\n\nO plágio não é só copiar frases: é apresentar uma ideia de outra pessoa como se fosse tua. Citar resolve os dois casos.",
+      "corpo": "**No texto**, logo a seguir à ideia que não é tua: (Apelido, ano). Exemplo: (Saramago, 1982).\n\n**No fim**, a lista completa, por ordem alfabética de apelido. Um livro escreve-se assim:\n\nApelido, Inicial. (ano). *Título em itálico*. Editora.\n\nUma página web leva também o nome do sítio e o endereço. A data em que a consultaste só faz falta quando o conteúdo muda com frequência.\n\n**Se usaste inteligência artificial**, diz qual e para quê. Se a podes usar ou não é o professor que decide; dizê-lo é sempre obrigatório.\n\nO plágio não é só copiar frases: é apresentar uma ideia de outra pessoa como se fosse tua. Citar resolve os dois casos.",
       "recursos": [
         {
-          "titulo": "APA Style",
-          "url": "https://apastyle.apa.org/"
+          "titulo": "Citar e referenciar em APA · RBE",
+          "url": "https://www.rbe.mec.pt/np4/3240.html"
         },
         {
           "titulo": "Percurso «Aprender a citar»",
-          "url": "#objetivos"
+          "url": "#percurso-citar"
         }
       ],
       "estado": "publicado",
@@ -68,8 +68,8 @@
       "corpo": "Um assistente de IA inventa com confiança. Escreve nomes de livros que não existem, autores trocados e datas erradas, sempre no mesmo tom seguro. Por isso:\n\n**Bom para:** arrumar ideias, sugerir por onde começar, explicar outra vez o que não percebeste, encontrar as palavras certas para pesquisar.\n\n**Mau para:** factos, datas, citações e bibliografia. Confirma tudo isso numa fonte a sério.\n\n**Regra prática:** se não consegues explicar por palavras tuas o que entregaste, não estás em condições de o entregar.\n\nE diz que usaste. Um trabalho que declara a ferramenta vale mais do que um que a esconde.",
       "recursos": [
         {
-          "titulo": "Percurso «Fazer um trabalho»",
-          "url": "#objetivos"
+          "titulo": "Percurso «Trabalhar com IA»",
+          "url": "#percurso-ia"
         },
         {
           "titulo": "Pergunta à equipa da Biblioteca",
@@ -88,8 +88,8 @@
       "corpo": "«A Biblioteca abre às 8h00» é informação: qualquer pessoa pode ir lá confirmar.\n\n«A Biblioteca devia abrir mais cedo» é opinião: pode ser bem ou mal fundamentada, mas não se verifica.\n\nO problema aparece quando as duas se misturam na mesma frase, sobretudo em títulos de notícia. Repara nos verbos e nos adjetivos: «afirmou» é informação, «desabafou» já é interpretação.\n\nNum trabalho escolar precisas das duas, mas separadas: a informação sustenta, a opinião conclui. Nunca apresentes a segunda como se fosse a primeira.",
       "recursos": [
         {
-          "titulo": "Portal MILD · RBE",
-          "url": "https://mild.rbe.mec.pt"
+          "titulo": "MILD, literacia digital · RBE",
+          "url": "https://www.rbe.mec.pt/np4/mild.html"
         }
       ],
       "estado": "publicado",

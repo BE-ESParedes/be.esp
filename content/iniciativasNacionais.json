@@ -1,245 +1,160 @@
 {
   "iniciativasNacionais": [
     {
-      "nome": "Leituras… com a biblioteca (RBE)",
+      "nome": "Miúdos a Votos",
       "area": "Leitura e escrita",
-      "descricao": "Programa RBE de apoio a projetos de leitura. A Biblioteca foi selecionada entre 16 projetos a nível nacional com «Palavras em Ação · Ler com a Biblioteca» (2026-2028), a nossa prioridade neste ciclo.",
-      "estado": "participamos",
-      "url": "https://www.rbe.mec.pt/np4/LER-fora-da-escola.html"
-    },
-    {
-      "nome": "Semana da Leitura",
-      "area": "Leitura e escrita",
-      "descricao": "Celebração anual da leitura, dinamizada nas escolas com o PNL e a RBE.",
-      "estado": "participamos",
-      "url": "https://www.rbe.mec.pt/np4/Semana-da-Leitura.html",
+      "descricao": "A 11.ª edição da eleição dos livros preferidos. De janeiro a março faz-se campanha pelo livro que se quer ver eleito.",
+      "publico": "Todos os anos",
+      "prazo": "Campanha de 4 de janeiro a 5 de março",
+      "ate": "2027-03-05",
+      "estado": "publicado",
+      "url": "https://www.rbe.mec.pt/np4/MiudosaVotos.html",
       "imagem": "",
       "icone": "livro"
     },
     {
       "nome": "Dia da Internet mais Segura",
       "area": "Media e informação",
-      "descricao": "Efeméride de fevereiro dedicada à segurança digital (RBE e SeguraNet).",
-      "estado": "participamos",
+      "descricao": "Um dia, em fevereiro, para falar de segurança digital, com atividades da RBE e do Centro Internet Segura.",
+      "publico": "Todos os anos",
+      "prazo": "Fevereiro",
+      "ate": "2027-02-28",
+      "estado": "publicado",
       "url": "https://www.rbe.mec.pt/np4/internet-segura.html",
       "imagem": "",
-      "icone": "microfone"
+      "icone": "escudo"
     },
     {
-      "nome": "Portal MILD (RBE)",
+      "nome": "Concurso Media@ção",
       "area": "Media e informação",
-      "descricao": "Manual de Instruções para a Literacia Digital, plataforma para os 14-18 anos.",
-      "estado": "participamos",
-      "url": "https://mild.rbe.mec.pt",
+      "descricao": "Trabalhos em vídeo, áudio ou multimédia sobre o tema «Media e Bem-Estar».",
+      "publico": "3.º ciclo e secundário",
+      "prazo": "Até 24 de março",
+      "ate": "2027-03-24",
+      "estado": "publicado",
+      "url": "https://www.rbe.mec.pt/np4/Concurso-Mediaacao.html",
       "imagem": "",
-      "icone": "microfone"
-    },
-    {
-      "nome": "Plano Nacional de Cinema",
-      "area": "Artes, cultura e efemérides",
-      "descricao": "Literacia fílmica nas escolas (2021-2030); enquadra o Cinema na Biblioteca.",
-      "estado": "participamos",
-      "url": "https://pnc.gov.pt",
-      "imagem": "",
-      "icone": "estrela"
-    },
-    {
-      "nome": "Dia Mundial da Língua Portuguesa",
-      "area": "Artes, cultura e efemérides",
-      "descricao": "Efeméride de 5 de maio, com propostas anuais da RBE.",
-      "estado": "participamos",
-      "url": "https://www.rbe.mec.pt/np4/Dia-Mundial-Lingua-Portuguesa.html",
-      "imagem": "",
-      "icone": "estrela"
-    },
-    {
-      "nome": "Mês Internacional da Biblioteca Escolar",
-      "area": "Artes, cultura e efemérides",
-      "descricao": "Outubro, mês da BE; programa anual com tema internacional.",
-      "estado": "participamos",
-      "url": "https://www.rbe.mec.pt/np4/MIBE.html",
-      "imagem": "",
-      "icone": "estrela"
-    },
-    {
-      "nome": "Plano Nacional de Leitura (PNL2027)",
-      "area": "Leitura e escrita",
-      "descricao": "Quadro nacional de promoção da leitura, com listas de livros, projetos e apoios às escolas.",
-      "estado": "aberta a inscrições",
-      "url": "https://pnl2027.gov.pt",
-      "imagem": "",
-      "icone": "livro"
-    },
-    {
-      "nome": "aLer mais e melhor",
-      "area": "Leitura e escrita",
-      "descricao": "Programa RBE de desenvolvimento das competências e hábitos de leitura.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/aler.html",
-      "imagem": "",
-      "icone": "livro"
-    },
-    {
-      "nome": "Conto Contigo",
-      "area": "Leitura e escrita",
-      "descricao": "Projeto RBE de leitura e escrita em rede entre bibliotecas.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/ContoContigo.html",
-      "imagem": "",
-      "icone": "livro"
+      "icone": "camara"
     },
     {
       "nome": "Clássicos em Rede",
       "area": "Leitura e escrita",
-      "descricao": "Leitura e exploração dos clássicos da literatura em comunidade de escolas.",
-      "estado": "aberta a inscrições",
+      "descricao": "A «Odisseia», de Homero, em desenho, vídeo, escultura, recurso digital ou texto. Só para escolas inscritas até 11 de dezembro.",
+      "publico": "3.º ciclo e secundário",
+      "prazo": "Até 16 de abril",
+      "ate": "2027-04-16",
+      "estado": "publicado",
       "url": "https://www.rbe.mec.pt/np4/ClassicosEmRede.html",
       "imagem": "",
       "icone": "livro"
     },
     {
-      "nome": "READ ON Portugal",
-      "area": "Leitura e escrita",
-      "descricao": "Projeto de leitura em língua inglesa para o ensino secundário.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/READONPortugal.html",
+      "nome": "Dia Mundial da Língua Portuguesa",
+      "area": "Artes, cultura e efemérides",
+      "descricao": "Propostas da RBE para celebrar a língua que partilhamos com outros países.",
+      "publico": "Todos os anos",
+      "prazo": "5 de maio",
+      "ate": "2027-05-05",
+      "estado": "publicado",
+      "url": "https://www.rbe.mec.pt/np4/Dia-Mundial-Lingua-Portuguesa.html",
       "imagem": "",
-      "icone": "livro"
+      "icone": "globo"
     },
     {
-      "nome": "Operação 7 Dias com os Media",
+      "nome": "Jornalistas em Rede",
       "area": "Media e informação",
-      "descricao": "Semana anual (maio) de atividades de educação para os media.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/7DiasComosMedia.html",
-      "imagem": "",
-      "icone": "microfone"
-    },
-    {
-      "nome": "Concurso Media@ção",
-      "area": "Media e informação",
-      "descricao": "Concurso RBE de produção media (vídeo, áudio, multimédia) sobre tema anual.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/Concurso-Mediaacao.html",
-      "imagem": "",
-      "icone": "microfone"
-    },
-    {
-      "nome": "Jornalistas em Rede (PÚBLICO na Escola)",
-      "area": "Media e informação",
-      "descricao": "Concurso de reportagem e entrevista para o 3.º ciclo.",
-      "estado": "aberta a inscrições",
+      "descricao": "Uma entrevista ou uma reportagem feita por ti, no PÚBLICO na Escola. A Biblioteca envia os trabalhos.",
+      "publico": "3.º ciclo",
+      "prazo": "Até 7 de maio",
+      "ate": "2027-05-07",
+      "estado": "publicado",
       "url": "https://www.rbe.mec.pt/np4/PnE-jer.html",
       "imagem": "",
       "icone": "microfone"
     },
     {
-      "nome": "Isto também é comigo! (PÚBLICO na Escola)",
+      "nome": "7 Dias com os Media",
       "area": "Media e informação",
-      "descricao": "Concurso de artigos de opinião para o secundário, a partir da leitura do PÚBLICO.",
-      "estado": "aberta a inscrições",
+      "descricao": "Uma semana para pensar no que lemos, vemos e partilhamos.",
+      "publico": "Todos os anos",
+      "prazo": "3 a 9 de maio",
+      "ate": "2027-05-09",
+      "estado": "publicado",
+      "url": "https://www.rbe.mec.pt/np4/7DiasComosMedia.html",
+      "imagem": "",
+      "icone": "microfone"
+    },
+    {
+      "nome": "Concurso Escolar da Rota do Românico",
+      "area": "Artes, cultura e efemérides",
+      "descricao": "«O Românico e a Fundação da Nacionalidade», com escrita criativa para o 3.º ciclo. A Rota passa por Paredes.",
+      "publico": "3.º ciclo e secundário",
+      "prazo": "Até 20 de maio",
+      "ate": "2027-05-20",
+      "estado": "publicado",
+      "url": "https://www.rotadoromanico.com/pt/rota/servico-educativo/concurso-escolar-2026-2027/",
+      "imagem": "",
+      "icone": "bandeira"
+    },
+    {
+      "nome": "Ensaio filosófico no ensino secundário",
+      "area": "Ciência e outras literacias",
+      "descricao": "A 13.ª edição do concurso da Associação de Professores de Filosofia. O ensaio é enviado pela escola.",
+      "publico": "Secundário",
+      "prazo": "Até 1 de junho",
+      "ate": "2027-06-01",
+      "estado": "publicado",
+      "url": "https://www.rbe.mec.pt/np4/EnsaioFilosofico.html",
+      "imagem": "",
+      "icone": "cerebro"
+    },
+    {
+      "nome": "Isto também é comigo!",
+      "area": "Media e informação",
+      "descricao": "Um texto de opinião a partir de uma notícia do PÚBLICO, com um vencedor em cada edição.",
+      "publico": "Secundário",
+      "prazo": "Todos os meses, até maio",
+      "ate": "2027-05-31",
+      "estado": "publicado",
       "url": "https://www.rbe.mec.pt/np4/PnE-itec.html",
       "imagem": "",
-      "icone": "microfone"
+      "icone": "ficheiro"
     },
     {
-      "nome": "Jornal escolar",
-      "area": "Media e informação",
-      "descricao": "Portal nacional de apoio aos jornais escolares (DGE), com recursos e boas práticas.",
-      "estado": "aberta a inscrições",
-      "url": "https://jornaisescolares.dge.mec.pt",
-      "imagem": "",
-      "icone": "microfone"
-    },
-    {
-      "nome": "Rádio escolar",
-      "area": "Media e informação",
-      "descricao": "Recursos e práticas RBE para rádios escolares articuladas com a BE.",
-      "estado": "aberta a inscrições",
-      "url": "https://blogue.rbe.mec.pt/",
-      "imagem": "",
-      "icone": "microfone"
-    },
-    {
-      "nome": "Cientificamente Provável",
-      "area": "Ciência e outras literacias",
-      "descricao": "Aproximação entre escolas e instituições científicas e de ensino superior.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/CientificamenteProvavel.html",
-      "imagem": "",
-      "icone": "cerebro"
-    },
-    {
-      "nome": "Newton gostava de ler!",
-      "area": "Ciência e outras literacias",
-      "descricao": "Cruza literatura e ciência com atividades experimentais a partir de livros.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/NewtonGostavadeLer.html",
-      "imagem": "",
-      "icone": "cerebro"
-    },
-    {
-      "nome": "Plano Nacional de Formação Financeira",
-      "area": "Ciência e outras literacias",
-      "descricao": "Literacia financeira nas escolas, com materiais próprios.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/Plano-Nacional-Literacia-Financeira.html",
-      "imagem": "",
-      "icone": "cerebro"
-    },
-    {
-      "nome": "Miúdos a Votos",
-      "area": "Cidadania e participação",
-      "descricao": "Eleição nacional dos livros preferidos, replicando um ato eleitoral real.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/MiudosaVotos.html",
-      "imagem": "",
-      "icone": "pessoas"
-    },
-    {
-      "nome": "LIDERA",
-      "area": "Cidadania e participação",
-      "descricao": "Programa RBE de liderança e participação dos alunos a partir da BE (2025).",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/lidera.html",
-      "imagem": "",
-      "icone": "pessoas"
-    },
-    {
-      "nome": "Juntos a Criar",
-      "area": "Cidadania e participação",
-      "descricao": "Projeto colaborativo de criação artística e cultural entre bibliotecas.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.rbe.mec.pt/np4/juntos-a-criar.html",
-      "imagem": "",
-      "icone": "pessoas"
-    },
-    {
-      "nome": "Plano Nacional das Artes",
-      "area": "Artes, cultura e efemérides",
-      "descricao": "Artes e património no centro das aprendizagens; articula com RBE e PNL.",
-      "estado": "aberta a inscrições",
-      "url": "https://www.pna.gov.pt",
-      "imagem": "",
-      "icone": "estrela"
-    },
-    {
-      "nome": "Ser Escritor é Cool",
+      "nome": "READ ON Portugal",
       "area": "Leitura e escrita",
-      "descricao": "Concurso de escrita com recurso aos media (descontinuado em 2025; arquivo das edições).",
-      "estado": "arquivo",
-      "url": "https://www.rbe.mec.pt/np4/SerEscritoreCool.html",
+      "descricao": "Escrita criativa, banda desenhada e conversas sobre livros. O tema deste ano é «Vozes que contam».",
+      "publico": "Dos 12 aos 19 anos",
+      "prazo": "Ao longo do ano letivo",
+      "ate": "2027-06-30",
+      "estado": "publicado",
+      "url": "https://www.rbe.mec.pt/np4/READONPortugal.html",
       "imagem": "",
       "icone": "livro"
     },
     {
-      "nome": "V Centenário de Camões",
-      "area": "Leitura e escrita",
-      "descricao": "Comemorações 2024-2026, encerradas; a ESP dinamizou exposições e palestra.",
-      "estado": "arquivo",
-      "url": "https://www.rbe.mec.pt/np4/camoes-engenho-e-arte.html",
+      "nome": "DECOJovem Digital Labs",
+      "area": "Cidadania e participação",
+      "descricao": "Conversas em linha sobre consumo, internet e dinheiro. A turma assiste com o professor.",
+      "publico": "Turmas, com o professor",
+      "prazo": "Sessões mensais; a próxima é a 15 de janeiro",
+      "ate": "2027-06-30",
+      "estado": "publicado",
+      "url": "https://www.rbe.mec.pt/np4/DECOJovem.html",
       "imagem": "",
-      "icone": "livro"
+      "icone": "pessoas"
+    },
+    {
+      "nome": "Parlamento dos Jovens",
+      "area": "Cidadania e participação",
+      "descricao": "Debate, listas e eleições na escola, com o tema da habitação. Só para escolas inscritas até 1 de outubro.",
+      "publico": "3.º ciclo e secundário",
+      "prazo": "Sessão escolar até 29 de janeiro",
+      "ate": "2027-01-29",
+      "estado": "publicado",
+      "url": "https://jovens.parlamento.pt/",
+      "imagem": "",
+      "icone": "bandeira"
     }
   ]
 }

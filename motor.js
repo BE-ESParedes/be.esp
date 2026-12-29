@@ -96,7 +96,7 @@ const CONTEUDO = {};
 const FICHEIROS = [
   'info', 'banners', 'acessoRapido', 'noticias', 'agenda',
   'documentos', 'projetosEscola', 'galeria', 'bibliotecaDigital',
-  'faq', 'guioes', 'disciplinas', 'ligacoesUteis', 'exposicoes',
+  'faq', 'guioes', 'disciplinas', 'cidadania', 'exposicoes',
   'projetos', 'iniciativasNacionais', 'areaTrabalho', 'cartoes',
   'videos',
   /* página A Biblioteca */
@@ -131,10 +131,15 @@ const FICHEIROS = [
   /* os livros em papel que a página Ler destaca */
   'destaquesLer',
   /* as plataformas de acesso, em separadores, na página Ler */
-  'plataformas'
+  'plataformas',
+  /* a reformulação de 29/12/2026: os quatro atalhos do Início (missoes), os
+     concursos do concelho em Participar e as estantes «Obras do teu ano» e
+     «Paredes e a região» em Encontrar. ligacoesUteis.json saiu do site no
+     mesmo dia: repetia as disciplinas, e o que servia foi distribuído. */
+  'missoes', 'concursos', 'estantesTematicas'
   /* SETE FICHEIROS SAÍRAM DAQUI a 26/08/2026, e continuam no repositório e no
      painel: calendarioAno, temasAtividades, concursos, missoes, passosCatalogo,
-     etiquetasOpac e ferramentas. Os dois primeiros voltaram a 29/12/2026: o
+     etiquetasOpac e ferramentas. Os quatro primeiros voltaram a 29/12/2026: o
      calendário tinha deixado de se desenhar por engano, na véspera. Nenhuma página os desenha e a pesquisa não os
      indexa, mas eram descarregados em todas.
 
@@ -811,14 +816,17 @@ window.destaques = destaques;
    Quatro lugares fixos, um por formato. Desenha-se a partir de
    referências: se a ficha apontada desaparecer, o lugar desaparece com
    ela, em vez de mostrar um cartão vazio. */
-function renderSemana(idAlvo) {
+/* `limite` existe para o Início, que desde 29/12/2026 mostra só as duas
+   primeiras: ali vêm primeiro os livros da casa. A página Ler mostra todas. */
+function renderSemana(idAlvo, limite = 0) {
   const el = document.getElementById(idAlvo); if (!el) return 0;
   const s = CONTEUDO.semana || {};
   if (s.estado === 'rascunho') { const sec = el.closest('[data-seccao]'); if (sec) sec.setAttribute('hidden',''); return 0; }
-  const itens = (s.itens || []).map(it => {
+  const todos = (s.itens || []).map(it => {
     const ficha = resolverRef(it);
     return ficha ? { ...ficha, rotulo: it.rotulo, icone: it.icone, porque: it.nota || ficha.porque } : null;
   }).filter(Boolean);
+  const itens = limite > 0 ? todos.slice(0, limite) : todos;
   /* A capa passa a fundo do cartão e a etiqueta de formato passa ao topo,
      grande: o utilizador tem de perceber num relance que são coisas
      diferentes — um livro, um audiolivro, um podcast, um recurso. */
@@ -877,6 +885,37 @@ function cartaoSemana(x, opcoes = {}) {
     : `<div class="${classes}" ${estilo}>${dentro}</div>`;
 }
 window.cartaoSemana = cartaoSemana;
+
+/* ── o projeto do ano, o que vem a seguir ─────────────────────────────
+   «Palavras em Ação» tem lugar fixo no Início e em Participar. O que está
+   para acontecer não se escreve à mão: sai do calendário do ano, que já o
+   diz, e a data lê-se da última que o nome da atividade traz («encontro a
+   28 de janeiro»). Uma atividade sem data vale até ao fim do mês. Quando já
+   não houver nada para a frente, devolve texto vazio e a linha não aparece. */
+function projetoASeguir(agora = new Date()) {
+  const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto',
+               'setembro','outubro','novembro','dezembro'];
+  const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  const PREFIXO = /^Palavras em Ação\s*·\s*/;
+  const lista = (CONTEUDO.calendarioAno || []).flatMap(m =>
+    (m.atividades || []).filter(a => PREFIXO.test(a.nome || '')).map(a => {
+      const datas = [...String(a.nome).matchAll(/(\d{1,2}) de ([a-zç]+)/g)];
+      const u = datas[datas.length - 1];
+      const mes = MES.indexOf(String(m.mes || '').toLowerCase());
+      const quando = u && MES.includes(u[2])
+        ? new Date(+m.ano, MES.indexOf(u[2]), +u[1]) : new Date(+m.ano, mes + 1, 0);
+      return { nome: String(a.nome).replace(PREFIXO, ''), quando };
+    })).filter(x => x.quando >= hoje).sort((a, b) => a.quando - b.quando);
+  return lista.length ? lista[0].nome : '';
+}
+window.projetoASeguir = projetoASeguir;
+
+/* Uma iniciativa com «ate» sai do site no dia seguinte a essa data. */
+function dentroDoPrazo(x, agora = new Date()) {
+  if (!temTexto(x.ate)) return true;
+  return dataISO(agora) <= String(x.ate);   /* aaaa-mm-dd: compara-se como texto */
+}
+window.dentroDoPrazo = dentroDoPrazo;
 
 /* ── montras por público ──────────────────────────────────────────────
    Três escolhas para cada público. Também são referências: a nota da
@@ -1388,22 +1427,29 @@ function construirIndice(C) {
   (C.noticias || []).forEach(n => põe('Notícia', n.titulo, n.data, n.url || 'participar.html'));
   agendaPorVir().forEach(a => põe('Agenda', a.titulo, [a.dia, a.mes, a.ano].filter(Boolean).join(' '), a.url || 'participar.html#calendario'));
   (C.projetos || []).forEach(p => põe('Projeto', p.nome, p.descricao, 'participar.html#projetos'));
-  (C.iniciativasNacionais || []).forEach(i => põe('Iniciativa', i.nome, i.area, i.url));
+  publicados('iniciativasNacionais').filter(i => dentroDoPrazo(i))
+    .forEach(i => põe('Iniciativa', i.nome, [i.publico, i.prazo].filter(temTexto).join(' · '), i.url));
   (C.exposicoes || []).forEach(e => põe('Exposição', e.titulo, e.periodo, 'participar.html#exposicoes'));
   (C.trabalhosAlunos || []).forEach(t => põe('Trabalhos', t.titulo, t.autores, 'participar.html#trabalhos'));
-  (C.guioes || []).forEach(g => põe('Guião', g.titulo, g.descricao, g.url || 'aprender.html#guioes'));
+  (C.guioes || []).forEach(g => põe('Para docentes', g.titulo, g.descricao, g.url || 'aprender.html#docentes'));
   /* Nos recursos digitais junta-se o género (ebooks, audiolivros, repositórios)
      e o tipo de acesso, para que quem escreve «ebook» os encontre. */
   const GENERO = { ebooks: 'eBooks', audiolivros: 'Audiolivros', imprensa: 'Jornais e revistas', repositorios: 'Repositórios' };
   (C.bibliotecaDigital || []).forEach(b => põe('Recurso digital', b.nome,
     [GENERO[b.tipo] || b.tipo, b.acesso ? 'acesso ' + b.acesso : '', b.descricao].filter(Boolean).join(' · '), b.url));
-  (C.ligacoesUteis || []).forEach(l => põe('Ligação útil', l.nome, l.grupo, l.url));
-  (C.disciplinas || []).forEach(d => {
-    põe('Disciplina', d.nome, 'Recursos por disciplina', 'aprender.html#disciplinas');
-    ['essenciais', 'aprofundamento', 'propostas', 'testados'].forEach(k =>
-      (d[k] || []).forEach(r => põe('Recurso', r.titulo, d.nome, r.url || 'aprender.html#disciplinas')));
+  publicados('cidadania').forEach(d => {
+    põe('Cidadania', d.nome, d.texto, 'aprender.html#cidadania');
+    (d.recursos || []).forEach(r => põe('Recurso', r.titulo, d.nome, r.url));
   });
-  (C.faq || []).forEach(f => põe('Pergunta frequente', f.pergunta, '', 'encontrar.html#faq'));
+  publicados('estantesTematicas').forEach(e => (e.livros || []).forEach(l =>
+    põe('Na estante', l.titulo, [l.autor, e.nome, l.cota].filter(temTexto).join(' · '),
+      e.grupo === 'regiao' ? 'encontrar.html#regiao' : 'encontrar.html#obras')));
+  publicados('disciplinas').forEach(d => {
+    põe('Disciplina', d.nome, 'Recursos por disciplina', 'aprender.html#disciplinas');
+    (d.recursos || []).forEach(r => põe('Recurso', r.titulo,
+      [d.nome, r.nivel].filter(temTexto).join(' · '), r.url || 'aprender.html#disciplinas'));
+  });
+  (C.faq || []).forEach(f => põe('Pergunta frequente', f.pergunta, '', 'conhecer.html#agenda-faq'));
   (C.documentos || []).forEach(d => põe('Documento', d.titulo, '', d.url || 'conhecer.html#documentos'));
   (C.destaquesCatalogo || []).forEach(d => põe('Destaque', d.titulo, d.autor, 'encontrar.html'));
   (C.acessoRapido || []).forEach(a => põe('Serviço', a.rotulo, a.sub, a.url));

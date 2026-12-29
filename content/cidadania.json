@@ -1,0 +1,156 @@
+{
+  "cidadania": [
+    {
+      "nome": "Direitos Humanos",
+      "icone": "maos",
+      "grupo": "todos",
+      "texto": "O que são os direitos humanos, quem os protege e o que fazer quando não são respeitados.",
+      "recursos": [
+        {
+          "titulo": "Nações Unidas em português",
+          "url": "https://unric.org/pt/"
+        },
+        {
+          "titulo": "Amnistia Internacional Portugal",
+          "url": "https://www.amnistia.pt/"
+        }
+      ],
+      "ordem": 1,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Democracia e Instituições Políticas",
+      "icone": "bandeira",
+      "grupo": "todos",
+      "texto": "Como se decide em democracia, da associação de estudantes à Assembleia da República.",
+      "recursos": [
+        {
+          "titulo": "Parlamento dos Jovens",
+          "url": "https://jovens.parlamento.pt/"
+        },
+        {
+          "titulo": "Os 296 artigos da Constituição, na nossa escola",
+          "url": "participar.html#projetos"
+        }
+      ],
+      "ordem": 2,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Desenvolvimento Sustentável",
+      "icone": "globo",
+      "grupo": "todos",
+      "texto": "Ambiente, consumo e território, a começar pelo que fica à nossa porta.",
+      "recursos": [
+        {
+          "titulo": "Parque das Serras do Porto",
+          "url": "https://serrasdoporto.pt/"
+        },
+        {
+          "titulo": "Agência Portuguesa do Ambiente",
+          "url": "https://apambiente.pt"
+        }
+      ],
+      "ordem": 3,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Literacia Financeira e Empreendedorismo",
+      "icone": "alvo",
+      "grupo": "todos",
+      "texto": "Poupar, consumir com critério e pôr uma ideia a andar.",
+      "recursos": [
+        {
+          "titulo": "Formação financeira · RBE",
+          "url": "https://www.rbe.mec.pt/np4/Plano-Nacional-Literacia-Financeira.html"
+        },
+        {
+          "titulo": "DECOJovem · RBE",
+          "url": "https://www.rbe.mec.pt/np4/DECOJovem.html"
+        }
+      ],
+      "ordem": 4,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Saúde",
+      "icone": "estrela",
+      "grupo": "ciclo",
+      "texto": "Saúde física e psicológica, com fontes que não vendem nada.",
+      "recursos": [
+        {
+          "titulo": "SNS 24",
+          "url": "https://www.sns24.gov.pt/"
+        },
+        {
+          "titulo": "eu sinto.me",
+          "url": "https://eusinto.me/"
+        }
+      ],
+      "ordem": 5,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Risco e Segurança Rodoviária",
+      "icone": "escudo",
+      "grupo": "ciclo",
+      "texto": "Prevenir acidentes na estrada e saber agir numa emergência.",
+      "recursos": [
+        {
+          "titulo": "Segurança rodoviária · ANSR",
+          "url": "https://www.ansr.pt/"
+        },
+        {
+          "titulo": "Proteção Civil",
+          "url": "https://prociv.gov.pt/pt/"
+        }
+      ],
+      "ordem": 6,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Pluralismo e Diversidade Cultural",
+      "icone": "pessoas",
+      "grupo": "ciclo",
+      "texto": "Viver com quem tem outra língua, outra origem ou outra forma de pensar.",
+      "recursos": [
+        {
+          "titulo": "AIMA, integração e migrações",
+          "url": "https://aima.gov.pt/pt"
+        },
+        {
+          "titulo": "Igualdade de género · CIG",
+          "url": "https://www.cig.gov.pt/"
+        },
+        {
+          "titulo": "Livros noutras línguas",
+          "url": "ler.html#digital=linguas"
+        }
+      ],
+      "ordem": 7,
+      "estado": "publicado"
+    },
+    {
+      "nome": "Media",
+      "icone": "microfone",
+      "grupo": "ciclo",
+      "texto": "Ler as notícias, reconhecer a desinformação e cuidar do que se publica.",
+      "recursos": [
+        {
+          "titulo": "MILD, literacia digital · RBE",
+          "url": "https://www.rbe.mec.pt/np4/mild.html"
+        },
+        {
+          "titulo": "LEME, literacia mediática",
+          "url": "https://leme.gov.pt/"
+        },
+        {
+          "titulo": "Como resistir à desinformação? · RBE",
+          "url": "https://www.rbe.mec.pt/np4/5519.html"
+        }
+      ],
+      "ordem": 8,
+      "estado": "publicado"
+    }
+  ]
+}

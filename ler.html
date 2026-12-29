@@ -57,6 +57,12 @@
 /* ═══ CABEÇALHO DE SECÇÃO: o verbo ═══
    Cada formato abre com um ícone grande e um verbo — ler, ouvir, ver.
    É o que torna a hierarquia legível antes de se ler uma única linha. */
+.cfam{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3)}
+.cfam-c{display:flex;flex-direction:column;align-items:flex-start;background:var(--branco);
+  border:1px solid var(--linha);border-radius:var(--r-cartao);padding:var(--e-4)}
+.cfam-c h3{font-size:var(--t-corpo);font-weight:800;margin:0 0 var(--e-2);color:var(--tinta)}
+.cfam-c p{margin:0 0 var(--e-3);font-size:var(--t-peq);line-height:var(--lh-corpo);flex:1}
+@media(max-width:860px){.cfam{grid-template-columns:1fr}}
 .cverbo{display:flex;align-items:flex-start;gap:var(--e-3);margin:0 0 var(--e-4)}
 .cverbo .cv-ico{display:grid;place-items:center;width:52px;height:52px;flex:none;
   border-radius:var(--r-cartao);background:var(--menta-wash);color:var(--menta-escura);border:1px solid var(--menta)}
@@ -182,7 +188,7 @@
   <!-- ─── índice dos formatos ─── -->
   <nav class="cformatos" aria-label="Formatos de leitura">
     <div class="cwrap">
-      <!-- Os cinco formatos deixaram de ser secções e passaram a separadores
+      <!-- Os formatos deixaram de ser secções e passaram a separadores
            dentro de «O que estamos a descobrir». O índice leva ao bloco e
            abre o separador certo, pelo fragmento do endereço. -->
       <ul>
@@ -190,9 +196,8 @@
         <li><a href="#livros"><span data-ico="livro"></span>Ler</a></li>
         <li><a href="#digital=ler"><span data-ico="monitor"></span>Ler no ecrã</a></li>
         <li><a href="#digital=ouvir"><span data-ico="auscultador"></span>Ouvir</a></li>
-        <li><a href="#digital=escutar"><span data-ico="microfone"></span>Escutar</a></li>
-        <li><a href="#digital=ver"><span data-ico="camara"></span>Ver</a></li>
-        <li><a href="#digital=aceder"><span data-ico="maos"></span>Aceder</a></li>
+        <li><a href="#digital=linguas"><span data-ico="globo"></span>Noutra língua</a></li>
+        <li><a href="#familia"><span data-ico="pessoas"></span>Em família</a></li>
       </ul>
     </div>
   </nav>
@@ -202,7 +207,7 @@
     <div class="cwrap">
       <div class="cfilete" data-revela></div>
       <h2 class="ctit" data-revela id="t-des">O que a Biblioteca está a destacar</h2>
-      <p class="clead">São estas as escolhas da Biblioteca: cinco livros em papel, à espera
+      <p class="clead">São estas as escolhas da Biblioteca: quatro livros em papel, à espera
         na estante, e quatro descobertas noutros formatos. Poucas de cada vez, e cada uma com
         a razão pela qual vale a pena, que é o trabalho de uma biblioteca.</p>
       <div class="rec-carril" id="destaques-livros" tabindex="0" role="group"
@@ -241,22 +246,52 @@
        O QUE ESTAMOS A DESCOBRIR — as plataformas, em separadores.
        Eram seis secções seguidas, uma por formato, cada uma com a sua faixa
        de cartões: lia-se como um inventário e a página não acabava. Passa a
-       ser um bloco só, com cinco verbos em separadores, e de cada vez só o
+       ser um bloco só, com separadores, e de cada vez só o
        que interessa a quem escolheu um deles.
 
        Deixou de apresentar obras concretas e passou a apresentar as
        plataformas onde elas estão. Uma obra envelhece e um endereço morre;
        uma plataforma dura, e quem lá chega escolhe por si.
+
+       A 29/12/2026 passaram de treze, em cinco separadores, para doze em
+       três: ler, ouvir e noutra língua. O Gutenberg e o LibriVox são quase
+       todos em inglês e deixaram de vir à frente do que está em português.
        ═══════════════════════════════════════════════════════════════ -->
   <section class="csec de-papel para-areia" data-amb id="digital" data-seccao
            aria-labelledby="t-dig">
     <div class="cwrap">
       <div class="cverbo"><span class="cv-ico" data-ico="globo"></span>
-        <div><h2 class="ctit" data-revela id="t-dig">O que estamos a descobrir</h2>
-          <p class="clead">O que a Biblioteca escolheu noutros formatos.
-            Abrem em separador novo.</p></div>
+        <div><h2 class="ctit" data-revela id="t-dig">Ler e ouvir fora da estante</h2>
+          <p class="clead">Livros digitais, audiolivros e conversas sobre livros, quase tudo de
+            acesso livre. Abrem em separador novo.</p></div>
       </div>
       <div class="plataformas" id="plataformas"></div>
+      <p class="cnota" id="ler-verificado" hidden></p>
+    </div>
+  </section>
+
+  <!-- ═══ LER EM FAMÍLIA ═══ Entrou a 29/12/2026, ligada às «Vozes da Família». -->
+  <section class="csec de-areia para-menta" data-amb id="familia" aria-labelledby="t-fam">
+    <div class="cwrap">
+      <div class="cverbo"><span class="cv-ico" data-ico="pessoas"></span>
+        <div><h2 class="ctit" data-revela id="t-fam">Ler em família</h2>
+          <p class="clead">Bastam uns minutos por dia. Não é preciso gostar de ler nem ter livros
+            em casa: basta um livro emprestado e alguém com quem falar dele.</p></div>
+      </div>
+      <div class="cfam">
+        <div class="cfam-c"><h3>Vozes da Família</h3>
+          <p>Desafios de leitura partilhada em casa, gravados em podcast. Fazem parte do projeto
+            «Palavras em Ação».</p>
+          <a class="cbt linha peq" href="participar.html#projeto-palavras">Conhecer o projeto</a></div>
+        <div class="cfam-c"><h3>Um livro para os dois</h3>
+          <p>Os livros que o teu ano lê nas aulas de Português servem bem para começar. Os
+            encarregados de educação podem requisitar dois documentos por 15 dias.</p>
+          <a class="cbt linha peq" href="encontrar.html#obras">Ver as obras de cada ano</a></div>
+        <div class="cfam-c"><h3>Na Biblioteca Municipal</h3>
+          <p>Quem se inscreve na Biblioteca Municipal de Paredes pode também pedir livros digitais
+            e audiolivros emprestados, na BiblioLED.</p>
+          <a class="cbt linha peq" href="encontrar.html#biblioled">Como se faz</a></div>
+      </div>
     </div>
   </section>
 
@@ -332,17 +367,20 @@ window.renderPagina = function(){
 
   /* ── as plataformas, em separadores ── */
   renderPlataformas('plataformas', [
-    { id:'ler',     rotulo:'Ler no ecrã', icone:'monitor',
-      nota:'Obras completas, de acesso livre e legal. Abrem no telemóvel, no computador ou no leitor de e-books.' },
-    { id:'ouvir',   rotulo:'Ouvir',       icone:'auscultador',
-      nota:'Livros lidos em voz alta, para ouvir a caminho da escola ou com os olhos fechados.' },
-    { id:'escutar', rotulo:'Escutar',     icone:'microfone',
-      nota:'Conversas sobre livros, autores e ideias. Não são os livros: são as pessoas a falar deles.' },
-    { id:'ver',     rotulo:'Ver',         icone:'camara',
-      nota:'Vídeo que ajuda a perceber o que se lê, e a ver o que não se consegue imaginar.' },
-    { id:'aceder',  rotulo:'Aceder',      icone:'maos',
-      nota:'Nem toda a gente lê da mesma maneira. Serviços públicos e formatos para quem lê com os ouvidos, com os dedos ou noutra língua.' },
+    { id:'ler',     rotulo:'Ler no ecrã',   icone:'monitor',
+      nota:'Livros completos, de acesso legal, para ler no telemóvel, no computador ou no leitor de livros digitais.' },
+    { id:'ouvir',   rotulo:'Ouvir',         icone:'auscultador',
+      nota:'Livros lidos em voz alta e conversas sobre livros. As páginas da RTP pedem consentimento para publicidade: podes recusar.' },
+    { id:'linguas', rotulo:'Noutra língua', icone:'globo',
+      nota:'Para praticar as línguas que aprendes na escola, ou para ler em português se chegaste há pouco tempo.' },
   ]);
+
+  const lv = document.getElementById('ler-verificado');
+  const vd = (CONTEUDO.info || {}).ligacoesVerificadas;
+  if (lv && temTexto(vd)) {
+    lv.textContent = `Ligações verificadas a ${vd}. Se alguma não abrir, avisa a Biblioteca.`;
+    lv.hidden = false;
+  }
 
   /* ── navegação das faixas: botões + teclado ──
      O deslize com o rato continua a funcionar; os botões existem para quem
@@ -376,6 +414,6 @@ window.renderPagina = function(){
   });
 };
 </script>
-<script src="motor.js?v=9a889933"></script>
+<script src="motor.js?v=95904c60"></script>
 </body>
 </html>

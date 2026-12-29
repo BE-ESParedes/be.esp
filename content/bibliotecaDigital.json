@@ -1,13 +1,13 @@
 {
   "bibliotecaDigital": [
     {
-      "nome": "Biblioteca Digital Camões",
-      "descricao": "Literatura e cultura em língua portuguesa.",
+      "nome": "Projecto Adamastor",
+      "descricao": "Clássicos da literatura em português, em livro digital.",
       "tipo": "ebooks",
       "acesso": "livre",
-      "url": "https://bibliotecas.instituto-camoes.pt/",
+      "url": "https://projectoadamastor.org/",
       "verificado": true,
-      "imagem": "imagens/projetos/banner_logo.png",
+      "imagem": "",
       "icone": ""
     },
     {
@@ -48,36 +48,6 @@
       "url": "https://www.gutenberg.org",
       "verificado": true,
       "imagem": "imagens/projetos/pg-logo-new.jpg",
-      "icone": ""
-    },
-    {
-      "nome": "DOAJ",
-      "descricao": "Revistas académicas de acesso aberto.",
-      "tipo": "imprensa",
-      "acesso": "livre",
-      "url": "https://doaj.org",
-      "verificado": true,
-      "imagem": "imagens/projetos/transferir.png",
-      "icone": "globo"
-    },
-    {
-      "nome": "DOAB",
-      "descricao": "Livros académicos de acesso aberto.",
-      "tipo": "ebooks",
-      "acesso": "livre",
-      "url": "https://www.doabooks.org",
-      "verificado": true,
-      "imagem": "imagens/projetos/transferir.jpeg",
-      "icone": ""
-    },
-    {
-      "nome": "PressReader",
-      "descricao": "O PressReader permite aceder a mais de 7.000 publicações de cerca de 120 a 150 países.",
-      "tipo": "imprensa",
-      "acesso": "livre",
-      "url": "https://www.pressreader.com/catalog",
-      "verificado": true,
-      "imagem": "imagens/projetos/images.jpeg",
       "icone": ""
     },
     {

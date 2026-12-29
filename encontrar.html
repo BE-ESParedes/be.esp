@@ -276,6 +276,39 @@
   .ccarril,.cpassos{scroll-behavior:auto}
   .cajuda .ca-seta{transition:none}
 }
+
+/* ═══ ESTANTES TEMÁTICAS E BIBLIOLED (29/12/2026) ═══ */
+.ctm-tabs{display:flex;flex-wrap:wrap;gap:var(--e-2);margin:0 0 var(--e-3)}
+.ctm-tab{min-height:44px;padding:var(--e-2) var(--e-3);background:var(--branco);border:2px solid var(--linha);
+  border-radius:var(--r-pilula);font:inherit;font-size:var(--t-peq);font-weight:700;color:var(--tinta);cursor:pointer}
+.ctm-tab:hover{border-color:var(--menta);background:var(--menta-wash)}
+.ctm-tab[aria-selected="true"]{background:var(--menta);border-color:var(--menta)}
+.ctm-nota{margin:0 0 var(--e-3);font-size:var(--t-peq);color:var(--cinza-legivel)}
+.ctm-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--e-2)}
+.ctm-lista li{display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);background:var(--branco);
+  border:1px solid var(--linha);border-radius:var(--r-cartao);padding:12px var(--e-3)}
+.ctm-lista .tx{min-width:0}
+.ctm-lista b{display:block;font-size:var(--t-peq);line-height:var(--lh-sub);color:var(--tinta)}
+.ctm-lista .tx span{display:block;font-size:var(--t-micro);color:var(--cinza-legivel)}
+.ctm-lista code{flex:0 1 auto;max-width:46%;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:var(--t-micro);
+  font-weight:700;color:var(--tinta);background:var(--dourado-wash);border:1px solid var(--dourado-linha);
+  border-radius:var(--r-peq);padding:var(--e-1) var(--e-2)}
+.ctm-sub{font-size:var(--t-corpo);font-weight:800;margin:var(--e-4) 0 var(--e-3);color:var(--tinta)}
+.ctm-liga{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e-2)}
+.ctm-liga a{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-cartao);
+  padding:var(--e-3);text-decoration:none;color:inherit}
+.ctm-liga a:hover{border-color:var(--menta);background:var(--menta-wash)}
+.ctm-liga b{display:block;font-size:var(--t-peq);color:var(--tinta);line-height:var(--lh-sub)}
+.ctm-liga span{display:block;margin-top:var(--e-1);font-size:var(--t-micro);color:var(--cinza-legivel)}
+.ctm-passos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3)}
+.ctm-passos li{counter-increment:p;background:var(--branco);border:1px solid var(--linha);
+  border-radius:var(--r-cartao);padding:var(--e-4)}
+.ctm-passos li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+  background:var(--menta);color:var(--tinta);font-weight:800;margin-bottom:12px}
+.ctm-passos b{display:block;font-size:var(--t-corpo);color:var(--tinta);margin-bottom:var(--e-1)}
+.ctm-passos span{font-size:var(--t-peq);color:var(--cinza-legivel);line-height:var(--lh-corpo)}
+@media(max-width:860px){.ctm-lista,.ctm-passos{grid-template-columns:1fr}.ctm-liga{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.ctm-liga{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="p-encontrar">
@@ -449,10 +482,30 @@
     </div>
   </section>
 
+  <!-- ═══ OBRAS DO TEU ANO ═══
+       Entrou a 29/12/2026. São as obras das listas das Aprendizagens
+       Essenciais de Português (2018) que existem mesmo na Biblioteca, com a
+       cota do catálogo. Vivem em estantesTematicas.json, editável no painel. -->
+  <section class="csec de-areia para-papel" data-amb id="obras" aria-labelledby="t-obr">
+    <div class="cwrap">
+      <div class="cpergunta">
+        <span class="cp-ico" data-ico="livro"></span>
+        <div>
+          <h2 class="ctit" data-revela id="t-obr">Obras do teu ano</h2>
+          <p class="csub">Português, do 7.º ao 12.º</p>
+        </div>
+      </div>
+      <p class="clead">Escolhe o ano. Estas são as obras das Aprendizagens Essenciais de Português
+        que temos na estante. O teu professor diz-te quais vão ser lidas na tua turma.</p>
+      <div class="ctm-tabs" id="obras-anos" role="tablist" aria-label="Ano de escolaridade"></div>
+      <div id="obras-painel" role="tabpanel"></div>
+    </div>
+  </section>
+
   <!-- ─── 4 · Ainda não sabes o que ler? ───
        As recomendações vivem em LER, que é o seu lugar. Aqui fica o
        caminho, para não haver o mesmo conteúdo em dois sítios. -->
-  <section class="csec de-areia para-papel" data-amb id="sugestoes" aria-labelledby="t-sug">
+  <section class="csec de-papel para-areia" data-amb id="sugestoes" aria-labelledby="t-sug">
     <div class="cwrap">
       <div class="cpergunta">
         <span class="cp-ico" data-ico="estrela"></span>
@@ -473,8 +526,51 @@
     </div>
   </section>
 
+  <!-- ═══ PAREDES E A REGIÃO ═══ -->
+  <section class="csec de-areia para-papel" data-amb id="regiao" aria-labelledby="t-reg">
+    <div class="cwrap">
+      <div class="cpergunta">
+        <span class="cp-ico" data-ico="local"></span>
+        <div>
+          <h2 class="ctit" data-revela id="t-reg">Paredes e a região</h2>
+          <p class="csub">A história de cá, nas nossas estantes</p>
+        </div>
+      </div>
+      <p class="clead">Monografias, banda desenhada, a Rota do Românico e as publicações da
+        nossa escola. Servem para um trabalho, para uma visita de estudo ou por curiosidade.</p>
+      <div id="regiao-livros"></div>
+      <h3 class="ctm-sub">Para continuar fora da Biblioteca</h3>
+      <div class="ctm-liga" id="regiao-ligacoes"></div>
+    </div>
+  </section>
+
+  <!-- ═══ BIBLIOLED ═══ -->
+  <section class="csec de-papel para-areia" data-amb id="biblioled" aria-labelledby="t-bl">
+    <div class="cwrap">
+      <div class="cpergunta">
+        <span class="cp-ico" data-ico="monitor"></span>
+        <div>
+          <h2 class="ctit" data-revela id="t-bl">Livros emprestados no telemóvel</h2>
+          <p class="csub">BiblioLED, em três passos</p>
+        </div>
+      </div>
+      <p class="clead">A BiblioLED empresta livros digitais e audiolivros de graça, através das
+        bibliotecas municipais. A de Paredes faz parte.</p>
+      <ol class="ctm-passos">
+        <li><b>Inscreve-te como leitor</b><span>Na Biblioteca Municipal de Paredes, no Parque José
+          Guilherme. Se és menor, pergunta lá o que é preciso levar.</span></li>
+        <li><b>Instala a aplicação</b><span>Procura «BiblioLED» no telemóvel ou no tablet. No
+          computador, lê-se no próprio site.</span></li>
+        <li><b>Entra com o teu número de leitor</b><span>Escolhe a Biblioteca de Paredes, procura
+          um livro e pede-o emprestado.</span></li>
+      </ol>
+      <p style="margin:var(--e-4) 0 0"><a class="cbt" href="https://www.biblioled.gov.pt/about"
+         target="_blank" rel="noopener">Conhecer a BiblioLED</a></p>
+    </div>
+  </section>
+
   <!-- ─── 5 · Precisas de ajuda? ─── -->
-  <section class="csec de-papel para-menta" data-amb id="ajuda" aria-labelledby="t-aju">
+  <section class="csec de-areia para-menta" data-amb id="ajuda" aria-labelledby="t-aju">
     <div class="cwrap">
       <div class="csempre">
         <h2 id="t-aju">Precisas de ajuda?</h2>
@@ -613,16 +709,50 @@ window.renderPagina = function(){
   /* «Ver as zonas da Biblioteca» saiu a 25/08/2026 com a barra de botões:
      levava para outra página a meio de um percurso que ainda não acabou. */
 
-  /* ── 6 · plataformas digitais ── */
-  const TIPOS = {ebooks:'E-books', audiolivros:'Audiolivros',
-                 imprensa:'Jornais e revistas', repositorios:'Repositórios'};
-  const cd = document.getElementById('carril-digital');
-  if (cd) cd.innerHTML = (CONTEUDO.bibliotecaDigital||[]).map(x =>
-    `<a class="cplat" ${linkAttrs(x.url)}>
-       <span class="ic">${icone(x.icone||'globo',20)}</span>
-       <h4>${esc(x.nome)}</h4><p>${esc(x.descricao||'')}</p>
-       ${x.verificado ? '<span class="selo">✓ verificado</span>' : ''}
-     </a>`).join('');
+  /* ── obras do teu ano, e Paredes e a região ── */
+  (function () {
+    const todas = publicados('estantesTematicas').filter(e => (e.livros || []).length);
+    const lista = e => `
+      ${temTexto(e.nota) ? `<p class="ctm-nota">${esc(e.nota)}</p>` : ''}
+      <ul class="ctm-lista">${e.livros.map(l => `
+        <li><span class="tx"><b>${esc(l.titulo)}</b>
+          ${temTexto(l.autor) ? `<span>${esc(l.autor)}</span>` : ''}</span>
+          ${temTexto(l.cota) ? `<code>${esc(l.cota)}</code>` : ''}</li>`).join('')}</ul>`;
+
+    const anos = todas.filter(e => e.grupo === 'ano');
+    const tabs = document.getElementById('obras-anos');
+    const pn = document.getElementById('obras-painel');
+    if (!anos.length) document.getElementById('obras').setAttribute('hidden', '');
+    else {
+      tabs.innerHTML = anos.map(e =>
+        `<button type="button" class="ctm-tab" role="tab" aria-controls="obras-painel">${esc(e.nome)}</button>`).join('');
+      const mostra = n => {
+        pn.innerHTML = lista(anos[n]);
+        [...tabs.children].forEach((b, k) => {
+          b.setAttribute('aria-selected', String(k === n));
+          b.tabIndex = k === n ? 0 : -1;
+        });
+      };
+      tabs.addEventListener('click', e => {
+        const b = e.target.closest('.ctm-tab'); if (b) mostra([...tabs.children].indexOf(b));
+      });
+      tabs.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault();
+        const at = [...tabs.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+        const n = (at + d + anos.length) % anos.length;
+        mostra(n); tabs.children[n].focus();
+      });
+      mostra(0);
+    }
+
+    const regiao = todas.find(e => e.grupo === 'regiao');
+    if (!regiao) { document.getElementById('regiao').setAttribute('hidden', ''); return; }
+    document.getElementById('regiao-livros').innerHTML = lista(regiao);
+    document.getElementById('regiao-ligacoes').innerHTML = (regiao.ligacoes || []).map(l =>
+      `<a ${linkAttrs(l.url)}><b>${esc(l.titulo)}</b>${
+        temTexto(l.descricao) ? `<span>${esc(l.descricao)}</span>` : ''}</a>`).join('');
+  })();
 
   /* ── navegação das faixas: botões + teclado ──
      O deslize com o rato continua a funcionar; os botões existem para quem
@@ -666,6 +796,6 @@ function extrairYouTube(u){
   return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u) ? u : '');
 }
 </script>
-<script src="motor.js?v=9a889933"></script>
+<script src="motor.js?v=95904c60"></script>
 </body>
 </html>

@@ -6,7 +6,9 @@
       "estado": "ativo",
       "imagem": "imagens/projetos/leituras-com-a-biblioteca.jpg",
       "alt": "Jovem a ler sentada num cadeirão junto a uma janela, numa biblioteca",
-      "icone": "microfone"
+      "icone": "microfone",
+      "projetoDoAno": true,
+      "url": "https://www.rbe.mec.pt/np4/826.html"
     },
     {
       "nome": "Clube de Leitura do Secundário",

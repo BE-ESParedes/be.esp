@@ -18,8 +18,8 @@
    Decisão de 28/07/2026: a página deixa de estar organizada por tipo
    de documento e passa a estar organizada por objetivo do aluno.
    Entra-se por «hoje quero…» e o percurso abre no lugar.
-   Três percursos completos; os outros três anunciam-se em preparação
-   em vez de abrirem para o vazio.
+   Os seis percursos estão completos desde 29/12/2026. Um percurso marcado
+   «em preparação» no painel anuncia-se em vez de abrir para o vazio.
    ═══════════════════════════════════════════════════════════════ */
 /* Os seis tokens que #p-aprender redeclarava saíram a 26/08/2026 para :root,
    em estilos.css: quatro eram apelidos de tokens globais e dois estavam
@@ -104,7 +104,7 @@
 .apc-fim p{margin:0;color:var(--cinza);font-size:var(--t-peq)}
 
 /* ═══ CARRIL PARTILHADO ═══
-   Guias, disciplinas e «onde ir buscar» usam todos o mesmo cartão: uma
+   As disciplinas e a área de docentes usam o mesmo cartão: uma
    moldura 16:10 com a imagem do sítio de destino, título e uma linha a
    dizer para que serve. Enquanto a imagem não for carregada, a moldura
    mostra o endereço em vez de ficar em branco (28/07/2026). */
@@ -123,10 +123,6 @@
 .anav button[disabled]{opacity:.35;cursor:default}
 /* .acarril e .asite passaram para o estilos.css a 31/08/2026:
    servem agora também a página Ler. */
-
-/* ═══ GUIAS E REFERENCIAIS ═══ */
-.aguioes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3)}
-.aguioes .asite{flex:auto}
 
 /* ═══ DISCIPLINAS ═══ */
 .adiscs{display:flex;flex-wrap:wrap;gap:var(--e-2);margin-bottom:var(--e-4)}
@@ -179,7 +175,11 @@
 .adoc-bt:hover{text-decoration:underline}
 .adoc-bt:focus-visible{outline:3px solid var(--dourado);outline-offset:2px;border-radius:var(--r-peq)}
 
-/* ═══ ONDE IR BUSCAR ═══ (usa o carril partilhado) */
+/* ═══ CIDADANIA E DOCENTES ═══ */
+.acid-tit{font-size:var(--t-corpo);font-weight:800;margin:var(--e-4) 0 var(--e-3);color:var(--tinta)}
+.acid-tit:first-child{margin-top:0}
+.adoc-recursos{margin-top:var(--e-5)}
+.averif{margin:var(--e-3) 0 0;font-size:var(--t-micro);color:var(--cinza-legivel)}
 
 /* ═══ FECHO ═══ */
 .afecho{background:linear-gradient(140deg,var(--branco) 0%,var(--areia) 55%,var(--menta-wash) 100%);
@@ -190,14 +190,14 @@
 .afecho p{margin:0 0 var(--e-4);max-width:56ch;color:var(--cinza);font-size:var(--t-corpo);line-height:var(--lh-corpo)}
 
 @media(max-width:980px){
-  .aobjs,.aguioes,.adocs{grid-template-columns:repeat(2,1fr)}
+  .aobjs,.adocs{grid-template-columns:repeat(2,1fr)}
   .aseta{display:none}
   .alit{gap:12px}
   .aetapa{flex:0 0 200px}
 }
 @media(max-width:620px){
   .asec{padding:var(--e-3) 0}
-  .aobjs,.aguioes,.adocs{grid-template-columns:1fr}
+  .aobjs,.adocs{grid-template-columns:1fr}
   .asite{flex:0 0 210px}
   .anav{display:none}
   .apasso{padding-left:48px}
@@ -252,13 +252,15 @@
     </div>
   </section>
 
-  <!-- ═══ GUIÕES ═══ -->
-  <section class="asec de-papel para-menta" data-amb id="guioes" aria-labelledby="t-gui">
+  <!-- ═══ LITERACIA ═══ -->
+  <section class="asec de-papel para-menta" data-amb id="literacia" aria-labelledby="t-lit">
     <div class="awrap">
       <div class="afilete" data-revela></div>
-      <h2 class="atit" data-revela id="t-gui">Guias e referenciais</h2>
-      <p class="alead">Os guias oficiais em que a Biblioteca se apoia.</p>
-      <div class="aguioes" id="guioes-lista"></div>
+      <h2 class="atit" data-revela id="t-lit">Literacia digital</h2>
+      <p class="alead">Seis competências, por esta ordem, segundo o referencial da RBE.</p>
+      <div class="alit" id="literacia-lista"></div>
+      <p style="margin-top:20px"><a class="abt linha peq" href="https://www.rbe.mec.pt/np4/mild.html"
+         target="_blank" rel="noopener">Abrir o MILD, da RBE &rarr;</a></p>
     </div>
   </section>
 
@@ -267,21 +269,26 @@
     <div class="awrap">
       <div class="afilete" data-revela></div>
       <h2 class="atit" data-revela id="t-dis">Aprender por disciplina</h2>
-      <p class="alead">Recursos escolhidos com os professores. Escolhe a disciplina.</p>
+      <p class="alead">Poucos recursos por disciplina, gratuitos sempre que possível, com a
+        indicação de para quem são. Os que abrem fora do site abrem em separador novo.</p>
       <div class="adiscs" id="disciplinas-botoes" role="tablist" aria-label="Disciplinas"></div>
       <div class="adisc-painel" id="disciplinas-painel" role="tabpanel"></div>
+      <p class="averif" data-verificado hidden></p>
     </div>
   </section>
 
-  <!-- ═══ LITERACIA ═══ -->
-  <section class="asec de-papel para-menta" data-amb id="literacia" aria-labelledby="t-lit">
+  <!-- ═══ CIDADANIA ═══
+       Entrou a 29/12/2026. As oito dimensões são as da Estratégia Nacional
+       de Educação para a Cidadania de 2025: quatro são obrigatórias em todos
+       os anos, as outras quatro em pelo menos um ano de cada ciclo. O
+       conteúdo está em cidadania.json, editável no painel. -->
+  <section class="asec de-papel para-menta" data-amb id="cidadania" aria-labelledby="t-cid">
     <div class="awrap">
       <div class="afilete" data-revela></div>
-      <h2 class="atit" data-revela id="t-lit">Literacia digital</h2>
-      <p class="alead">Seis competências, por esta ordem, segundo o referencial da RBE.</p>
-      <div class="alit" id="literacia-lista"></div>
-      <p style="margin-top:20px"><a class="abt linha peq" href="https://mild.rbe.mec.pt"
-         target="_blank" rel="noopener">Portal MILD da RBE &rarr;</a></p>
+      <h2 class="atit" data-revela id="t-cid">Cidadania e Desenvolvimento</h2>
+      <p class="alead">As oito dimensões da disciplina, e por onde começar em cada uma. Abre a
+        que estás a trabalhar.</p>
+      <div id="cidadania-lista"></div>
     </div>
   </section>
 
@@ -294,22 +301,14 @@
         que é preciso e com que antecedência. Os procedimentos são os do Manual da Biblioteca,
         e o código que aparece em cada um é onde estão escritos por inteiro.</p>
       <div class="adoc-bloco"><div class="adocs" id="docentes-lista"></div></div>
-    </div>
-  </section>
-
-  <!-- ═══ LIGAÇÕES ═══ -->
-  <section class="asec de-papel para-menta" data-amb id="ligacoes" aria-labelledby="t-lig">
-    <div class="awrap">
-      <div class="afilete" data-revela></div>
-      <h2 class="atit" data-revela id="t-lig">Onde ir buscar</h2>
-      <p class="alead">Sítios validados pela Biblioteca, de acesso livre. Abrem em
-        separador novo.</p>
-      <div id="ligacoes-lista"></div>
+      <!-- Os antigos «Guias e referenciais» e «Onde ir buscar» juntaram-se
+           aqui a 29/12/2026: eram para docentes, ou repetiam as disciplinas. -->
+      <div class="adoc-recursos" id="docentes-recursos"></div>
     </div>
   </section>
 
   <!-- ═══ FECHO ═══ -->
-  <section class="asec de-menta para-menta" data-amb>
+  <section class="asec de-papel para-menta" data-amb>
     <div class="awrap">
       <div class="afecho">
         <h2>Não encontraste o que precisavas?</h2>
@@ -429,8 +428,7 @@ window.renderPagina = function(){
     document.getElementById('objetivos').scrollIntoView({behavior:'smooth'});
   });
 
-  /* ── Guiões ── */
-  /* ── Cartão de sítio, partilhado por guias, disciplinas e «onde ir buscar» ──
+  /* ── Cartão de sítio, partilhado pelas disciplinas e pela área de docentes ──
      A moldura mostra a imagem da página de destino. Enquanto essa imagem não
      for carregada pelo painel, mostra o endereço — nunca fica em branco. */
   function dominio(u){
@@ -497,14 +495,53 @@ window.renderPagina = function(){
     });
   }
 
-  /* ── Guias e referenciais ── */
-  const gl = document.getElementById('guioes-lista');
-  if (gl) gl.innerHTML = (CONTEUDO.guioes||[]).map(cartaoSite).join('');
+  /* ── Para docentes: referenciais e programas ──
+     Duas faixas, a partir do campo «grupo» de guioes.json. */
+  const gl = document.getElementById('docentes-recursos');
+  if (gl) {
+    gl.innerHTML = [['referenciais', 'Referenciais e recursos', 'cerebro'],
+                    ['programas', 'Programas a que uma turma se pode juntar', 'maos']]
+      .map(([id, nome, ic]) => {
+        const itens = publicados('guioes').filter(x => (x.grupo || 'referenciais') === id);
+        return itens.length ? faixa(nome, ic, itens) : '';
+      }).join('');
+    ligarFaixas(gl);
+  }
+
+  /* ── Cidadania ── */
+  (function () {
+    const el = document.getElementById('cidadania-lista'); if (!el) return;
+    const todas = publicados('cidadania');
+    if (!todas.length) { document.getElementById('cidadania').setAttribute('hidden', ''); return; }
+    el.innerHTML = [['todos', 'Em todos os anos'], ['ciclo', 'Em alguns anos de cada ciclo']].map(([id, nome]) => {
+      const itens = todas.filter(x => x.grupo === id);
+      return !itens.length ? '' : `<h3 class="acid-tit">${esc(nome)}</h3>
+        <div class="exp-grelha">${itens.map(x => `
+          <details class="exp">
+            <summary>
+              <span class="exp-ico">${icone(x.icone || 'maos', 20)}</span>
+              <span class="exp-tx"><b>${esc(x.nome)}</b>
+                ${temTexto(x.texto) ? `<span class="res">${esc(x.texto)}</span>` : ''}</span>
+              <span class="exp-mais" aria-hidden="true">&rsaquo;</span>
+            </summary>
+            <div class="exp-corpo"><div class="exp-liga">${(x.recursos || [])
+              .map(r => `<a ${linkAttrs(r.url)}>${esc(r.titulo)}</a>`).join('')}</div></div>
+          </details>`).join('')}</div>`;
+    }).join('');
+  })();
+
+  /* ── a data da última verificação das ligações (info.json) ── */
+  document.querySelectorAll('[data-verificado]').forEach(p => {
+    const d = (CONTEUDO.info || {}).ligacoesVerificadas;
+    if (!temTexto(d)) return;
+    p.textContent = `Ligações verificadas a ${d}. Se alguma não abrir, avisa a Biblioteca.`;
+    p.hidden = false;
+  });
 
   /* ── Aprender por disciplina ──
      Escolhe-se a disciplina numa pílula e os recursos abrem em faixa
      horizontal, como no Catálogo. */
-  const D  = CONTEUDO.disciplinas || [];
+  const D  = publicados('disciplinas');
   const db = document.getElementById('disciplinas-botoes');
   const dp = document.getElementById('disciplinas-painel');
   function pintaDisciplina(n){
@@ -575,24 +612,8 @@ window.renderPagina = function(){
     }).join('');
   }
 
-  /* ── Onde ir buscar: uma faixa por grupo ── */
-  const GRUPOS = [
-    {nome:'Ler',                   ic:'livro'},
-    {nome:'Investigar',            ic:'lupa'},
-    {nome:'Escrever',              ic:'ficheiro'},
-    {nome:'Criar',                 ic:'camara'},
-    {nome:'Aprender digitalmente', ic:'monitor'}
-  ];
-  const lg = document.getElementById('ligacoes-lista');
-  if (lg) {
-    lg.innerHTML = GRUPOS.map(g => {
-      const itens = (CONTEUDO.ligacoesUteis||[]).filter(x => x.grupo === g.nome);
-      return itens.length ? faixa(g.nome, g.ic, itens) : '';
-    }).join('');
-    ligarFaixas(lg);
-  }
 };
 </script>
-<script src="motor.js?v=9a889933"></script>
+<script src="motor.js?v=95904c60"></script>
 </body>
 </html>

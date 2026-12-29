@@ -447,8 +447,8 @@ a.bproj:hover{transform:translateY(-3px);box-shadow:var(--sombra-lg);border-colo
       <div class="bfilete" data-revela></div>
       <h2 class="btit" data-revela id="t-proj">Conhece os projetos da nossa escola</h2>
       <p class="blead">A Biblioteca não trabalha sozinha. Estes são os projetos e clubes da Escola
-        Secundária de Paredes com que nos cruzamos ao longo do ano, na pesquisa, na leitura,
-        na produção de conteúdos ou simplesmente cedendo o espaço. A lista completa e atualizada
+        Secundária de Paredes com que nos cruzamos ao longo do ano, e os parceiros de fora que
+        trabalham connosco. A lista completa e atualizada
         está na página da escola.</p>
       <div id="projetos-escola-lista"></div>
       <p style="margin:22px 0 0"><a class="bbt linha" id="link-escola" href="https://www.esparedes.pt/esp/"
@@ -632,7 +632,7 @@ window.renderPagina = function(){
   const fl = document.getElementById('faq-lista');
   if (fl) {
     fl.innerHTML = (CONTEUDO.faq||[]).map((f,n) =>
-      `<div class="item">
+      `<div class="item"${temTexto(f.id) ? ` data-faq="${esc(f.id)}"` : ''}>
          <button type="button" aria-expanded="false" aria-controls="r-${n}">
            ${esc(f.pergunta)}<span class="mais" aria-hidden="true">+</span></button>
          <p class="resp" id="r-${n}" hidden>${esc(f.resposta)}</p>
@@ -650,6 +650,19 @@ window.renderPagina = function(){
       }
     });
   }
+
+  /* «#agenda-faq=familias» abre logo a resposta com esse identificador. É
+     para onde leva o atalho dos encarregados de educação, no Início. */
+  function faqPorEndereco() {
+    const m = String(location.hash || '').match(/^#agenda-faq=([\w-]+)$/); if (!m || !fl) return;
+    const it = fl.querySelector(`[data-faq="${m[1]}"]`); if (!it) return;
+    const b = it.querySelector('button');
+    if (b.getAttribute('aria-expanded') !== 'true') b.click();
+    it.scrollIntoView({ block: 'center' });
+    b.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', faqPorEndereco);
+  requestAnimationFrame(faqPorEndereco);
 
   /* ── secções mantidas ── */
   /* Projetos da escola, agrupados por «Projetos» e «Clubes». Quem tem endereço
@@ -686,6 +699,6 @@ window.renderPagina = function(){
          <h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('');
 };
 </script>
-<script src="motor.js?v=9a889933"></script>
+<script src="motor.js?v=95904c60"></script>
 </body>
 </html>

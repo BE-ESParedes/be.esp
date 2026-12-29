@@ -1,6 +1,6 @@
 # Anexo · Referência do painel de edição
 
-**Os 52 formulários, campo a campo.** Este anexo é para consultar, não para ler
+**Os 53 formulários, campo a campo.** Este anexo é para consultar, não para ler
 de uma ponta à outra. Cada formulário diz onde é que o seu conteúdo aparece no
 site, o que é preciso preencher e o que é opcional.
 
@@ -52,6 +52,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **A imagem é um logótipo** — sim/não · opcional · por omissão: `False`
     Assenta a imagem inteira no fundo da página, sem a cortar numa caixa.
   - **Imagem esbatida ao fundo** — sim/não · opcional · por omissão: `False`
+  - **É o projeto do ano** — sim/não · opcional · por omissão: `False`
+    Junta ao cartaz a linha «A seguir», tirada do calendário do ano.
   - **Posição** — número · opcional
     Número. Menor aparece primeiro.
   - **Estado** — escolha · opcional · por omissão: `publicado`
@@ -77,6 +79,26 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
+
+### O que te traz cá? (atalhos do Início)
+
+**Onde aparece:** em atalhos do Início
+
+**Tem hoje:** 4 itens
+
+**Ficheiro:** `content/missoes.json`
+
+- **Atalhos** — lista · obrigatório
+  Os quatro atalhos logo abaixo da entrada. Cada um diz uma necessidade, nas palavras de quem chega, e leva a uma página do site.
+  - **O atalho** — texto curto · obrigatório
+    Na primeira pessoa. Ex.: Quero um livro.
+  - **Explicação** — texto curto · obrigatório
+  - **Ícone** — escolha · obrigatório
+  - **Para onde leva** — texto curto · obrigatório
+  - **Logótipo da plataforma** — imagem · opcional
+    Exportar até 300 KB. O painel escreve o caminho sozinho.
+  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
+    O que se vê na imagem, para quem não a vê.
 
 ### Livros da semana (Início e Encontrar)
 
@@ -183,7 +205,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Encontrar
 
-**Tem hoje:** 9 itens
+**Tem hoje:** 6 itens
 
 **Ficheiro:** `content/bibliotecaDigital.json`
 
@@ -205,6 +227,31 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Estado** — escolha · opcional · por omissão: `publicado`
     Em rascunho fica escrito mas não aparece no site.
 
+### Obras do teu ano e Paredes e a região
+
+**Onde aparece:** em Encontrar
+
+**Tem hoje:** 7 itens
+
+**Ficheiro:** `content/estantesTematicas.json`
+
+- **Estantes** — lista · obrigatório
+  Só entram títulos que existem na Biblioteca. Copie a cota do catálogo tal como lá está.
+  - **Nome** — texto curto · obrigatório
+    Ex.: 7.º ano
+  - **Onde aparece** — escolha · obrigatório
+  - **Nota** — texto longo · opcional
+  - **Livros** — lista · obrigatório
+    - **Título** — texto curto · obrigatório
+    - **Autor** — texto curto · opcional
+    - **Cota** — texto curto · opcional
+  - **Ligações (só em Paredes e a região)** — lista · opcional
+    - **Nome** — texto curto · obrigatório
+    - **Para que serve** — texto curto · opcional
+    - **Endereço** — texto curto · obrigatório
+  - **Posição** — número · opcional
+  - **Estado** — escolha · opcional · por omissão: `publicado`
+
 ### A prateleira do exemplo
 
 **Onde aparece:** em Encontrar
@@ -225,7 +272,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 ## 3 · Aprender
 
-*Apoio ao estudo e à pesquisa: disciplinas, guiões, percursos e fontes.*
+*Apoio ao estudo e à pesquisa: percursos, disciplinas, cidadania e a área de docentes.*
 
 ### Acesso rápido (aparece em Aprender)
 
@@ -252,24 +299,22 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Aprender
 
-**Tem hoje:** 9 itens
+**Tem hoje:** 16 itens
 
 **Ficheiro:** `content/disciplinas.json`
 
 - **Disciplinas** — lista · obrigatório
-  Os recursos por disciplina. Cada disciplina tem áreas (Leituras, Fontes, Dados…) e, dentro delas, os recursos. O formulário estava desatualizado: editava campos que a página já não lê.
+  Três a cinco recursos por disciplina. Cada ligação abre a página que interessa, diz para que anos serve e, se for o caso, que está noutra língua ou pede registo.
   - **Disciplina** — texto curto · obrigatório
   - **Ícone** — escolha · opcional
-  - **Áreas** — lista · opcional
-    Os agrupamentos que aparecem dentro da disciplina. Ex.: Leituras, Fontes, Dados e estatística.
-    - **Nome da área** — texto curto · obrigatório
-    - **Recursos desta área** — lista · opcional
-      - **Título** — texto curto · obrigatório
-      - **Endereço** — texto curto · opcional
-  - **Recursos (lista completa, com imagem)** — lista · opcional
-    A mesma lista, em plano, com a imagem de cada recurso. O título e a área têm de coincidir com os de cima.
+  - **Recursos** — lista · opcional
     - **Título** — texto curto · obrigatório
-    - **Área a que pertence** — texto curto · opcional
+    - **Etiqueta** — texto curto · opcional
+      Ex.: Gramática, Mapas, Simulações.
+    - **Para quem** — texto curto · opcional
+      Ex.: 3.º ciclo; Secundário; 7.º ao 12.º ano; Docentes.
+    - **Para que serve** — texto longo · opcional
+      Uma frase.
     - **Endereço** — texto curto · opcional
     - **Logótipo ou imagem** — imagem · opcional
       Exportar até 300 KB.
@@ -279,18 +324,41 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
 
-### Guiões e métodos de estudo
+### Cidadania e Desenvolvimento
 
 **Onde aparece:** em Aprender
 
 **Tem hoje:** 8 itens
 
+**Ficheiro:** `content/cidadania.json`
+
+- **Dimensões** — lista · obrigatório
+  As oito dimensões da Estratégia Nacional de Educação para a Cidadania de 2025.
+  - **Dimensão** — texto curto · obrigatório
+  - **Quando se trabalha** — escolha · obrigatório
+  - **Ícone** — escolha · opcional
+  - **O que é** — texto longo · opcional
+    Uma frase.
+  - **Por onde começar** — lista · opcional
+    - **Nome** — texto curto · obrigatório
+    - **Endereço** — texto curto · obrigatório
+  - **Posição** — número · opcional
+  - **Estado** — escolha · opcional · por omissão: `publicado`
+
+### Referenciais e programas (docentes)
+
+**Onde aparece:** em Aprender
+
+**Tem hoje:** 12 itens
+
 **Ficheiro:** `content/guioes.json`
 
-- **Guiões** — lista · obrigatório
+- **Referenciais e programas** — lista · obrigatório
+  As duas faixas que aparecem por baixo dos pedidos, na área de docentes de Aprender.
   - **Título** — texto curto · obrigatório
+  - **Faixa** — escolha · opcional · por omissão: `referenciais`
   - **Descrição** — texto longo · opcional
-  - **Ligação (PDF do OneDrive)** — texto curto · opcional
+  - **Ligação** — texto curto · opcional
   - **Fonte** — texto curto · opcional
     Quem publica. Ex.: Rede de Bibliotecas Escolares.
   - **Etiqueta** — texto curto · opcional
@@ -300,6 +368,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Exportar até 300 KB. O painel escreve o caminho sozinho.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
     O que se vê na imagem, para quem não a vê.
+  - **Posição** — número · opcional
+  - **Estado** — escolha · opcional · por omissão: `publicado`
 
 ### Percursos «hoje quero…»
 
@@ -378,7 +448,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Que formulário usa** — escolha · opcional
     O endereço vem de «Informação geral». Deixe vazio se usar a Ligação direta abaixo.
   - **Ligação direta** — texto curto · opcional
-    Só se o destino não for um formulário. Ex.: #guioes
+    Só se o destino não for um formulário. Ex.: #objetivos
   - **Assunto do correio** — texto curto · opcional
     Preenche o assunto quando não houver formulário.
   - **Logótipo da plataforma** — imagem · opcional
@@ -386,26 +456,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
-
-### Ligações úteis
-
-**Onde aparece:** em Aprender
-
-**Tem hoje:** 20 itens
-
-**Ficheiro:** `content/ligacoesUteis.json`
-
-- **Ligações** — lista · obrigatório
-  - **Grupo** — escolha · obrigatório
-  - **Nome** — texto curto · obrigatório
-  - **Ligação** — texto curto · opcional
-  - **Para que serve** — texto longo · opcional
-    Uma frase, que aparece por baixo do nome.
-  - **Tipo de acesso** — escolha · obrigatório
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### A Biblioteca explica
 
@@ -453,7 +503,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/semana.json`
 
 - **A descoberta da semana** — grupo · obrigatório
-  Quatro escolhas da equipa, uma por formato. Aparecem na página Ler e no Início. São referências, não cópias.
+  Quatro escolhas da equipa, uma por formato. Aparecem as quatro na página Ler e as duas primeiras no Início. São referências, não cópias.
   - **Período** — texto curto · opcional
     Ex.: Setembro de 2026. Só para a equipa se orientar.
   - **Frase de abertura** — texto longo · opcional
@@ -518,16 +568,16 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
 
-### Plataformas de leitura (Ler e Aprender)
+### Plataformas de leitura (Ler)
 
-**Onde aparece:** em Ler e Aprender
+**Onde aparece:** em Ler
 
-**Tem hoje:** 13 itens
+**Tem hoje:** 12 itens
 
 **Ficheiro:** `content/plataformas.json`
 
 - **Plataformas** — lista · obrigatório
-  Os sítios onde se lê, ouve e vê, agrupados nos cinco separadores da página Ler. São plataformas, não obras: uma obra envelhece e um endereço morre, uma plataforma dura.
+  Os sítios onde se lê, ouve e vê, agrupados nos três separadores da página Ler. São plataformas, não obras: uma obra envelhece e um endereço morre, uma plataforma dura.
   - **Nome** — texto curto · obrigatório
   - **Separador** — escolha · obrigatório
   - **Descrição** — texto longo · opcional
@@ -887,26 +937,56 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Nome** — texto curto · obrigatório
   - **Descrição** — texto longo · obrigatório
   - **Estado** — escolha · obrigatório
+  - **Ligação** — texto curto · opcional
+  - **É o projeto do ano** — sim/não · opcional · por omissão: `False`
+    Tem caixa própria no topo de Participar e não se repete na lista.
   - **Imagem** — imagem · opcional
     Opcional. Exportar até 300 KB.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
     O que se vê na imagem, para quem não a vê.
   - **Ícone** — escolha · opcional
 
-### Iniciativas nacionais (Participar e Início)
+### Concursos do concelho e da escola
 
-**Onde aparece:** em Participar e Início
+**Onde aparece:** em Participar
 
-**Tem hoje:** 27 itens
+**Tem hoje:** 1 item
+
+**Ficheiro:** `content/concursos.json`
+
+- **Concursos** — lista · obrigatório
+  - **Nome** — texto curto · obrigatório
+  - **Estado** — escolha · obrigatório
+  - **Quando** — texto curto · obrigatório
+  - **Para quem** — texto curto · obrigatório
+  - **Descrição** — texto longo · obrigatório
+  - **Último dia** — data · opcional
+    Depois deste dia o cartão sai do site sozinho.
+  - **Ligação** — texto curto · opcional
+  - **Imagem** — imagem · opcional
+  - **Descrição da imagem** — texto curto · opcional
+
+### Iniciativas de fora (Participar)
+
+**Onde aparece:** em Participar
+
+**Tem hoje:** 13 itens
 
 **Ficheiro:** `content/iniciativasNacionais.json`
 
 - **Iniciativas** — lista · obrigatório
-  Rever no início de cada ano letivo.
+  Só o que serve o 3.º ciclo ou o secundário e tem inscrição ou data este ano. Rever no início de cada ano letivo. Os programas para docentes estão em Aprender, em «Referenciais e programas».
   - **Nome** — texto curto · obrigatório
   - **Área** — escolha · obrigatório
   - **Descrição** — texto longo · obrigatório
-  - **Estado** — escolha · obrigatório
+  - **Para quem** — texto curto · opcional
+    Ex.: 3.º ciclo e secundário.
+  - **Prazo ou data** — texto curto · opcional
+    Como se lê no cartão. Ex.: Até 24 de março.
+  - **Último dia** — data · opcional
+    Depois deste dia a iniciativa sai do site sozinha.
+  - **Estado** — escolha · opcional · por omissão: `publicado`
+    Em rascunho fica escrita mas não aparece no site.
   - **Ligação oficial** — texto curto · opcional
   - **Imagem** — imagem · opcional
     Opcional. Exportar até 300 KB.
@@ -1019,11 +1099,13 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Conhecer
 
-**Tem hoje:** 5 itens
+**Tem hoje:** 6 itens
 
 **Ficheiro:** `content/faq.json`
 
 - **Perguntas** — lista · obrigatório
+  - **Identificador** — texto curto · opcional
+    Só para ligar diretamente a esta resposta: conhecer.html#agenda-faq=familias. Não mudar «familias»: é usado no Início.
   - **Pergunta** — texto curto · obrigatório
   - **Resposta** — texto longo · obrigatório
   - **Logótipo da plataforma** — imagem · opcional
@@ -1071,7 +1153,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Conhecer
 
-**Tem hoje:** 5 itens
+**Tem hoje:** 9 itens
 
 **Ficheiro:** `content/projetosEscola.json`
 
@@ -1080,7 +1162,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Ligação** — texto curto · opcional
   - **Descrição** — texto longo · opcional
   - **Grupo** — texto curto · opcional
-    Ex.: Projetos. Agrupa os cartões na página.
+    Clubes, Projetos ou Parceiros. Agrupa os cartões na página.
   - **Imagem** — imagem · opcional
     Opcional. Exportar até 300 KB.
   - **Ícone** — escolha · opcional
@@ -1110,6 +1192,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
       Ex.: Interrupção letiva do Natal
     - **Primeiro dia fechado** — data · obrigatório
     - **Último dia fechado** — data · obrigatório
+  - **Última verificação das ligações** — texto curto · opcional
+    Ex.: 29 de dezembro de 2026. Aparece em Aprender e em Ler. Verificar em setembro e em fevereiro.
   - **Localização** — texto curto · obrigatório
   - **Lugares** — texto curto · obrigatório
   - **Código RBE** — texto curto · obrigatório
@@ -1186,27 +1270,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 *Estas fichas gravam, mas nada delas aparece no site: o motor não as lê, ou não há página com o contentor onde apareceriam. Ficam aqui, à parte, para não se editarem por engano. A decidir uma a uma: ligar ao site ou retirar.*
 
-### Quero… (cartões de missão)
-
-> ⚠️ **Este formulário não muda nada no site neste momento.** Ou o motor não
-> lê o ficheiro, ou não há página com o contentor onde o conteúdo apareceria.
-> Grava sem dar erro, e não se vê. Está à espera de decisão: ligar ou retirar.
-
-**Tem hoje:** 6 itens
-
-**Ficheiro:** `content/missoes.json`
-
-- **Missões** — lista · obrigatório
-  - **Quero…** — texto curto · obrigatório
-    Comece por um verbo: encontrar, fazer, participar.
-  - **Explicação** — texto curto · obrigatório
-  - **Ícone** — escolha · obrigatório
-  - **Para onde leva** — texto curto · obrigatório
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
-
 ### Ferramentas
 
 > ⚠️ **Este formulário não muda nada no site neste momento.** Ou o motor não
@@ -1231,26 +1294,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Exportar até 300 KB. O painel escreve o caminho sozinho.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
     O que se vê na imagem, para quem não a vê.
-
-### Concursos
-
-> ⚠️ **Este formulário não muda nada no site neste momento.** Ou o motor não
-> lê o ficheiro, ou não há página com o contentor onde o conteúdo apareceria.
-> Grava sem dar erro, e não se vê. Está à espera de decisão: ligar ou retirar.
-
-**Tem hoje:** 1 item
-
-**Ficheiro:** `content/concursos.json`
-
-- **Concursos** — lista · obrigatório
-  - **Nome** — texto curto · obrigatório
-  - **Estado** — escolha · obrigatório
-  - **Quando** — texto curto · obrigatório
-  - **Para quem** — texto curto · obrigatório
-  - **Descrição** — texto longo · obrigatório
-  - **Ligação** — texto curto · opcional
-  - **Imagem** — imagem · opcional
-  - **Descrição da imagem** — texto curto · opcional
 
 ### Catálogo · Cinco passos do tutorial
 
