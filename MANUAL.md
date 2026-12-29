@@ -211,10 +211,10 @@ dela — não é preciso saber em que género de conteúdo ela cai.
 | **2 · Encontrar** | Estantes, catálogo e o exemplo da cota | 3 |
 | **3 · Aprender** | Disciplinas, guiões, percursos e fontes | 8 |
 | **4 · Ler** | O que se dá a ler e a ouvir, em papel e em ecrã | 8 |
-| **5 · Participar** | Notícias, agenda, exposições, projetos, trabalhos | 9 |
+| **5 · Participar** | Notícias, agenda, exposições, projetos, trabalhos | 11 |
 | **6 · Conhecer** | A Biblioteca, o espaço, a equipa, os documentos | 8 |
 | **Em todo o site** | Contactos, cartões fixos e a área da equipa | 3 |
-| **Sem efeito no site** | Fichas que gravam e não aparecem. A decidir. | 8 |
+| **Sem efeito no site** | Fichas que gravam e não aparecem. A decidir. | 6 |
 
 ### Campos que se repetem por todo o painel
 
@@ -669,8 +669,9 @@ Devolve **«Tudo verificado. Sem falhas.»** ou a lista do que está partido.
 
 ### Todos os períodos
 
-- **Rever o horário** em *Informação geral*, sobretudo depois das interrupções.
-- **Rever a agenda**: tirar o que já passou e não interessa guardar.
+- **Rever o horário** em *Informação geral*, e as datas em *Interrupções letivas e
+  feriados*: nesses dias o site diz que a Biblioteca está fechada.
+- **Rever a agenda**: acrescentar o que vem aí. O que já passou sai sozinho do site.
 - **Trocar os destaques**: os livros da semana e os livros em destaque.
 - **Abrir as ligações externas** dos formulários de *Ligações úteis* e *Aprender
   por disciplina*. Sítios institucionais mudam de endereço sem avisar.
@@ -910,7 +911,7 @@ Não. Não há rastreio, não há publicidade, não há cookies de terceiros.
 
 ### Nota: a secção «Sem efeito no site»
 
-Oito formulários gravam sem dar erro e **nenhuma página mostra o que eles
+Seis formulários gravam sem dar erro e **nenhuma página mostra o que eles
 guardam**. Ficaram de versões anteriores do site, e o conteúdo foi mantido de
 propósito, caso volte a ser preciso. A 29 de agosto de 2026 passaram todos para
 uma secção própria, no fim do painel: antes estavam misturados com os que
@@ -920,8 +921,6 @@ funcionam, e não havia como distingui-los sem os experimentar.
 |---|---|
 | Quero… (cartões de missão) | o motor não carrega o ficheiro |
 | Ferramentas | o motor não carrega o ficheiro |
-| Calendário do ano letivo | o motor não carrega o ficheiro |
-| Temas do calendário | o motor não carrega o ficheiro |
 | Concursos | o motor não carrega o ficheiro |
 | Catálogo · Cinco passos do tutorial | o motor não carrega o ficheiro |
 | Catálogo · Campos de pesquisa | o motor não carrega o ficheiro |

@@ -518,9 +518,12 @@ window.renderPagina = function(){
        alternância automática servia enquanto os cartazes eram todos iguais;
        agora um deles é uma faixa e os outros têm lados pedidos. Sem escolha
        feita, mantém-se a alternância de sempre. */
+    /* Numa interrupção letiva, o cartaz do horário não pode dizer «aberta». */
+    const emPausa = !!estadoBiblioteca().pausa;
     const dentro = b => `
       ${temTexto(b.tag) ? `<span class="cartaz-tag">${esc(b.tag)}</span>` : ''}
-      <h3 class="tit-2">${b.titulo || ''}</h3>
+      <h3 class="tit-2">${b.estadoAoVivo && emPausa
+        ? 'A Biblioteca está <em>fechada</em>' : (b.titulo || '')}</h3>
       ${temTexto(b.texto) ? `<p>${esc(b.texto)}</p>` : ''}
       ${b.estadoAoVivo
         ? '<div class="cartaz-estado" data-estado-vivo></div>'
@@ -577,7 +580,8 @@ window.renderPagina = function(){
   const hp = document.getElementById('hoje-painel');
   if (hp) {
     const ag = new Date(), dia = ag.getDay(), mm = ag.getHours()*60 + ag.getMinutes();
-    const linhas = (CONTEUDO.rotina||[]).filter(r => (r.dias||[]).includes(dia))
+    const est = estadoBiblioteca(ag);
+    const linhas = est.pausa ? [] : (CONTEUDO.rotina||[]).filter(r => (r.dias||[]).includes(dia))
       .sort((a,b) => min(a.inicio) - min(b.inicio));
     const aberta = linhas.some(r => mm >= min(r.inicio) && mm < min(r.fim));
     const cabeca = `<p class="hestado"><span class="hponto${aberta ? ' on' : ''}" aria-hidden="true"></span>
@@ -594,7 +598,11 @@ window.renderPagina = function(){
             <b>${esc(r.titulo)}</b>
             ${cls ? `<span class="hmarca ${cls}">${esc(txt)}</span>` : ''}</div>`;
         }).join('')
-      : `<p class="hvazio">${dia === 0 || dia === 6
+      : `<p class="hvazio">${est.pausa
+          ? `${esc(est.pausa.nome || 'Interrupção letiva')}.` + (est.proximo
+              ? ` O espaço volta a abrir ${est.proximo.quando}, às ${Math.floor(est.proximo.abre / 60)}h${
+                  String(est.proximo.abre % 60).padStart(2, '0')}.` : '')
+          : dia === 0 || dia === 6
           ? 'Fim de semana. De segunda a sexta, o espaço abre às 8h00 e fecha às 18h30.'
           : 'Sem atividades marcadas para hoje.'}</p>`);
   }
@@ -613,6 +621,6 @@ window.renderPagina = function(){
      serve esta página e a de Encontrar e se refresca de minuto a minuto. */
 };
 </script>
-<script src="motor.js?v=e2325900"></script>
+<script src="motor.js?v=9a889933"></script>
 </body>
 </html>

@@ -622,7 +622,7 @@ window.renderPagina = function(){
     return '';
   }
   const al = document.getElementById('agenda-lista');
-  if (al) al.innerHTML = (CONTEUDO.agenda||[]).slice(0,4).map(a =>
+  if (al) al.innerHTML = agendaPorVir().slice(0,4).map(a =>
     `<article class="bev">
        <div class="top"><h3>${esc(a.titulo)}</h3>${etiqueta(a)}</div>
        <p>${esc(a.dia)} de ${esc(a.mes)} de ${esc(a.ano)}${a.local ? ' · ' + esc(a.local) : ''}</p>
@@ -686,6 +686,6 @@ window.renderPagina = function(){
          <h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('');
 };
 </script>
-<script src="motor.js?v=e2325900"></script>
+<script src="motor.js?v=9a889933"></script>
 </body>
 </html>

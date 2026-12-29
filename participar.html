@@ -489,23 +489,16 @@ window.renderPagina = function(){
      lá — não há conteúdo duplicado, só uma leitura rápida do conjunto. */
   (function () {
     const el = document.getElementById('acao-lista'); if (!el) return;
-    const MESES = {jan:0,fev:1,mar:2,abr:3,mai:4,jun:5,jul:6,ago:7,set:8,out:9,nov:10,dez:11};
     const agora = new Date();
 
     /* a decorrer: a rotina semanal de hoje */
     const dia = agora.getDay(), mm = agora.getHours()*60 + agora.getMinutes();
     const min = minutos;   /* do motor: aceita 08:00 e 8h00 */
-    const aDecorrer = (CONTEUDO.rotina||[])
+    const aDecorrer = (estadoBiblioteca(agora).pausa ? [] : CONTEUDO.rotina||[])
       .filter(r => (r.dias||[]).includes(dia) && mm >= min(r.inicio) && mm < min(r.fim))[0];
 
-    /* a seguir: o próximo evento da agenda */
-    const dataDe = e => {
-      const m = MESES[String(e.mes||'').slice(0,3).toLowerCase()];
-      return m === undefined ? null : new Date(+e.ano || agora.getFullYear(), m, +e.dia || 1);
-    };
-    const proximo = (CONTEUDO.agenda||[])
-      .map(e => ({...e, d: dataDe(e)})).filter(e => e.d)
-      .sort((a,b) => a.d - b.d).find(e => e.d >= new Date(agora.toDateString()));
+    /* a seguir: o próximo evento da agenda, pela mesma regra do Início */
+    const proximo = agendaPorVir()[0];
 
     /* acabou de acontecer: a notícia mais recente */
     const noticia = [...(CONTEUDO.noticias||[])]
@@ -519,7 +512,7 @@ window.renderPagina = function(){
       aDecorrer && {viva:true, estado:'A acontecer agora',
         titulo:aDecorrer.titulo, det:`${aDecorrer.inicio}–${aDecorrer.fim}`,
         ir:'Ver o ano letivo da Biblioteca', url:'#calendario'},
-      proximo && {estado:'A seguir', titulo:proximo.titulo,
+      proximo && {estado:proximo.aDecorrer ? 'A decorrer' : 'A seguir', titulo:proximo.titulo,
         det:[`${proximo.dia} ${proximo.mes}`, proximo.local].filter(Boolean).join(' · '),
         ir:'Ver o ano letivo da Biblioteca', url:'#calendario'},
       noticia && {estado:'Acabou de acontecer', titulo:noticia.titulo,
@@ -542,6 +535,88 @@ window.renderPagina = function(){
         ${temTexto(c.det) ? `<span class="det">${esc(c.det)}</span>` : ''}
         <span class="ir">${esc(c.ir)} &rarr;</span>
       </a>`).join('');
+  })();
+
+  /* ── 3 · Calendário do ano letivo ──
+     Saiu por engano a 25/08/2026, no mesmo commit que levou os projetos e as
+     iniciativas, e a secção ficou só com o título. Volta o desenho original,
+     montado a partir do PAA. Ao filtrar por tema, os meses sem nada
+     esbatem-se em vez de desaparecerem: a forma do ano mantém-se. */
+  (function () {
+    const CAL = CONTEUDO.calendarioAno || [];
+    const ml = document.getElementById('meses-lista');
+    const mp = document.getElementById('mes-painel');
+    const tl = document.getElementById('temas-lista');
+    if (!ml || !mp) return;
+    if (!CAL.length) {
+      const sec = document.getElementById('calendario'); if (sec) sec.setAttribute('hidden', '');
+      return;
+    }
+    const DOMINIOS = {A:'Currículo e literacias', B:'Leitura', C:'Projetos e parcerias', D:'Gestão'};
+    let temaAtivo = '', mesAtivo = 0;
+    const filtradas = m => (m.atividades||[]).filter(a => !temaAtivo || a.tema === temaAtivo);
+
+    function pintaMes(n) {
+      const m = CAL[n]; if (!m) return;
+      mesAtivo = n;
+      const ats = filtradas(m);
+      mp.innerHTML = `
+        <div class="vpainel-topo">
+          <p class="lema">${esc(m.lema)}</p>
+          <h3>${esc(m.mes)} de ${esc(m.ano)}</h3>
+          <p>${esc(m.texto)}</p>
+        </div>
+        ${ats.length
+          ? `<div class="vativs">${ats.map(a => `
+              <div class="vativ"><h4>${esc(a.nome)}</h4>
+                <p>${esc(a.publico)}</p>
+                <div class="marcas"><span class="vmarca">${esc(DOMINIOS[a.dominio]||a.dominio)}</span></div>
+              </div>`).join('')}</div>`
+          : `<p class="vvazio">Neste mês não há nada com este tema. Experimenta outro, ou desliga o filtro.</p>`}`;
+      [...ml.children].forEach((b,k) => {
+        b.setAttribute('aria-selected', String(k === n));
+        b.tabIndex = k === n ? 0 : -1;
+      });
+    }
+    function pintaMeses() {
+      ml.innerHTML = CAL.map((m,n) => {
+        const q = filtradas(m).length;
+        return `<button class="vmes${q ? '' : ' apagado'}" type="button" role="tab"
+                  aria-controls="mes-painel" aria-selected="${n===mesAtivo}" tabindex="${n===mesAtivo?0:-1}">
+          <span class="ic">${icone(m.icone||'calendario',19)}</span>
+          <b>${esc(m.mes)}</b><span class="lema">${esc(m.lema)}</span>
+          <span class="conta">${q} ${q === 1 ? 'atividade' : 'atividades'}</span>
+        </button>`;
+      }).join('');
+    }
+    pintaMeses();
+    /* Abre no mês corrente. Antes de setembro ou depois do último mês, no primeiro. */
+    const idx = CAL.findIndex(m => +m.ano === agora.getFullYear()
+      && NOMES.indexOf(String(m.mes||'').toLowerCase()) === agora.getMonth());
+    pintaMes(idx >= 0 ? idx : 0);
+    ml.addEventListener('click', e => {
+      const b = e.target.closest('.vmes'); if (b) pintaMes([...ml.children].indexOf(b));
+    });
+    ml.addEventListener('keydown', e => {
+      if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+      e.preventDefault();
+      const n = (mesAtivo + (e.key === 'ArrowRight' ? 1 : -1) + CAL.length) % CAL.length;
+      pintaMes(n); ml.children[n].focus();
+    });
+
+    if (tl) {
+      tl.innerHTML = (CONTEUDO.temasAtividades||[]).map(t =>
+        `<button class="vtema" type="button" aria-pressed="false" data-t="${esc(t.id)}">
+           ${icone(t.icone||'alvo',16)} ${esc(t.nome)}</button>`).join('');
+      tl.addEventListener('click', e => {
+        const b = e.target.closest('.vtema'); if (!b) return;
+        const ligado = b.getAttribute('aria-pressed') === 'true';
+        [...tl.children].forEach(x => x.setAttribute('aria-pressed','false'));
+        temaAtivo = ligado ? '' : b.dataset.t;
+        if (!ligado) b.setAttribute('aria-pressed','true');
+        pintaMeses(); pintaMes(mesAtivo);
+      });
+    }
   })();
 
   /* ── 5 · Projetos ──
@@ -690,6 +765,6 @@ window.renderPagina = function(){
   }).join('');
 };
 </script>
-<script src="motor.js?v=e2325900"></script>
+<script src="motor.js?v=9a889933"></script>
 </body>
 </html>

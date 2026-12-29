@@ -6,6 +6,33 @@
     "telefone": "255 782 127",
     "horario": "Seg–Sex: 8h00 – 18h30",
     "horarioLongo": "Segunda a sexta, em período letivo, horário contínuo, das 8h00 às 18h30 (Art. 2.º do RI-BE)",
+    "interrupcoes": [
+      {
+        "nome": "Interrupção letiva do Natal",
+        "inicio": "2026-12-16",
+        "fim": "2027-01-03"
+      },
+      {
+        "nome": "Interrupção letiva do Carnaval",
+        "inicio": "2027-02-08",
+        "fim": "2027-02-10"
+      },
+      {
+        "nome": "Interrupção letiva da Páscoa",
+        "inicio": "2027-03-22",
+        "fim": "2027-04-04"
+      },
+      {
+        "nome": "Feriado do Corpo de Deus",
+        "inicio": "2027-05-27",
+        "fim": "2027-05-27"
+      },
+      {
+        "nome": "Feriado do Dia de Portugal",
+        "inicio": "2027-06-10",
+        "fim": "2027-06-10"
+      }
+    ],
     "localizacao": "Bloco E, 1.º andar",
     "lugares": "Cerca de 60 lugares de leitura e estudo (300 m²)",
     "codigoRBE": "402424",

@@ -114,6 +114,8 @@ const FICHEIROS = [
   'percursos', 'literaciaPercurso', 'docentes',
   /* página Participar */
   'rotina', 'galeriaAlunos', 'arquivoAnos',
+  /* o calendário do ano, reposto a 29/12/2026 */
+  'calendarioAno', 'temasAtividades',
   /* área LER — formatos de leitura (podem estar vazios até haver curadoria) */
   'livrosDigitais', 'audiolivros', 'podcasts', 'leituraAcessivel',
   /* camada editorial: montras por público, descoberta da semana e explicações */
@@ -132,7 +134,8 @@ const FICHEIROS = [
   'plataformas'
   /* SETE FICHEIROS SAÍRAM DAQUI a 26/08/2026, e continuam no repositório e no
      painel: calendarioAno, temasAtividades, concursos, missoes, passosCatalogo,
-     etiquetasOpac e ferramentas. Nenhuma página os desenha e a pesquisa não os
+     etiquetasOpac e ferramentas. Os dois primeiros voltaram a 29/12/2026: o
+     calendário tinha deixado de se desenhar por engano, na véspera. Nenhuma página os desenha e a pesquisa não os
      indexa, mas eram descarregados em todas.
 
      Provado antes de sair: montei uma cópia do site com os sete a `{}` e
@@ -282,23 +285,51 @@ function janelaDoDia(dia) {
   return null;
 }
 
+/* As datas do painel vêm em AAAA-MM-DD, que se comparam como texto. */
+const dataISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${
+  String(d.getDate()).padStart(2, '0')}`;
+const NOMES_MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
+                   'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/* A interrupção letiva ou o feriado em que um dia cai, ou null. O horário é
+   o do período letivo (Art. 2.º do RI-BE), e a rotina semanal não sabe disso.
+   As datas escrevem-se no painel, em «Informação geral e contactos». */
+function pausaEm(data) {
+  const d = dataISO(data);
+  return ((CONTEUDO.info || {}).interrupcoes || []).find(p => {
+    const ini = String(p.inicio || '').slice(0, 10), fim = String(p.fim || '').slice(0, 10) || ini;
+    return ini && d >= ini && d <= fim;
+  }) || null;
+}
+window.pausaEm = pausaEm;
+
 /* O estado agora: aberta ou fechada, e quando volta a abrir. */
 function estadoBiblioteca(quando) {
   const ag = quando || new Date();
   const dia = ag.getDay(), agora = ag.getHours() * 60 + ag.getMinutes();
-  const hoje = janelaDoDia(dia);
+  const pausa = pausaEm(ag);
+  const hoje = pausa ? null : janelaDoDia(dia);
   const aberta = !!hoje && agora >= hoje.abre && agora < hoje.fecha;
 
   /* Quando abre a seguir: hoje, se ainda não abriu; senão o próximo dia
-     que tenha horas. Procura sete dias e desiste, para nunca ciclar. */
+     que tenha horas e não caia numa interrupção. Procura sessenta dias e
+     desiste, para nunca ciclar. Se houver uma interrupção pelo meio, ou se
+     faltar mais de uma semana, diz a data em vez do dia da semana. */
   let proximo = null;
   if (hoje && agora < hoje.abre) proximo = { dia, abre: hoje.abre, quando: 'hoje' };
-  else for (let d = 1; d <= 7 && !proximo; d++) {
-    const j = janelaDoDia((dia + d) % 7);
-    if (j) proximo = { dia: (dia + d) % 7, abre: j.abre,
-                       quando: d === 1 ? 'amanhã' : DIAS_SEMANA[(dia + d) % 7] };
+  else {
+    let saltou = !!pausa;
+    for (let d = 1; d <= 60 && !proximo; d++) {
+      const data = new Date(ag.getFullYear(), ag.getMonth(), ag.getDate() + d);
+      if (pausaEm(data)) { saltou = true; continue; }
+      const j = janelaDoDia(data.getDay());
+      if (j) proximo = { dia: data.getDay(), abre: j.abre,
+                         quando: d === 1 ? 'amanhã'
+                           : saltou || d > 6 ? `a ${data.getDate()} de ${NOMES_MES[data.getMonth()]}`
+                           : DIAS_SEMANA[data.getDay()] };
+    }
   }
-  return { aberta, dia, diaNome: DIAS_SEMANA[dia], agora, hoje, proximo,
+  return { aberta, pausa, dia, diaNome: DIAS_SEMANA[dia], agora, hoje, proximo,
            fecha: hoje ? hoje.fecha : null };
 }
 window.estadoBiblioteca = estadoBiblioteca;
@@ -306,6 +337,8 @@ window.estadoBiblioteca = estadoBiblioteca;
 /* Uma frase curta, para a linha do pórtico e para o cartaz. */
 function fraseEstado(e) {
   if (e.aberta) return `<b>Aberta agora</b> · hoje até às ${horaTexto(e.fecha)}`;
+  if (e.pausa) return `<span><b>${esc(e.pausa.nome || 'Interrupção letiva')}</b>` +
+    (e.proximo ? ` · abre ${e.proximo.quando} às ${horaTexto(e.proximo.abre)}` : '') + '</span>';
   if (e.proximo) return `<b>Fechada agora</b> · ${e.proximo.quando} abre às ${horaTexto(e.proximo.abre)}`;
   return `<b>Fechada agora</b> · ${esc((CONTEUDO.info || {}).horario || '')}`;
 }
@@ -1187,17 +1220,33 @@ function renderNoticias() {
 }
 
 /* ---------- agenda ---------- */
+/* O que ainda não acabou, por ordem de data. Um evento de vários dias fica
+   até ao último, que se escreve no painel em «Último dia». O que já passou
+   sai sozinho do site e continua guardado no painel. */
+function agendaPorVir(quando) {
+  const hoje = dataISO(quando || new Date());
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  return publicados('agenda').map(e => {
+    const m = MES.indexOf(String(e.mes || '').slice(0, 3).toLowerCase());
+    const ini = m < 0 ? '' : dataISO(new Date(+e.ano || new Date().getFullYear(), m, +e.dia || 1));
+    return { e, ini, fim: String(e.ate || '').slice(0, 10) || ini };
+  }).filter(x => x.ini && x.fim >= hoje)
+    .sort((a, b) => a.ini.localeCompare(b.ini))
+    .map(x => ({ ...x.e, aDecorrer: x.ini < hoje }));
+}
+window.agendaPorVir = agendaPorVir;
+
 function renderAgenda() {
   /* Na página inicial a agenda é compacta: dia, mês e título, no máximo
      quatro entradas. A lista completa vive em Atividades (28/07/2026). */
   const casa = $('#home-agenda');
-  if (casa) casa.innerHTML = (CONTEUDO.agenda || []).slice(0, 4).map(e => {
+  if (casa) casa.innerHTML = agendaPorVir().slice(0, 4).map(e => {
     const t = temTexto(e.url) ? `<a ${linkAttrs(e.url)}>${esc(e.titulo)}</a>` : esc(e.titulo);
     return `<li><span class="dia">${esc(e.dia)} ${esc(e.mes)}</span>
       <span class="tit">${t}</span></li>`;
   }).join('') || '<li><span class="tit">Sem eventos datados de momento.</span></li>';
 
-  const html = (CONTEUDO.agenda || []).map(e => {
+  const html = agendaPorVir().map(e => {
     const t = temTexto(e.url) ? `<a ${linkAttrs(e.url)}>${esc(e.titulo)}</a>` : esc(e.titulo);
     return `<li><span class="dia"><b>${esc(e.dia)}</b><span>${esc(e.mes)}</span></span>
       <span><h4>${t}</h4><small>${esc(e.local)}</small></span></li>`;
@@ -1337,7 +1386,7 @@ function construirIndice(C) {
     if (temTexto(titulo)) ix.push({ tipo, titulo, nota: nota || '', url: url || '#' });
   };
   (C.noticias || []).forEach(n => põe('Notícia', n.titulo, n.data, n.url || 'participar.html'));
-  (C.agenda || []).forEach(a => põe('Agenda', a.titulo, [a.dia, a.mes, a.ano].filter(Boolean).join(' '), a.url || 'participar.html#proximos'));
+  agendaPorVir().forEach(a => põe('Agenda', a.titulo, [a.dia, a.mes, a.ano].filter(Boolean).join(' '), a.url || 'participar.html#calendario'));
   (C.projetos || []).forEach(p => põe('Projeto', p.nome, p.descricao, 'participar.html#projetos'));
   (C.iniciativasNacionais || []).forEach(i => põe('Iniciativa', i.nome, i.area, i.url));
   (C.exposicoes || []).forEach(e => põe('Exposição', e.titulo, e.periodo, 'participar.html#exposicoes'));

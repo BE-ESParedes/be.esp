@@ -799,10 +799,59 @@ collections:
                 options: [Jan, Fev, Mar, Abr, Mai, Jun, Jul, Ago, Set, Out, Nov, Dez]
               - { name: ano, label: Ano, widget: string, hint: 'Ex.: 2026' }
               - { name: titulo, label: Título, widget: string }
+              - { name: ate, label: Último dia (se durar vários), widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false, required: false, hint: 'O evento fica no site até este dia. Vazio, sai no dia seguinte à data de cima.' }
               - { name: local, label: Local e hora, widget: string, required: false, hint: 'Ex.: Biblioteca · 14h30' }
               - { name: url, label: Ligação (opcional), widget: string, required: false }
 
               - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/agenda, public_folder: imagens/agenda, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
+              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
+
+      - name: calendarioAno
+        label: Calendário do ano letivo
+        file: content/calendarioAno.json
+        icon: calendar
+        fields:
+          - name: calendarioAno
+            label: Meses
+            widget: list
+            label_singular: Mês
+            summary: '{{fields.mes}} · {{fields.lema}}'
+            fields:
+              - { name: mes, label: Mês, widget: string }
+              - { name: ano, label: Ano, widget: string }
+              - { name: lema, label: Lema do mês, widget: string }
+              - { name: texto, label: Descrição, widget: text }
+              - { name: icone, label: Ícone, widget: string, required: false }
+              - name: atividades
+                label: Atividades
+                widget: list
+                label_singular: Atividade
+                summary: '{{fields.nome}}'
+                fields:
+                  - { name: nome, label: Nome, widget: string }
+                  - { name: publico, label: Público-alvo, widget: string }
+                  - { name: dominio, label: Domínio do PAA, widget: select, options: [A, B, C, D] }
+                  - { name: tema, label: Tema, widget: select, options: [leitura, arte, digital, cidadania, investigacao, escrita] }
+
+              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atividades, public_folder: imagens/atividades, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
+              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
+
+      - name: temasAtividades
+        label: Temas do calendário
+        file: content/temasAtividades.json
+        icon: tag
+        fields:
+          - name: temasAtividades
+            label: Temas
+            widget: list
+            label_singular: Tema
+            summary: '{{fields.nome}}'
+            fields:
+              - { name: id, label: Identificador, widget: string }
+              - { name: nome, label: Nome, widget: string }
+              - { name: icone, label: Ícone, widget: string, required: false }
+
+              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atividades, public_folder: imagens/atividades, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: exposicoes
@@ -1159,6 +1208,17 @@ collections:
               - { name: telefone, label: Telefone, widget: string }
               - { name: horario, label: Horário (curto), widget: string }
               - { name: horarioLongo, label: Horário (versão longa), widget: text }
+              - name: interrupcoes
+                label: Interrupções letivas e feriados
+                hint: 'Nestes dias o site diz que a Biblioteca está fechada e quando volta a abrir. Atualizar em cada ano letivo.'
+                widget: list
+                required: false
+                label_singular: interrupção
+                summary: '{{fields.nome}} · {{fields.inicio}} a {{fields.fim}}'
+                fields:
+                  - { name: nome, label: Nome, widget: string, hint: 'Ex.: Interrupção letiva do Natal' }
+                  - { name: inicio, label: Primeiro dia fechado, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false }
+                  - { name: fim, label: Último dia fechado, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false }
               - { name: localizacao, label: Localização, widget: string }
               - { name: lugares, label: Lugares, widget: string }
               - { name: codigoRBE, label: Código RBE, widget: string }
@@ -1281,54 +1341,6 @@ collections:
               - { name: destaque, label: Mostrar nos destaques, widget: boolean, required: false }
 
               - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/ferramentas, public_folder: imagens/ferramentas, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
-
-      - name: calendarioAno
-        label: Calendário do ano letivo
-        file: content/calendarioAno.json
-        icon: calendar
-        fields:
-          - name: calendarioAno
-            label: Meses
-            widget: list
-            label_singular: Mês
-            summary: '{{fields.mes}} · {{fields.lema}}'
-            fields:
-              - { name: mes, label: Mês, widget: string }
-              - { name: ano, label: Ano, widget: string }
-              - { name: lema, label: Lema do mês, widget: string }
-              - { name: texto, label: Descrição, widget: text }
-              - { name: icone, label: Ícone, widget: string, required: false }
-              - name: atividades
-                label: Atividades
-                widget: list
-                label_singular: Atividade
-                summary: '{{fields.nome}}'
-                fields:
-                  - { name: nome, label: Nome, widget: string }
-                  - { name: publico, label: Público-alvo, widget: string }
-                  - { name: dominio, label: Domínio do PAA, widget: select, options: [A, B, C, D] }
-                  - { name: tema, label: Tema, widget: select, options: [leitura, arte, digital, cidadania, investigacao, escrita] }
-
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atividades, public_folder: imagens/atividades, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
-
-      - name: temasAtividades
-        label: Temas do calendário
-        file: content/temasAtividades.json
-        icon: tag
-        fields:
-          - name: temasAtividades
-            label: Temas
-            widget: list
-            label_singular: Tema
-            summary: '{{fields.nome}}'
-            fields:
-              - { name: id, label: Identificador, widget: string }
-              - { name: nome, label: Nome, widget: string }
-              - { name: icone, label: Ícone, widget: string, required: false }
-
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atividades, public_folder: imagens/atividades, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: concursos

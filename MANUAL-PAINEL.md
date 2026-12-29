@@ -106,7 +106,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Início e Participar
 
-**Tem hoje:** 5 itens
+**Tem hoje:** 3 itens
 
 **Ficheiro:** `content/rotina.json`
 
@@ -711,7 +711,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar
 
-**Tem hoje:** 7 itens
+**Tem hoje:** 8 itens
 
 **Ficheiro:** `content/noticias.json`
 
@@ -737,7 +737,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar e Conhecer
 
-**Tem hoje:** 4 itens
+**Tem hoje:** 14 itens
 
 **Ficheiro:** `content/agenda.json`
 
@@ -749,9 +749,52 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Ano** — texto curto · obrigatório
     Ex.: 2026
   - **Título** — texto curto · obrigatório
+  - **Último dia (se durar vários)** — data · opcional
+    O evento fica no site até este dia. Vazio, sai no dia seguinte à data de cima.
   - **Local e hora** — texto curto · opcional
     Ex.: Biblioteca · 14h30
   - **Ligação (opcional)** — texto curto · opcional
+  - **Logótipo da plataforma** — imagem · opcional
+    Exportar até 300 KB. O painel escreve o caminho sozinho.
+  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
+    O que se vê na imagem, para quem não a vê.
+
+### Calendário do ano letivo
+
+**Onde aparece:** em Participar
+
+**Tem hoje:** 10 itens
+
+**Ficheiro:** `content/calendarioAno.json`
+
+- **Meses** — lista · obrigatório
+  - **Mês** — texto curto · obrigatório
+  - **Ano** — texto curto · obrigatório
+  - **Lema do mês** — texto curto · obrigatório
+  - **Descrição** — texto longo · obrigatório
+  - **Ícone** — texto curto · opcional
+  - **Atividades** — lista · obrigatório
+    - **Nome** — texto curto · obrigatório
+    - **Público-alvo** — texto curto · obrigatório
+    - **Domínio do PAA** — escolha · obrigatório
+    - **Tema** — escolha · obrigatório
+  - **Logótipo da plataforma** — imagem · opcional
+    Exportar até 300 KB. O painel escreve o caminho sozinho.
+  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
+    O que se vê na imagem, para quem não a vê.
+
+### Temas do calendário
+
+**Onde aparece:** em Participar
+
+**Tem hoje:** 6 itens
+
+**Ficheiro:** `content/temasAtividades.json`
+
+- **Temas** — lista · obrigatório
+  - **Identificador** — texto curto · obrigatório
+  - **Nome** — texto curto · obrigatório
+  - **Ícone** — texto curto · opcional
   - **Logótipo da plataforma** — imagem · opcional
     Exportar até 300 KB. O painel escreve o caminho sozinho.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
@@ -781,7 +824,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar
 
-**Tem hoje:** 12 itens
+**Tem hoje:** 9 itens
 
 **Ficheiro:** `content/exposicaoFotos.json`
 
@@ -836,7 +879,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar e Início
 
-**Tem hoje:** 9 itens
+**Tem hoje:** 8 itens
 
 **Ficheiro:** `content/projetos.json`
 
@@ -1061,6 +1104,12 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Telefone** — texto curto · obrigatório
   - **Horário (curto)** — texto curto · obrigatório
   - **Horário (versão longa)** — texto longo · obrigatório
+  - **Interrupções letivas e feriados** — lista · opcional
+    Nestes dias o site diz que a Biblioteca está fechada e quando volta a abrir. Atualizar em cada ano letivo.
+    - **Nome** — texto curto · obrigatório
+      Ex.: Interrupção letiva do Natal
+    - **Primeiro dia fechado** — data · obrigatório
+    - **Último dia fechado** — data · obrigatório
   - **Localização** — texto curto · obrigatório
   - **Lugares** — texto curto · obrigatório
   - **Código RBE** — texto curto · obrigatório
@@ -1183,58 +1232,13 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
     O que se vê na imagem, para quem não a vê.
 
-### Calendário do ano letivo
-
-> ⚠️ **Este formulário não muda nada no site neste momento.** Ou o motor não
-> lê o ficheiro, ou não há página com o contentor onde o conteúdo apareceria.
-> Grava sem dar erro, e não se vê. Está à espera de decisão: ligar ou retirar.
-
-**Tem hoje:** 10 itens
-
-**Ficheiro:** `content/calendarioAno.json`
-
-- **Meses** — lista · obrigatório
-  - **Mês** — texto curto · obrigatório
-  - **Ano** — texto curto · obrigatório
-  - **Lema do mês** — texto curto · obrigatório
-  - **Descrição** — texto longo · obrigatório
-  - **Ícone** — texto curto · opcional
-  - **Atividades** — lista · obrigatório
-    - **Nome** — texto curto · obrigatório
-    - **Público-alvo** — texto curto · obrigatório
-    - **Domínio do PAA** — escolha · obrigatório
-    - **Tema** — escolha · obrigatório
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
-
-### Temas do calendário
-
-> ⚠️ **Este formulário não muda nada no site neste momento.** Ou o motor não
-> lê o ficheiro, ou não há página com o contentor onde o conteúdo apareceria.
-> Grava sem dar erro, e não se vê. Está à espera de decisão: ligar ou retirar.
-
-**Tem hoje:** 6 itens
-
-**Ficheiro:** `content/temasAtividades.json`
-
-- **Temas** — lista · obrigatório
-  - **Identificador** — texto curto · obrigatório
-  - **Nome** — texto curto · obrigatório
-  - **Ícone** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
-
 ### Concursos
 
 > ⚠️ **Este formulário não muda nada no site neste momento.** Ou o motor não
 > lê o ficheiro, ou não há página com o contentor onde o conteúdo apareceria.
 > Grava sem dar erro, e não se vê. Está à espera de decisão: ligar ou retirar.
 
-**Tem hoje:** 4 itens
+**Tem hoje:** 1 item
 
 **Ficheiro:** `content/concursos.json`
 
