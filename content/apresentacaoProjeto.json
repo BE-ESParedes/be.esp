@@ -1,3 +1,58 @@
 {
-  "apresentacaoProjeto": []
+  "apresentacaoProjeto": [
+    {
+      "quando": "A ideia",
+      "titulo": "Ler mais, ler melhor e ler com os outros",
+      "texto": "Lê-se menos por iniciativa própria, e custa mais chegar ao que um texto não diz às claras. O projeto responde com leitura acompanhada, livros à vista por toda a escola e momentos para falar do que se leu.",
+      "imagem": "",
+      "alt": "",
+      "ordem": 1,
+      "estado": "publicado"
+    },
+    {
+      "quando": "7.º ano · outubro",
+      "titulo": "Os livros que não existem",
+      "texto": "As dez turmas do 7.º ano, com 227 alunos, vieram à Biblioteca aprender a procurar no catálogo e a distinguir os livros verdadeiros dos que uma ferramenta de inteligência artificial inventa.",
+      "imagem": "",
+      "alt": "",
+      "ordem": 2,
+      "estado": "publicado"
+    },
+    {
+      "quando": "8.º ano · até à Semana dos Afetos",
+      "titulo": "O meu contrato de leitura",
+      "texto": "Cada aluno escolhe um livro, assina um contrato de leitura e lê-o em casa, com três paragens para pensar no que leu. De 2 a 4 de fevereiro escreve uma carta a quem vai ler aquele livro a seguir, e a carta fica lá dentro.",
+      "imagem": "",
+      "alt": "",
+      "ordem": 3,
+      "estado": "publicado"
+    },
+    {
+      "quando": "Toda a escola · a partir de fevereiro",
+      "titulo": "Roteiros literários",
+      "texto": "Doze pontos da escola, do átrio ao refeitório, com um livro em cada um e um código QR que traz ao sítio da Biblioteca. Há roteiros novos a 3 de fevereiro, 19 de março e 23 de abril.",
+      "imagem": "",
+      "alt": "",
+      "ordem": 4,
+      "estado": "publicado"
+    },
+    {
+      "quando": "Famílias · dezembro",
+      "titulo": "Poesia em voz alta",
+      "texto": "A 6.ª Tertúlia Poética, a 10 de dezembro, trouxe à Biblioteca dez poemas de Natal para alunos e encarregados de educação. Foi uma iniciativa do Município e da Escola.",
+      "imagem": "",
+      "alt": "",
+      "ordem": 5,
+      "estado": "publicado"
+    },
+    {
+      "quando": "Livros novos",
+      "titulo": "Mais por onde escolher",
+      "texto": "A maior parte do financiamento da Rede de Bibliotecas Escolares destina-se a livros para o 3.º ciclo e o secundário. Se te faz falta um título, diz à Biblioteca.",
+      "imagem": "",
+      "alt": "",
+      "ordem": 6,
+      "estado": "publicado"
+    }
+  ]
 }

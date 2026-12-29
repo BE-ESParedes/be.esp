@@ -761,7 +761,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar
 
-**Tem hoje:** 8 itens
+**Tem hoje:** 10 itens
 
 **Ficheiro:** `content/noticias.json`
 
@@ -787,7 +787,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar e Conhecer
 
-**Tem hoje:** 14 itens
+**Tem hoje:** 10 itens
 
 **Ficheiro:** `content/agenda.json`
 
@@ -950,7 +950,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar
 
-**Tem hoje:** 1 item
+**Tem hoje:** 2 itens
 
 **Ficheiro:** `content/concursos.json`
 
@@ -996,16 +996,19 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Participar
 
-**Tem hoje:** 0 itens
+**Tem hoje:** 6 itens
 
 **Ficheiro:** `content/apresentacaoProjeto.json`
 
-- **Diapositivos** — lista · obrigatório
-  Os diapositivos da apresentação do projeto, na página Participar. Exporte cada diapositivo como imagem (PNG ou JPG) e carregue-os por ordem. Enquanto estiver vazio, a página diz que a apresentação está a ser preparada.
-  - **Diapositivo** — imagem · obrigatório
-    Exportar até 400 KB. O painel escreve o caminho sozinho.
-  - **Legenda** — texto curto · opcional
-    A frase que aparece por baixo da imagem.
+- **Cartões** — lista · obrigatório
+  A apresentação do projeto, na página Participar: um cartão por ideia, em texto. A imagem é opcional.
+  - **Para quem e quando** — texto curto · opcional
+    A linha pequena por cima do título. Ex.: 8.º ano · fevereiro.
+  - **Título** — texto curto · obrigatório
+  - **Texto** — texto longo · obrigatório
+    Duas ou três frases.
+  - **Imagem** — imagem · opcional
+    Opcional. Exportar até 400 KB. Com alunos, só com autorização.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
     O que se vê na imagem, para quem não a vê.
   - **Posição** — número · opcional
@@ -1153,7 +1156,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 **Onde aparece:** em Conhecer
 
-**Tem hoje:** 9 itens
+**Tem hoje:** 8 itens
 
 **Ficheiro:** `content/projetosEscola.json`
 
@@ -1221,7 +1224,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Formulário: reservar a Biblioteca para uma turma** — texto curto · opcional
     Endereço do Microsoft Forms. Alimenta o bloco «Trabalhar com a Biblioteca», em Aprender. Se ficar vazio, o site usa o correio.
   - **Formulário: pedir ajuda a encontrar ou a pesquisar** — texto curto · opcional
-    Endereço do Microsoft Forms. Abre dentro da página em Encontrar. Se ficar vazio, o site usa o correio.
+    Endereço do Microsoft Forms. É o botão de ajuda em Encontrar. Se ficar vazio, o site usa o correio.
   - **Formulário: sessão de articulação curricular (F07)** — texto curto · opcional
     Para docentes. Se ficar vazio, o site usa o correio.
   - **Formulário: requisitar livros para a aula (F08)** — texto curto · opcional

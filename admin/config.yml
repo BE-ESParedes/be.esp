@@ -1059,14 +1059,16 @@ collections:
         file: content/apresentacaoProjeto.json
         fields:
           - name: apresentacaoProjeto
-            hint: 'Os diapositivos da apresentação do projeto, na página Participar. Exporte cada diapositivo como imagem (PNG ou JPG) e carregue-os por ordem. Enquanto estiver vazio, a página diz que a apresentação está a ser preparada.'
-            label: Diapositivos
+            hint: 'A apresentação do projeto, na página Participar: um cartão por ideia, em texto. A imagem é opcional.'
+            label: Cartões
             widget: list
-            label_singular: diapositivo
-            summary: '{{fields.legenda}}'
+            label_singular: cartão
+            summary: '{{fields.titulo}}'
             fields:
-              - { name: imagem, label: Diapositivo, widget: image, required: true, media_folder: /imagens/projeto, public_folder: imagens/projeto, hint: 'Exportar até 400 KB. O painel escreve o caminho sozinho.' }
-              - { name: legenda, label: Legenda, widget: string, required: false, hint: 'A frase que aparece por baixo da imagem.' }
+              - { name: quando, label: Para quem e quando, widget: string, required: false, hint: 'A linha pequena por cima do título. Ex.: 8.º ano · fevereiro.' }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text, hint: 'Duas ou três frases.' }
+              - { name: imagem, label: Imagem, widget: image, required: false, media_folder: /imagens/projeto, public_folder: imagens/projeto, hint: 'Opcional. Exportar até 400 KB. Com alunos, só com autorização.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int, hint: 'Número. Menor aparece primeiro.' }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
@@ -1310,7 +1312,7 @@ collections:
               - { name: dge, label: DGE, widget: string, required: false }
               - { name: mapa, label: Mapa, widget: string, required: false }
               - { name: linkMarcacao, label: 'Formulário: reservar a Biblioteca para uma turma', widget: string, required: false, hint: 'Endereço do Microsoft Forms. Alimenta o bloco «Trabalhar com a Biblioteca», em Aprender. Se ficar vazio, o site usa o correio.' }
-              - { name: linkFormulario, label: 'Formulário: pedir ajuda a encontrar ou a pesquisar', widget: string, required: false, hint: 'Endereço do Microsoft Forms. Abre dentro da página em Encontrar. Se ficar vazio, o site usa o correio.' }
+              - { name: linkFormulario, label: 'Formulário: pedir ajuda a encontrar ou a pesquisar', widget: string, required: false, hint: 'Endereço do Microsoft Forms. É o botão de ajuda em Encontrar. Se ficar vazio, o site usa o correio.' }
               - { name: linkArticulacao, label: 'Formulário: sessão de articulação curricular (F07)', widget: string, required: false, hint: 'Para docentes. Se ficar vazio, o site usa o correio.' }
               - { name: linkSalaAula, label: 'Formulário: requisitar livros para a aula (F08)', widget: string, required: false, hint: 'Para docentes. Se ficar vazio, o site usa o correio.' }
               - { name: linkSugestao, label: 'Formulário: sugerir uma aquisição (F03)', widget: string, required: false, hint: 'Aberto a toda a comunidade. Se ficar vazio, o site usa o correio.' }

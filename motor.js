@@ -613,7 +613,7 @@ window.renderPlataformas = renderPlataformas;
    Um site estático não recebe formulários: não há servidor do outro lado.
    O caminho é um formulário da escola (Microsoft Forms), cujo endereço a
    Biblioteca cola no painel, em info.json → linkFormulario. Quando existir,
-   o formulário abre dentro da página; enquanto não existir, fica o correio
+   o botão abre o formulário; enquanto não existir, fica o correio
    da Biblioteca, que funciona sempre. Nunca um botão que não leva a lado
    nenhum, que é a queixa que deu origem a esta ronda. */
 function renderPedidoAjuda(idAlvo, opcoes = {}) {
@@ -624,20 +624,17 @@ function renderPedidoAjuda(idAlvo, opcoes = {}) {
   const assunto = opcoes.assunto || 'Pedido de ajuda à Biblioteca';
 
   if (/^https?:\/\//i.test(url)) {
-    /* O formulário fica dobrado, como os outros blocos da página: um
-       formulário aberto por omissão ocupa meio ecrã a quem só está de
-       passagem, e quem precisa dele carrega no botão. O Forms serve a
-       versão embebida quando o endereço leva embed=true. */
-    const dentro = url + (url.includes('?') ? '&' : '?') + 'embed=true';
+    /* Até 29/12/2026 o formulário abria embebido na página. Só funcionava a
+       quem já tinha a sessão da escola aberta: os outros viam uma caixa
+       branca, porque a página de entrada da Microsoft não se deixa mostrar
+       dentro de outro sítio. Passa a abrir numa página própria, onde a
+       entrada funciona, e o correio fica à vista para quem não tem conta. */
     el.innerHTML = `
-      <details class="aju-dobra">
-        <summary>${esc(opcoes.rotulo || 'Pedir ajuda à Biblioteca')}</summary>
-        <div class="aju-corpo">
-          <iframe class="aju-forms" src="${esc(dentro)}" title="${esc(assunto)}"
-                  loading="lazy" allowfullscreen></iframe>
-          <p class="aju-fora"><a ${linkAttrs(url)}>Abrir o formulário numa página nova</a></p>
-        </div>
-      </details>`;
+      <p class="aju-linha"><a class="cbt dourado" ${linkAttrs(url)}>${
+        esc(opcoes.rotulo || 'Pedir ajuda à Biblioteca')}</a></p>
+      <p class="aju-nota">Abre numa página nova e pede a conta da escola.${temTexto(email)
+        ? ` Sem conta, <a href="mailto:${esc(email)}?subject=${
+            encodeURIComponent(assunto)}">escreve à Biblioteca</a>.` : ''}</p>`;
     return 1;
   }
   el.innerHTML = temTexto(email)

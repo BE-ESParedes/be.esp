@@ -946,9 +946,8 @@ com ele. O formulário ficou para trás e editava conteúdo invisível. O fichei
 `content/escolhas.json` **continua guardado**, com as três montras escritas, para
 o caso de um dia se querer o bloco de volta.
 
-E há dois ficheiros **vazios à espera de conteúdo**, ambos em *5 · Participar*:
-*Palavras em Ação · apresentação* e *Exposições · fotografias*. Assim que lhes
-acrescentar itens pelo painel, as secções aparecem sozinhas.
+A *Palavras em Ação · apresentação*, em *5 · Participar*, deixou de ser de
+diapositivos a 29/12/2026: são cartões de texto, com imagem opcional.
 
 ---
 

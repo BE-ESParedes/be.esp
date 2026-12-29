@@ -11,7 +11,7 @@
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=dade2808">
+<link rel="stylesheet" href="estilos.css?v=8de0e731">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página ACONTECE NA BIBLIOTECA (Atividades no menu).
@@ -339,20 +339,18 @@ a.vacao-c:hover{transform:translateY(-3px);border-color:var(--menta);
     <div class="vwrap">
       <div class="vfilete" data-revela></div>
       <h2 class="vtit" data-revela id="t-proj">O projeto do ano</h2>
-      <!-- O botão «Conhecer o projeto», na página inicial, aterra aqui. É o
-           espaço da apresentação: enquanto não houver diapositivos carregados
-           no painel, diz que está em preparação em vez de mostrar vazio. -->
+      <!-- O botão «Conhecer o projeto», na página inicial, aterra aqui. A
+           apresentação é texto, escrito no painel, e não precisa de imagens. -->
       <div class="proj-caixa proj-caixa-1" id="projeto-palavras" data-revela>
         <p class="proj-tag">Projeto financiado pela RBE · 2026 a 2028</p>
         <h3 class="proj-tit">Palavras em Ação · Ler com a Biblioteca</h3>
-        <p class="proj-tx">A Biblioteca foi escolhida entre dezasseis projetos a nível
-          nacional. Este ano, sequências de leitura no 8.º ano e roteiros literários pela
+        <p class="proj-tx">É um dos dezasseis projetos que a Rede de Bibliotecas Escolares
+          selecionou em 2026, a nível nacional. Este ano, sequências de leitura no 8.º ano e roteiros literários pela
           escola.</p>
         <p class="proj-tx" id="projeto-seguinte" hidden></p>
         <p style="margin:0 0 var(--e-4)"><a class="vbt linha" href="https://www.rbe.mec.pt/np4/826.html"
            target="_blank" rel="noopener">O programa da RBE &rarr;</a></p>
-        <div class="projetor" id="projeto-slides"
-             data-espera="A apresentação do projeto está a ser preparada. Assim que estiver pronta aparece aqui."></div>
+        <ol class="proj-passos" id="projeto-passos" hidden></ol>
       </div>
       <h3 class="vsub">Outros projetos da Biblioteca</h3>
       <div class="vprojs" id="projetos-lista"></div>
@@ -745,10 +743,19 @@ window.renderPagina = function(){
   }
 
   /* ── 5b · a apresentação do projeto, e 6 · as exposições ──
-     Os dois projetores. As chamadas perderam-se a 25/08/2026, quando saiu
-     daqui o painel «Hoje na Biblioteca»: iam no mesmo bloco de código, e a
-     secção das exposições ficou com uma caixa branca e vazia. */
-  renderDiapositivos('projeto-slides', 'apresentacaoProjeto');
+     A apresentação era um projetor de diapositivos em imagem, à espera de
+     ficheiros que não existiam. Desde 29/12/2026 são cartões de texto, que se
+     leem no telemóvel e com leitor de ecrã; a imagem é opcional. */
+  const pp = document.getElementById('projeto-passos');
+  const passos = publicados('apresentacaoProjeto').filter(x => temTexto(x.titulo));
+  if (pp && passos.length) {
+    pp.innerHTML = passos.map(x => `<li class="proj-passo">
+      ${temTexto(x.imagem) ? `<img src="${esc(caminho(x.imagem))}" alt="${esc(x.alt || '')}" loading="lazy">` : ''}
+      ${temTexto(x.quando) ? `<p class="proj-quando">${esc(x.quando)}</p>` : ''}
+      <h4>${esc(x.titulo)}</h4>
+      <p>${esc(x.texto || '')}</p></li>`).join('');
+    pp.hidden = false;
+  }
   renderDiapositivos('exposicoes-slides', 'exposicaoFotos');
 
   /* ── Arquivo: destaques por ano letivo ──
@@ -776,6 +783,6 @@ window.renderPagina = function(){
   }).join('');
 };
 </script>
-<script src="motor.js?v=d5ddfc81"></script>
+<script src="motor.js?v=990af0b4"></script>
 </body>
 </html>

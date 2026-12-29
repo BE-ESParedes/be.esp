@@ -1662,6 +1662,21 @@ a.rec:hover .rec-capa img{transform:scale(1.04)}
   font-size:var(--t-corpo);line-height:var(--lh-corpo);color:var(--cinza-legivel,#6B6B6B);
   background:var(--areia,#F1F1F1);border-radius:var(--r-bloco,16px)}
 
+/* A apresentação do projeto em texto: um cartão por ideia, sem depender de
+   fotografias. Quando um cartão tem imagem, ela entra por cima do texto. */
+.proj-passos{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:var(--e-3)}
+.proj-passo{background:var(--areia,#F1F1F1);border-top:4px solid var(--dourado,#D8AC47);
+  border-radius:var(--r-bloco,16px);padding:var(--e-4)}
+.proj-passo img{display:block;width:100%;aspect-ratio:var(--ar-foto);object-fit:cover;
+  border-radius:var(--r-bloco,16px);margin:0 0 var(--e-3)}
+.proj-quando{margin:0 0 var(--e-2);font-size:var(--t-micro);font-weight:800;
+  line-height:var(--lh-cartao);color:var(--dourado-txt,#7F6022)}
+.proj-passo h4{margin:0 0 var(--e-2);font-size:var(--t-corpo);font-weight:800;
+  line-height:var(--lh-cartao);color:var(--tinta,#2B2B2B)}
+.proj-passo p:last-child{margin:0;font-size:var(--t-peq);line-height:var(--lh-corpo);
+  color:var(--cinza-legivel,#6B6B6B)}
+
 /* A caixa do projeto, onde aterra o botão «Conhecer o projeto». */
 .proj-caixa{margin-top:var(--e-6);background:var(--branco,#fff);
   border:1px solid var(--linha,#E8ECEB);border-radius:var(--r-cartao,24px);
@@ -1679,13 +1694,10 @@ a.rec:hover .rec-capa img{transform:scale(1.04)}
 }
 
 /* ═══ PEDIR AJUDA ═══
-   O formulário da escola aberto dentro da página, quando existir. */
+   O botão que abre o formulário da escola, e o correio como alternativa. */
 .aju-caixa{margin-top:var(--e-4)}
-.aju-forms{width:100%;height:min(78vh,640px);border:1px solid var(--linha,#E8ECEB);
-  border-radius:var(--r-bloco,16px);background:var(--branco,#fff);display:block}
-.aju-fora{margin:12px 0 0!important;font-size:var(--t-peq)}
-.aju-fora a{color:var(--menta-txt,#2C6E5D);font-weight:700}
 .aju-linha{margin:0 0 12px!important}
+.aju-nota a{color:var(--menta-txt,#2C6E5D);font-weight:700;text-decoration:underline}
 .aju-nota{margin:0!important;font-size:var(--t-peq);line-height:var(--lh-corpo);color:var(--cinza-legivel,#6B6B6B)}
 
 /* Os quatro cartões colados aos cinco marcadores, no mesmo bloco. */
@@ -2064,21 +2076,6 @@ html.com-busca{overflow:hidden}
   .ahero .pg-lead,.chero .pg-lead,.vhero .pg-lead,.bhero .pg-lead{
     min-height:calc(3em * var(--lh-corpo))}
 }
-
-/* O formulário de ajuda fica dobrado, como os outros blocos da página. Usa a
-   mesma pastilha do «Ver as nove classes», para o gesto ser o mesmo em todo
-   o site: carregar num botão abre o que está por baixo dele. */
-.aju-dobra>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;
-  gap:var(--e-2);font-size:var(--t-peq);font-weight:700;color:var(--tinta);
-  background:var(--dourado);border:1.5px solid var(--dourado);border-radius:var(--r-pilula);
-  padding:0 var(--e-4);min-height:48px;
-  transition:filter var(--mov-rapido) var(--curva)}
-.aju-dobra>summary::-webkit-details-marker{display:none}
-.aju-dobra>summary::after{content:'▾';font-size:var(--t-micro);transition:transform var(--mov-rapido) var(--curva)}
-.aju-dobra[open]>summary::after{transform:rotate(180deg)}
-.aju-dobra>summary:hover{filter:brightness(.96)}
-.aju-dobra>summary:focus-visible{outline:3px solid var(--dourado);outline-offset:2px}
-.aju-corpo{margin-top:var(--e-3)}
 
 /* ═══ O PÓRTICO ═══
    A abertura da entrada e de Encontrar. Estava escrito duas vezes, uma em
