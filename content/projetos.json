@@ -12,7 +12,7 @@
     },
     {
       "nome": "Clube de Leitura do Secundário",
-      "descricao": "Clube aberto aos alunos do secundário, com sete encontros de novembro a maio e as obras do secundário compradas pelo projeto Palavras em Ação.",
+      "descricao": "Clube aberto aos alunos do secundário, com as obras do secundário compradas pelo projeto Palavras em Ação. As datas dos encontros estão por marcar.",
       "estado": "ativo",
       "imagem": "imagens/projetos/cartaz-clube-leitura-secundario.jpg",
       "alt": "Cartaz provisório do projeto «Clube de Leitura do Secundário», com o nome e a descrição do projeto sobre fundo escuro e o logótipo da Biblioteca Escolar",
@@ -20,8 +20,8 @@
     },
     {
       "nome": "Os 296 artigos da Constituição",
-      "descricao": "Iniciativa do Pelouro da Cultura do Município de Paredes: alunos do 3.º ciclo e do secundário interpretam e ilustram os artigos 129.º a 170.º, com História e Artes Visuais.",
-      "estado": "ativo",
+      "descricao": "Iniciativa do Pelouro da Cultura do Município de Paredes: os alunos interpretaram e ilustraram os 42 artigos que couberam à escola, do 129.º ao 170.º. Os trabalhos estão entregues na Biblioteca Municipal.",
+      "estado": "concluido",
       "imagem": "imagens/projetos/cartaz-296-artigos-constituicao.jpg",
       "alt": "Cartaz provisório do projeto «Os 296 artigos da Constituição», com o nome e a descrição do projeto sobre fundo escuro e o logótipo da Biblioteca Escolar",
       "icone": "bandeira"

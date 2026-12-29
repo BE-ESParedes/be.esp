@@ -1,6 +1,32 @@
 {
   "noticias": [
     {
+      "titulo": "Tertúlia Poética: o Natal na poesia portuguesa",
+      "dataOrdenacao": "2026-12-10",
+      "data": "10 de dezembro de 2026",
+      "categoria": "Encontros",
+      "resumo": "A Biblioteca recebeu a 6.ª Tertúlia Poética a 10 de dezembro. No programa estavam dez poemas de Natal, de António Nobre a José Tolentino Mendonça, para alunos e encarregados de educação lerem em voz alta. Foi uma iniciativa do Município e da Escola, com a Biblioteca Municipal, a Rede Concelhia de Bibliotecas e os Amigos da Cultura de Paredes.",
+      "imagem": "imagens/noticias/tertulia-poetica-2026.jpg",
+      "emoji": "",
+      "cor": "#A8D8CC",
+      "url": "",
+      "exemplo": false,
+      "alt": "Desenho do cartaz da Tertúlia Poética: um livro aberto de onde nascem flores"
+    },
+    {
+      "titulo": "Os 42 artigos da Constituição que couberam à nossa escola",
+      "dataOrdenacao": "2026-11-20",
+      "data": "1.º período de 2026/2027",
+      "categoria": "Projeto",
+      "resumo": "Um aluno por artigo: do 129.º ao 170.º, os 42 artigos que a escola tinha a seu cargo estão interpretados e ilustrados. Os trabalhos foram entregues na Biblioteca Municipal. Fazem parte de «Os 296 artigos da Constituição», iniciativa do Pelouro da Cultura do Município de Paredes.",
+      "imagem": "imagens/projetos/cartaz-296-artigos-constituicao.jpg",
+      "emoji": "",
+      "cor": "#D8AC47",
+      "url": "participar.html#projetos",
+      "exemplo": false,
+      "alt": "Cartaz do projeto «Os 296 artigos da Constituição»"
+    },
+    {
       "titulo": "Os livros que não existem: o 7.º ano no Mês da Biblioteca Escolar",
       "dataOrdenacao": "2026-10-29",
       "data": "29 de outubro de 2026",

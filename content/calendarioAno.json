@@ -57,30 +57,12 @@
     {
       "mes": "Novembro",
       "ano": "2026",
-      "lema": "Escolher o livro",
-      "icone": "lupa",
-      "texto": "Arrancam as ações do Palavras em Ação: o 8.º ano escolhe o livro que vai ler, abre o primeiro roteiro literário e começa o Clube de Leitura do Secundário.",
+      "lema": "Os 296 artigos",
+      "icone": "bandeira",
+      "texto": "Os alunos interpretam e ilustram os 42 artigos da Constituição que couberam à escola, do 129.º ao 170.º, para a iniciativa do Município.",
       "atividades": [
         {
-          "nome": "Palavras em Ação · LOSA do 8.º · escolha do livro, 3 a 19 de novembro",
-          "dominio": "B",
-          "publico": "Turmas do 8.º ano",
-          "tema": "leitura"
-        },
-        {
-          "nome": "Palavras em Ação · Roteiro literário 1, a partir de 16 de novembro",
-          "dominio": "B",
-          "publico": "Comunidade escolar",
-          "tema": "leitura"
-        },
-        {
-          "nome": "Clube de Leitura do Secundário",
-          "dominio": "B",
-          "publico": "Alunos do secundário",
-          "tema": "leitura"
-        },
-        {
-          "nome": "Os 296 artigos da Constituição · entrega das ilustrações ao Município",
+          "nome": "Os 296 artigos da Constituição",
           "dominio": "C",
           "publico": "3.º ciclo e secundário",
           "tema": "arte"
@@ -90,20 +72,14 @@
     {
       "mes": "Dezembro",
       "ano": "2026",
-      "lema": "Ler em família",
+      "lema": "Poesia de Natal",
       "icone": "livro",
-      "texto": "Lança-se o primeiro desafio de «Vozes da Família», e o período fecha com a newsletter da Biblioteca.",
+      "texto": "A 10 de dezembro, a Biblioteca recebe a 6.ª Tertúlia Poética, sobre o Natal na poesia portuguesa.",
       "atividades": [
         {
-          "nome": "Palavras em Ação · Vozes da Família · desafio 1, a 9 de dezembro",
-          "dominio": "B",
-          "publico": "Alunos e famílias",
-          "tema": "leitura"
-        },
-        {
-          "nome": "Clube de Leitura do Secundário",
-          "dominio": "B",
-          "publico": "Alunos do secundário",
+          "nome": "6.ª Tertúlia Poética · Natal na poesia portuguesa, a 10 de dezembro",
+          "dominio": "C",
+          "publico": "Comunidade escolar",
           "tema": "leitura"
         },
         {
