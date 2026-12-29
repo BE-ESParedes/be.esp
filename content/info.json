@@ -4,8 +4,8 @@
     "escola": "Escola Secundária de Paredes",
     "email": "biblioteca@esparedes.pt",
     "telefone": "255 782 127",
-    "horario": "Seg–Sex: 8h00 – 18h30",
-    "horarioLongo": "Segunda a sexta, em período letivo, horário contínuo, das 8h00 às 18h30 (Art. 2.º do RI-BE)",
+    "horario": "Seg–Sex: 8h15 – 17h50",
+    "horarioLongo": "Segunda a sexta, em período letivo, horário contínuo, das 8h15 às 17h50",
     "interrupcoes": [
       {
         "nome": "Interrupção letiva do Natal",
@@ -62,7 +62,7 @@
     "linkMarcacao": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=LGlQ1nNus0ivhONJf_Ph8bc-jFBo-ghEhmaOmas3IhtURFk2QVJFNkI0WVhSVDBINk1TVlQ5NFFXOS4u",
     "linkFormulario": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=LGlQ1nNus0ivhONJf_Ph8bc-jFBo-ghEhmaOmas3IhtUM0FTSVhDQ1ZLVEg2N0JHUFpOMzMzRVJHSS4u",
     "repositorioGitHub": "https://github.com/BE-ESParedes/be.esp",
-    "atendimentoLongo": "O espaço está aberto das 8h00 às 18h30; a equipa faz atendimento das 8h30 às 16h00",
+    "atendimentoLongo": "O espaço está aberto das 8h15 às 17h50; a equipa faz atendimento das 8h30 às 16h00",
     "atendimento": "8h30 – 16h00",
     "cotaExemplo": "821-3 SAR/ENS",
     "videoTutorial": "",

@@ -260,7 +260,7 @@ window.publicados = publicados;
    era NaN, comparação sempre falsa, "Fechada agora" a qualquer hora.
 
    Passa a haver um só. A fonte é a rotina semanal (rotina.json), que já
-   diz que a sala abre às 08:00 e fecha às 18:30 de segunda a sexta; se ela
+   diz que a sala abre às 08:15 e fecha às 17:50 de segunda a sexta; se ela
    faltar, cai para o horário escrito em info.json. */
 
 const DIAS_SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira',
@@ -381,7 +381,7 @@ window.ligarEstado = ligarEstado;
 
 /* ── o relógio da entrada ─────────────────────────────────────────────
    A hora a sério, onde a Biblioteca fica, e se está aberta. Por baixo,
-   uma barra que se enche ao longo do dia de abertura, das 8h00 às 18h30.
+   uma barra que se enche ao longo do dia de abertura, das 8h15 às 17h50.
 
    Não é enfeite: quem chega ao site a meio da tarde vê num relance quanto
    tempo ainda tem para vir cá. Fora do horário a barra fica vazia e diz
