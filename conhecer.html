@@ -49,7 +49,8 @@
 .bestado{display:inline-flex;align-items:center;gap:var(--e-2);background:rgba(255,255,255,.14);
   border:1px solid rgba(255,255,255,.28);color:#fff;font-size:var(--t-peq);font-weight:700;
   padding:var(--e-2) var(--e-3);border-radius:var(--r-pilula);backdrop-filter:blur(6px);margin:0 0 var(--e-4)}
-.bponto{width:9px;height:9px;border-radius:50%;background:#6BD6A8;flex:none;
+.bestado .ponto{background:rgba(255,255,255,.65)}
+.bestado .ponto.on{background:#6BD6A8;
   box-shadow:0 0 0 0 rgba(107,214,168,.7);animation:pulsa 2.6s infinite}
 @keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(107,214,168,.6)}60%{box-shadow:0 0 0 9px rgba(107,214,168,0)}100%{box-shadow:0 0 0 0 rgba(107,214,168,0)}}
 .bdivisa{display:inline-block;background:var(--dourado);color:var(--tinta);
@@ -277,7 +278,7 @@ a.bproj:hover{transform:translateY(-3px);box-shadow:var(--sombra-lg);border-colo
   .bzona{aspect-ratio:var(--ar-foto);min-height:0;padding:var(--e-3) var(--e-2)}
 }
 @media(prefers-reduced-motion:reduce){
-  .bponto{animation:none}
+  .bestado .ponto.on{animation:none}
   .bpilar:hover,.bpessoa:hover{transform:none}
   .bpilar:hover .im img{transform:none}
 }
@@ -334,7 +335,9 @@ a.bproj:hover{transform:translateY(-3px);box-shadow:var(--sombra-lg);border-colo
            duas apareciam lado a lado. Os rostos estão desfocados. -->
       <span class="foto"><img src="imagens/biblioteca/hero.jpg" alt="" fetchpriority="high"></span>
     <div class="bwrap">
-      <p class="bestado"><span class="bponto" aria-hidden="true"></span> Aberta das 8h00 às 18h30 · atendimento das 8h30 às 16h00</p>
+      <!-- O motor escreve aqui se está aberta ou fechada, contando com as
+           interrupções de content/info.json. O texto é o que fica sem JavaScript. -->
+      <p class="bestado" data-estado-vivo>Em período letivo, das 8h00 às 18h30</p>
       <p class="pg-cota" data-revela><span class="cota cota--escuro"><span class="banda"></span><span class="cod">027.8</span><span class="nome">conhecer</span></span></p>
       <h1 class="pg-tit" data-revela data-atraso="1">Biblioteca Escolar da ES de Paredes</h1>
       <!-- A linha «Aprender · Descobrir · Criar · Partilhar» saiu a 26/08/2026:
