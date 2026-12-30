@@ -809,6 +809,9 @@ a.asite:hover .capa img{transform:scale(1.03)}
 /* Captura da própria página: enche a moldura, ao contrário do logótipo. */
 .asite .capa.captura{padding:0}
 #plataformas .asite .capa{aspect-ratio:16/10}
+/* Os logótipos cabem inteiros, também os que são mais altos do que largos. */
+#plataformas .asite .capa:not(.captura) img{position:absolute;inset:var(--e-3);width:calc(100% - var(--e-3)*2);
+  height:calc(100% - var(--e-3)*2)}
 .asite .capa.captura img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
   object-fit:cover;object-position:top}
 /* Numa grelha, o cartão deixa de ter largura fixa de carril. */
