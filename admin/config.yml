@@ -125,7 +125,7 @@ collections:
         file: content/livrosSemana.json
         fields:
           - name: livrosSemana
-            hint: 'Quatro livros do acervo, trocados semanalmente. Sugestão: dois do 3.º ciclo e dois do secundário. O cartão mostra a etiqueta «Livro» sobre a capa e, por baixo, só o para quem, o título e o autor. Escreva mais do que quatro se quiser: o site mostra os quatro primeiros por ordem.'
+            hint: 'Livros do acervo. O Início começa por estes e vai rodando sozinho todas as semanas (ver «O que estamos a descobrir»). Sugestão: dois do 3.º ciclo e dois do secundário. O cartão mostra a etiqueta «Livro» sobre a capa e, por baixo, só o para quem, o título e o autor. Escreva mais do que quatro se quiser: o site mostra os quatro primeiros por ordem.'
             label: Livros
             widget: list
             label_singular: livro
@@ -141,6 +141,34 @@ collections:
               - { name: url, label: Endereço (opcional), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
+
+      - name: desafio
+        label: Este livro existe?, o desafio da semana (Início)
+        file: content/desafio.json
+        fields:
+          - name: desafio
+            label: Desafio
+            widget: object
+            hint: 'Cada ronda dura uma semana e muda sozinha à segunda-feira. Quando acabam, recomeça. Confirme que os títulos inventados não existem mesmo e não os atribua a autores reais.'
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: instrucao, label: O que se pede, widget: string }
+              - { name: remate, label: Frase final, widget: text, required: false }
+              - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
+              - name: rondas
+                label: Rondas
+                widget: list
+                label_singular: ronda
+                fields:
+                  - name: livros
+                    label: Cinco livros, dois deles inventados
+                    widget: list
+                    label_singular: livro
+                    summary: '{{fields.titulo}}'
+                    fields:
+                      - { name: titulo, label: Título, widget: string }
+                      - { name: autor, label: 'Autor (só nos que existem)', widget: string, required: false }
+                      - { name: existe, label: Este livro existe, widget: boolean, required: false, default: true }
 
       - name: rotina
         label: Rotina semanal, o painel «hoje» (Início e Participar)
@@ -577,6 +605,7 @@ collections:
             label: A descoberta da semana
             widget: object
             fields:
+              - { name: rotacao, label: 'Livros da semana, no Início', widget: select, required: false, default: automatica, options: [automatica, manual], hint: 'Automática: quatro livros diferentes todas as segundas-feiras, tirados dos Livros da semana, dos Livros em destaque e das Sugestões de leitura. Manual: ficam sempre os quatro primeiros de Livros da semana.' }
               - { name: periodo, label: Período, widget: string, required: false, hint: 'Ex.: Setembro de 2026. Só para a equipa se orientar.' }
               - { name: nota, label: Frase de abertura, widget: text, required: false }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho], hint: 'Em rascunho, a secção desaparece do site.' }

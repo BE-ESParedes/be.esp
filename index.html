@@ -354,6 +354,49 @@
   .sem-seis .sem-capa{flex:none;width:100%}
   .sem-seis .sem-tx{justify-content:flex-start}
 }
+/* ---- surpreende-me ---- */
+.surpresa:not([hidden]){display:flex;gap:var(--e-3);align-items:center;margin-top:var(--e-3);
+  padding:var(--e-3);background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-cartao);max-width:640px}
+.surpresa img{width:120px;aspect-ratio:2/3;object-fit:contain;flex:none}
+.surpresa h3{margin:0;font-size:var(--t-3);line-height:var(--lh-tit)}
+.surpresa p{margin:var(--e-1) 0 var(--e-2)}
+/* ---- este livro existe? ----
+   Cinco capas só de letra, nas cores da casa. */
+.desafio-tit{font-size:var(--t-1);line-height:var(--lh-tit);letter-spacing:-.03em;margin:0 0 var(--e-2)}
+.desafio-lead{font-size:var(--t-corpo);margin:0 0 calc(var(--e-3) + 8px)}
+.desafio-fim .btn[hidden]{display:none}
+.hsem-bts{display:flex;flex-wrap:wrap;gap:var(--e-2)}
+.desafio-capas{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--e-3)}
+.dcapa{width:100%;aspect-ratio:2/3;border:0;border-radius:3px 8px 8px 3px;padding:16px 14px 16px 24px;
+  display:flex;text-align:left;cursor:pointer;font-family:var(--head);font-weight:800;
+  font-size:clamp(1rem,1.55vw,1.4rem);line-height:1.12;letter-spacing:-.02em;overflow-wrap:break-word;
+  box-shadow:inset 9px 0 0 rgba(0,0,0,.14),0 6px 16px rgba(20,30,28,.16);
+  transition:transform var(--mov-rapido),opacity var(--mov-rapido)}
+.dcapa-0{background:var(--menta-escura);color:#fff;align-items:flex-end}
+.dcapa-1{background:var(--dourado);color:var(--tinta);align-items:flex-start}
+.dcapa-2{background:var(--branco);color:var(--tinta);align-items:center}
+.dcapa-3{background:var(--menta);color:var(--tinta);align-items:flex-start}
+.dcapa-4{background:var(--tinta);color:#fff;align-items:flex-end}
+.dcapa:focus-visible{outline:3px solid var(--menta-escura);outline-offset:4px}
+.dcapa[aria-pressed=true]{transform:translateY(-10px);outline:3px solid var(--menta-escura);outline-offset:3px}
+.dcapa:disabled{cursor:default;transform:none;outline:0}
+.dcapa-falsa:disabled{opacity:.6}
+.dcapa-falsa span{text-decoration:line-through}
+.dcapa-pe{margin:12px 0 0;min-height:2.8em;font-size:var(--t-micro);line-height:var(--lh-cartao);color:var(--tinta)}
+.dcapa-pe b,.dcapa-pe a{display:block}
+.dcapa-pe a,#desafio-res a{color:var(--menta-txt);font-weight:700;text-decoration:underline}
+.desafio-fim{margin-top:var(--e-2);max-width:62ch}
+.desafio-fim .btn:disabled{opacity:.45;cursor:not-allowed}
+#desafio-res:focus{outline:0}
+#desafio-res p{margin:0 0 var(--e-1)}
+.desafio-nota{font-size:var(--t-3);font-weight:800;color:var(--tinta)}
+@media(max-width:760px){
+  .desafio-capas{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;
+    margin:0 calc(var(--margem)*-1);padding:18px var(--margem) 6px}
+  .dcapa-cx{flex:0 0 150px;scroll-snap-align:center}
+  .dcapa{font-size:1.12rem}
+}
+@media(prefers-reduced-motion:reduce){.dcapa{transition:none}}
 </style>
 </head>
 <body id="p-inicio">
@@ -407,18 +450,56 @@
 
       <div class="portico-areas-topo" data-revela data-atraso="2">
         <h3 class="portico-sub-tit" id="t-areas">Por onde queres começar?</h3>
-        <p class="portico-sub-lead">Cinco maneiras de usar a Biblioteca.
-          Passa por cima de uma para a abrir.</p>
+        <p class="portico-sub-lead">Cinco maneiras de usar a Biblioteca.</p>
       </div>
       <div class="hareas" id="areas-lista" data-revela data-atraso="3"></div>
     </div>
   </header>
 
+  <!-- ═══ OS LIVROS PRIMEIRO ═══
+       Subiu para logo a seguir à abertura a 30/12/2026: as capas são o que
+       a casa tem de mais vivo e só apareciam a meio da página. Os quatro
+       livros mudam sozinhos à segunda-feira (ver semana.json, «rotacao»). -->
+  <section class="hsec de-tinta para-areia" data-amb id="semana" data-seccao
+           aria-labelledby="t-sem">
+    <div class="wrap">
+      <h2 class="sec-title" id="t-sem">livros da semana
+        <a class="mais" href="ler.html#novidades">Ver na página Ler &rarr;</a></h2>
+      <div class="rule"></div>
+      <p class="hsem-nota" id="semana-datas"></p>
+      <div class="sem-seis"><div class="sem-grelha" id="semana-livros"></div><div
+        class="sem-grelha" id="semana-grelha"></div></div>
+      <p class="hsem-bts">
+        <button class="btn primario" type="button" id="surpresa-bt"
+                aria-controls="surpresa" aria-expanded="false">Surpreende-me com um livro</button>
+        <a class="btn linha" href="encontrar.html#opac">Procurar no catálogo</a>
+      </p>
+      <div class="surpresa" id="surpresa" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- ═══ ESTE LIVRO EXISTE? ═══
+       O desafio da semana, de 30/12/2026. Nasce dos «Livros que não existem»
+       do MIBE. As capas são só tipografia: servem livros verdadeiros e
+       inventados sem denunciar quais são. Rondas em desafio.json. -->
+  <section class="hsec de-areia para-areia" data-amb id="desafio" data-seccao
+           aria-labelledby="t-desafio">
+    <div class="wrap">
+      <h2 class="desafio-tit" id="t-desafio"></h2>
+      <p class="desafio-lead" id="desafio-lead"></p>
+      <div class="desafio-capas" id="desafio-capas" role="group" aria-labelledby="t-desafio"></div>
+      <div class="desafio-fim">
+        <button class="btn primario" type="button" id="desafio-ver" disabled>Ver a resposta</button>
+        <div id="desafio-res" role="status" tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══ O QUE TE TRAZ CÁ? ═══
        Quatro atalhos por necessidade, a 29/12/2026. As cinco áreas dizem
        como o site está arrumado; isto responde a quem chega com uma coisa
        para resolver. O conteúdo é o de missoes.json, que estava guardado. -->
-  <section class="hsec de-tinta para-areia amb-longa" data-amb id="atalhos" aria-labelledby="t-ata">
+  <section class="hsec de-areia para-areia" data-amb id="atalhos" aria-labelledby="t-ata">
     <div class="wrap">
       <h2 class="sec-title" id="t-ata">o que te traz cá?</h2>
       <div class="rule"></div>
@@ -453,32 +534,6 @@
     </div>
 
     <div class="cartazes" id="cartazes"></div>
-  </section>
-
-  <!-- ═══ DESTAQUES DA SEMANA ═══
-       Os dois blocos que aqui estavam, «o que estamos a descobrir» e
-       «livros da semana em destaque», juntaram-se a 25/08/2026: eram duas
-       montras seguidas a dizer «vejam isto», com títulos diferentes e a
-       mesma função. Ficam oito cartões iguais no mesmo bloco: quatro livros
-       do acervo em cima e, por baixo, quatro escolhas noutros formatos.
-       ═══════════════════════════════════════════════════════════════ -->
-  <section class="hsec de-areia para-papel" data-amb id="semana" data-seccao
-           aria-labelledby="t-sem">
-    <div class="wrap">
-      <h2 class="sec-title" id="t-sem">destaques da semana
-        <a class="mais" href="ler.html#novidades">Ver na página Ler &rarr;</a></h2>
-      <div class="rule"></div>
-      <p class="hsem-nota">Escolhas da equipa, esta semana. Quatro livros das nossas
-        estantes e duas descobertas noutros formatos.</p>
-      <!-- Uma grelha só, de seis: os livros da casa primeiro e as duas
-           descobertas a fechar (eram quatro até 29/12/2026). -->
-      <div class="sem-seis"><div class="sem-grelha" id="semana-livros"></div><div
-        class="sem-grelha" id="semana-grelha"></div></div>
-      <p class="hsem-bts">
-        <a class="btn linha" href="encontrar.html#opac">Procurar no catálogo</a>
-        <a class="btn linha" href="ler.html#livros">Ver as sugestões de leitura</a>
-      </p>
-    </div>
   </section>
 
   <!-- ═══ NOVIDADES ═══ Três, nunca mais. -->
@@ -604,16 +659,88 @@ window.renderPagina = function(){
      formatos, que continuam a ser referências a fichas que vivem na página
      Ler. O cartão é o mesmo nos dois, de propósito: são todos escolhas da
      Biblioteca, e é isso que o bloco diz. */
+  const semana = semanaAtual();
   (function () {
     const el = document.getElementById('semana-livros');
-    if (el) {
-      const livros = publicados('livrosSemana').slice(0, 4);
-      el.innerHTML = livros.map(x => cartaoSemana(comCatalogo(x))).join('');
-      if (!livros.length) el.hidden = true;
-    }
+    const auto = (CONTEUDO.semana || {}).rotacao !== 'manual';
+    /* Semana de 28/12/2026 = 2974: a rotação começa pelos escolhidos no painel. */
+    const volta = Math.max(0, semana.n - 2974);
+    const todos = auto ? livrosEmPapel() : publicados('livrosSemana');
+    const ini = auto && todos.length ? volta * 4 % todos.length : 0;
+    /* Um livro que esteja no desafio desta semana não aparece aqui: daria a resposta. */
+    const rondas = ((CONTEUDO.desafio || {}).rondas || []).filter(r => (r.livros || []).length);
+    const noDesafio = new Set((rondas.length ? rondas[semana.n % rondas.length].livros : []).map(l => l.titulo.toLowerCase()));
+    const livros = [...todos.slice(ini), ...todos.slice(0, ini)]
+      .filter(x => !auto || !noDesafio.has(x.titulo.toLowerCase())).slice(0, 4);
+    el.innerHTML = livros.map(x => cartaoSemana(comCatalogo(x))).join('');
+    if (!livros.length) el.hidden = true;
     const n = renderSemana('semana-grelha', 2);
-    const quantos = (el ? el.children.length : 0) + n;
-    if (!quantos) { const sec = document.getElementById('semana'); if (sec) sec.setAttribute('hidden', ''); }
+    document.getElementById('semana-datas').textContent = (auto ? semana.texto + '. ' : '')
+      + 'Quatro livros das nossas estantes e duas descobertas noutros formatos.';
+    if (!livros.length && !n) document.getElementById('semana').setAttribute('hidden', '');
+  })();
+
+  /* ── surpreende-me ── */
+  (function () {
+    const bt = document.getElementById('surpresa-bt'), cx = document.getElementById('surpresa');
+    const todos = livrosEmPapel();
+    if (!todos.length) { bt.hidden = true; return; }
+    let ultimo = -1;
+    bt.addEventListener('click', () => {
+      let n; do { n = Math.floor(Math.random() * todos.length); } while (n === ultimo && todos.length > 1);
+      ultimo = n;
+      const x = comCatalogo(todos[n]);
+      cx.hidden = false; bt.setAttribute('aria-expanded', 'true'); bt.textContent = 'Outro livro';
+      cx.innerHTML = `<img src="${esc(caminho(x.imagem))}" alt="Capa de ${esc(x.titulo)}">
+        <div><h3>${esc(x.titulo)}</h3><p class="sem-aut">${esc(x.autor || '')}</p>
+        ${temTexto(x.porque) ? `<p>${esc(x.porque)}</p>` : ''}
+        <a class="btn linha" ${linkAttrs(x.url)}>Ver no catálogo</a></div>`;
+    });
+  })();
+
+  /* ── este livro existe? ── */
+  (function () {
+    const d = CONTEUDO.desafio || {}, sec = document.getElementById('desafio');
+    const rondas = (d.rondas || []).filter(r => (r.livros || []).length);
+    if (d.estado === 'rascunho' || !rondas.length) { sec.setAttribute('hidden', ''); return; }
+    const livros = rondas[semana.n % rondas.length].livros;
+    const quantos = livros.filter(l => !l.existe).length;
+    const cx = document.getElementById('desafio-capas'), ver = document.getElementById('desafio-ver');
+    const res = document.getElementById('desafio-res');
+    document.getElementById('t-desafio').textContent = d.titulo || 'Este livro existe?';
+    document.getElementById('desafio-lead').textContent = d.instrucao || '';
+    cx.innerHTML = livros.map((l, n) => `<div class="dcapa-cx">
+      <button class="dcapa dcapa-${n % 5}" type="button" aria-pressed="false"><span>${esc(l.titulo)}</span></button>
+      <p class="dcapa-pe"></p></div>`).join('');
+    const bts = [...cx.querySelectorAll('.dcapa')];
+    const marcados = () => bts.filter(b => b.getAttribute('aria-pressed') === 'true');
+    let fechado = false;
+    bts.forEach(b => b.addEventListener('click', () => {
+      if (fechado) return;
+      const on = b.getAttribute('aria-pressed') === 'true';
+      if (!on && marcados().length >= quantos) marcados()[0].setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      bts.forEach(x => { x.nextElementSibling.textContent =
+        x.getAttribute('aria-pressed') === 'true' ? 'Acho que é inventado' : ''; });
+      ver.disabled = marcados().length !== quantos;
+    }));
+    ver.addEventListener('click', () => {
+      fechado = true; ver.hidden = true;
+      const certos = marcados().filter(b => !livros[bts.indexOf(b)].existe).length;
+      bts.forEach((b, n) => {
+        const l = livros[n]; b.disabled = true;
+        b.classList.toggle('dcapa-falsa', !l.existe);
+        b.nextElementSibling.innerHTML = l.existe
+          ? `<b>Existe</b>${esc(l.autor || '')} <a ${linkAttrs(comCatalogo(l).url)}>Ver no catálogo</a>`
+          : '<b>Inventado</b>Não está em biblioteca nenhuma.';
+      });
+      const frase = certos === quantos ? 'Acertaste em todos.'
+        : certos ? `Acertaste em ${certos} de ${quantos}.` : 'Desta vez enganaram-te.';
+      res.innerHTML = `<p class="desafio-nota">${frase}</p><p>${esc(d.remate || '')}</p>
+        <p>Há um desafio novo todas as segundas-feiras.
+        <a href="aprender.html#explica">Como sei se uma fonte é de confiança?</a></p>`;
+      res.focus({ preventScroll: true });
+    });
   })();
 
   /* ── Hoje na Biblioteca ──
@@ -665,6 +792,6 @@ window.renderPagina = function(){
      serve esta página e a de Encontrar e se refresca de minuto a minuto. */
 };
 </script>
-<script src="motor.js?v=6856f379"></script>
+<script src="motor.js?v=c2ff913b"></script>
 </body>
 </html>

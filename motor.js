@@ -119,7 +119,7 @@ const FICHEIROS = [
   /* área LER — formatos de leitura (podem estar vazios até haver curadoria) */
   'livrosDigitais', 'audiolivros', 'podcasts', 'leituraAcessivel',
   /* camada editorial: montras por público, descoberta da semana e explicações */
-  'escolhas', 'semana', 'explica', 'areas', 'livrosSemana',
+  'escolhas', 'semana', 'explica', 'areas', 'livrosSemana', 'desafio',
   /* área ENCONTRAR — organização física do fundo */
   'estantes',
   /* as regras de utilização da sala, do ponto 2.4.3 do Manual */
@@ -246,6 +246,36 @@ function comCatalogo(x) {
            url: base + '?SearchText=' + encodeURIComponent(x.titulo) };
 }
 window.comCatalogo = comCatalogo;
+
+/* ── a semana ─────────────────────────────────────────────────────────
+   Semanas contadas de segunda a segunda. Serve o desafio e os destaques,
+   que mudam sozinhos à segunda-feira sem ninguém ter de publicar. */
+function semanaAtual(d = new Date()) {
+  const dia = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5;
+  const n = Math.floor((dia + 3) / 7);             /* 1/1/1970 foi quinta-feira */
+  const seg = new Date((n * 7 - 3) * 864e5), dom = new Date((n * 7 + 3) * 864e5);
+  const dizer = (x, mes) => x.toLocaleDateString('pt-PT',
+    { day: 'numeric', ...(mes ? { month: 'long' } : {}), timeZone: 'UTC' });
+  const mesmo = seg.getUTCMonth() === dom.getUTCMonth();
+  return { n, texto: `Semana de ${dizer(seg, !mesmo)} a ${dizer(dom, true)}` };
+}
+window.semanaAtual = semanaAtual;
+
+/* Todos os livros em papel com capa que o site apresenta, sem repetidos.
+   Os escolhidos em livrosSemana vêm primeiro. */
+function livrosEmPapel() {
+  const vistos = new Set();
+  const lista = [...publicados('livrosSemana'), ...publicados('destaquesLer')];
+  publicados('sugestoesLeitura').forEach(f => (f.livros || []).forEach(l => lista.push({
+    ...l, formato: 'livrosSemana',
+    publico: l.publico || (/7\.º/.test(f.faixa) ? '3.º ciclo' : /10\.º/.test(f.faixa) ? 'Secundário' : '') })));
+  return lista.filter(l => {
+    const k = String(l.titulo || '').toLowerCase();
+    if (!k || !temTexto(l.imagem) || vistos.has(k)) return false;
+    vistos.add(k); return true;
+  });
+}
+window.livrosEmPapel = livrosEmPapel;
 
 /* ── ordem e estado ───────────────────────────────────────────────────
    Uma ficha com estado «rascunho» fica escrita mas não aparece no site —

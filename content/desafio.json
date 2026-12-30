@@ -1,0 +1,126 @@
+{
+  "desafio": {
+    "titulo": "Este livro existe?",
+    "instrucao": "Dois destes cinco livros foram inventados. Escolhe os dois.",
+    "remate": "Uma ferramenta de inteligência artificial também inventa livros, com a mesma confiança. Antes de citares um, procura-o no catálogo.",
+    "estado": "publicado",
+    "rondas": [
+      {
+        "livros": [
+          {
+            "titulo": "Mar Me Quer",
+            "autor": "Mia Couto",
+            "existe": true
+          },
+          {
+            "titulo": "O Jardim das Bússolas Cegas",
+            "autor": "",
+            "existe": false
+          },
+          {
+            "titulo": "O Pêndulo de Foucault",
+            "autor": "Umberto Eco",
+            "existe": true
+          },
+          {
+            "titulo": "Manual de Nuvens para Náufragos",
+            "autor": "",
+            "existe": false
+          },
+          {
+            "titulo": "Sexta-feira ou a Vida Selvagem",
+            "autor": "Michel Tournier",
+            "existe": true
+          }
+        ]
+      },
+      {
+        "livros": [
+          {
+            "titulo": "O Arquivo das Marés",
+            "autor": "",
+            "existe": false
+          },
+          {
+            "titulo": "Aventuras de João sem Medo",
+            "autor": "José Gomes Ferreira",
+            "existe": true
+          },
+          {
+            "titulo": "Os Anagramas de Varsóvia",
+            "autor": "Richard Zimler",
+            "existe": true
+          },
+          {
+            "titulo": "A Costa dos Murmúrios",
+            "autor": "Lídia Jorge",
+            "existe": true
+          },
+          {
+            "titulo": "O Comboio que Perdeu a Quinta-feira",
+            "autor": "",
+            "existe": false
+          }
+        ]
+      },
+      {
+        "livros": [
+          {
+            "titulo": "O Pavilhão Púrpura",
+            "autor": "José Rodrigues dos Santos",
+            "existe": true
+          },
+          {
+            "titulo": "Doze Cartas para um Inverno Errado",
+            "autor": "",
+            "existe": false
+          },
+          {
+            "titulo": "Os Pássaros de Papel Quadriculado",
+            "autor": "",
+            "existe": false
+          },
+          {
+            "titulo": "História de uma Gaivota e do Gato que a Ensinou a Voar",
+            "autor": "Luís Sepúlveda",
+            "existe": true
+          },
+          {
+            "titulo": "Felizmente Há Luar!",
+            "autor": "Luís de Sttau Monteiro",
+            "existe": true
+          }
+        ]
+      },
+      {
+        "livros": [
+          {
+            "titulo": "A Irmandade do Santo Sudário",
+            "autor": "Julia Navarro",
+            "existe": true
+          },
+          {
+            "titulo": "A Casa dos Relógios Emprestados",
+            "autor": "",
+            "existe": false
+          },
+          {
+            "titulo": "O Último Cabalista de Lisboa",
+            "autor": "Richard Zimler",
+            "existe": true
+          },
+          {
+            "titulo": "O Último Faroleiro de Valmar",
+            "autor": "",
+            "existe": false
+          },
+          {
+            "titulo": "A Corte do Norte",
+            "autor": "Agustina Bessa-Luís",
+            "existe": true
+          }
+        ]
+      }
+    ]
+  }
+}
