@@ -19,8 +19,8 @@
       "meta": "Acesso livre · Sem registo · Livro digital",
       "ordem": 2,
       "estado": "publicado",
-      "imagem": "",
-      "alt": ""
+      "imagem": "imagens/sites/projecto-adamastor.webp",
+      "alt": "Página inicial de Projecto Adamastor"
     },
     {
       "grupo": "ler",
@@ -30,8 +30,8 @@
       "meta": "Acesso livre · PNL2027",
       "ordem": 3,
       "estado": "publicado",
-      "imagem": "imagens/logos/pnl2027.png",
-      "alt": "Logótipo de Biblioteca Digital do PNL"
+      "imagem": "imagens/sites/pnl2027.webp",
+      "alt": "Página inicial de Biblioteca Digital do PNL"
     },
     {
       "grupo": "ouvir",
@@ -41,8 +41,8 @@
       "meta": "Acesso livre · Sem registo",
       "ordem": 1,
       "estado": "publicado",
-      "imagem": "imagens/logos/imprensanacional-pt-digitais-audiolivros.jpg",
-      "alt": "Logótipo de Audiolivros da Imprensa Nacional"
+      "imagem": "imagens/sites/imprensa-nacional-audiolivros.webp",
+      "alt": "Página inicial de Audiolivros da Imprensa Nacional"
     },
     {
       "grupo": "ouvir",
@@ -63,8 +63,8 @@
       "meta": "Acesso livre · Podcast da RTP Antena 2",
       "ordem": 3,
       "estado": "publicado",
-      "imagem": "imagens/logos/volta-ao-mundo-em-cem-livros.jpg",
-      "alt": "Logótipo de Volta ao Mundo em Cem Livros"
+      "imagem": "imagens/sites/volta-ao-mundo-em-cem-livros.webp",
+      "alt": "Página inicial de Volta ao Mundo em Cem Livros"
     },
     {
       "grupo": "ouvir",
@@ -74,8 +74,8 @@
       "meta": "Acesso livre · Podcast da RTP Antena 1",
       "ordem": 4,
       "estado": "publicado",
-      "imagem": "imagens/logos/conversas-para-ler.jpg",
-      "alt": "Logótipo de Conversas para Ler"
+      "imagem": "imagens/sites/conversas-para-ler.webp",
+      "alt": "Página inicial de Conversas para Ler"
     },
     {
       "grupo": "linguas",
@@ -85,8 +85,8 @@
       "meta": "Espanhol · Acesso livre",
       "ordem": 1,
       "estado": "publicado",
-      "imagem": "",
-      "alt": ""
+      "imagem": "imagens/sites/cervantes-lecturas.webp",
+      "alt": "Página inicial de Lecturas paso a paso"
     },
     {
       "grupo": "linguas",
@@ -107,8 +107,8 @@
       "meta": "Inglês e outras · Acesso livre · Sem registo",
       "ordem": 3,
       "estado": "publicado",
-      "imagem": "imagens/logos/logotipo-librivox.png",
-      "alt": "Logótipo de LibriVox"
+      "imagem": "imagens/sites/librivox.webp",
+      "alt": "Página inicial de LibriVox"
     },
     {
       "grupo": "linguas",
@@ -118,8 +118,8 @@
       "meta": "Inglês e outras · Acesso livre · Sem registo",
       "ordem": 4,
       "estado": "publicado",
-      "imagem": "imagens/logos/projeto-gutenberg.jpg",
-      "alt": "Logótipo de Project Gutenberg"
+      "imagem": "imagens/sites/project-gutenberg.webp",
+      "alt": "Página inicial de Project Gutenberg"
     },
     {
       "grupo": "linguas",
