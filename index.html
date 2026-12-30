@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Início · Biblioteca Escolar da ESP</title>
+<title>Biblioteca da Escola Secundária de Paredes</title>
+<link rel="canonical" href="https://be-esparedes.github.io/be.esp/">
 <meta name="description" content="Site da Biblioteca Escolar da Escola Secundária de Paredes: catálogo, recursos, atividades e notícias.">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="Início · Biblioteca Escolar da ESP"><meta property="og:description" content="Site da Biblioteca Escolar da Escola Secundária de Paredes: catálogo, recursos, atividades e notícias.">
-<meta property="og:image" content="imagens/logo/og.png"><meta property="og:type" content="website">
+<meta property="og:title" content="Biblioteca da Escola Secundária de Paredes"><meta property="og:description" content="Site da Biblioteca Escolar da Escola Secundária de Paredes: catálogo, recursos, atividades e notícias.">
+<meta property="og:image" content="https://be-esparedes.github.io/be.esp/imagens/logo/og.png"><meta property="og:url" content="https://be-esparedes.github.io/be.esp/"><meta property="og:type" content="website">
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=8de0e731">
+<link rel="stylesheet" href="estilos.css?v=530e16ed">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página INÍCIO — componentes próprios.
@@ -179,6 +180,9 @@
   padding:var(--e-2)}
 .cf-fundo img{width:100%;height:100%;object-fit:contain;object-position:center right;
   opacity:.42}
+/* No ecrã largo a árvore fica à direita do texto, e não por trás dele. */
+@media(min-width:761px){.cf-fundo:has(img[src*="/logo/"]){left:52%}.cf-fundo img[src*="/logo/"]{opacity:.8}
+  .cf-fundo:has(img[src*="/logo/"])+.cf-tx{max-width:min(56ch,50%)}}
 .cf-tx{position:relative;padding:var(--e-f2);max-width:min(56ch,64%)}
 .cf-tx h3{margin:0 0 var(--e-2);max-width:18ch}
 .cf-tx p{margin:0;color:var(--tinta);font-size:var(--t-peq);line-height:var(--lh-corpo);
@@ -341,6 +345,14 @@
 }
 @media(prefers-reduced-motion:reduce){
   .hporta:hover{transform:none}
+}
+/* No telemóvel, duas colunas com a capa em cima: deitado, o cartão deixava
+   21 px para o título e lia-se «A e…». */
+@media(max-width:700px){
+  .sem-seis{grid-template-columns:repeat(2,1fr)}
+  .sem-seis .sem{flex-direction:column}
+  .sem-seis .sem-capa{flex:none;width:100%}
+  .sem-seis .sem-tx{justify-content:flex-start}
 }
 </style>
 </head>
@@ -596,7 +608,7 @@ window.renderPagina = function(){
     const el = document.getElementById('semana-livros');
     if (el) {
       const livros = publicados('livrosSemana').slice(0, 4);
-      el.innerHTML = livros.map(x => cartaoSemana(x)).join('');
+      el.innerHTML = livros.map(x => cartaoSemana(comCatalogo(x))).join('');
       if (!livros.length) el.hidden = true;
     }
     const n = renderSemana('semana-grelha', 2);
@@ -653,6 +665,6 @@ window.renderPagina = function(){
      serve esta página e a de Encontrar e se refresca de minuto a minuto. */
 };
 </script>
-<script src="motor.js?v=990af0b4"></script>
+<script src="motor.js?v=6856f379"></script>
 </body>
 </html>

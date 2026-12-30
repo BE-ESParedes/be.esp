@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aprender · Biblioteca Escolar da ESP</title>
+<title>Aprender: trabalhos, fontes e citações · Biblioteca da ES de Paredes</title>
+<link rel="canonical" href="https://be-esparedes.github.io/be.esp/aprender.html">
 <meta name="description" content="Pesquisar, avaliar fontes, estudar e usar ferramentas digitais, com a Biblioteca Escolar da Escola Secundária de Paredes">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="Aprender · Biblioteca Escolar da ESP"><meta property="og:description" content="Em que te podemos ajudar hoje? Percursos passo a passo para o teu trabalho, o teu teste e as tuas citações.">
-<meta property="og:image" content="imagens/logo/og.png"><meta property="og:type" content="website">
+<meta property="og:title" content="Aprender: trabalhos, fontes e citações · Biblioteca da ES de Paredes"><meta property="og:description" content="Em que te podemos ajudar hoje? Percursos passo a passo para o teu trabalho, o teu teste e as tuas citações.">
+<meta property="og:image" content="https://be-esparedes.github.io/be.esp/imagens/logo/og.png"><meta property="og:url" content="https://be-esparedes.github.io/be.esp/aprender.html"><meta property="og:type" content="website">
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=8de0e731">
+<link rel="stylesheet" href="estilos.css?v=530e16ed">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página APOIO AO ESTUDO (Recursos no menu).
@@ -444,7 +445,7 @@ window.renderPagina = function(){
              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/>
              <circle cx="5.5" cy="6.5" r=".6"/><circle cx="8" cy="6.5" r=".6"/></svg>
            ${esc(dominio(x.url))}</span>`;
-    const dentro = `<span class="capa">${capa}</span>
+    const dentro = `<span class="capa${/imagens\/sites\//.test(x.imagem||'') ? ' captura' : ''}">${capa}</span>
       <span class="tx">
         ${x.area ? `<span class="etiq">${esc(x.area)}</span>` : ''}
         <h4>${esc(nome)}</h4>
@@ -614,6 +615,6 @@ window.renderPagina = function(){
 
 };
 </script>
-<script src="motor.js?v=990af0b4"></script>
+<script src="motor.js?v=6856f379"></script>
 </body>
 </html>

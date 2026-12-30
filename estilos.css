@@ -512,7 +512,10 @@ footer a:hover{color:var(--menta)}
   /* Abaixo do tamanho mínimo o manual manda usar o ícone. */
   .brand .logo{display:none}
   .brand .logo-icone{display:block}
-  .utils .util:not(.area){display:none}
+  /* No telemóvel fica a lupa, que serve a todos. O cadeado do painel passa
+     a estar só no rodapé («Editar o site»), e as redes também lá estão. */
+  .utils .util:not(.util-busca){display:none}
+  .utils{margin-left:auto}
   .split,.grid2,.grid3,.grid4{grid-template-columns:1fr}
   .metricas{grid-template-columns:repeat(2,1fr)}
   .noticias.grelha{grid-template-columns:repeat(2,1fr)}
@@ -803,6 +806,10 @@ a.asite:hover .capa img{transform:scale(1.04)}
 .asite .capa img{position:static;width:auto;height:auto;max-width:100%;max-height:100%;
   object-fit:contain}
 a.asite:hover .capa img{transform:scale(1.03)}
+/* Captura da própria página: enche a moldura, ao contrário do logótipo. */
+.asite .capa.captura{padding:0;aspect-ratio:16/10}
+.asite .capa.captura img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  object-fit:cover;object-position:top}
 /* Numa grelha, o cartão deixa de ter largura fixa de carril. */
 .pl-grelha .asite,.aguioes .asite{flex:auto}
 
@@ -1149,6 +1156,10 @@ html.js-revela [data-revela][data-atraso="4"]{transition-delay:.32s}
   .estante-c .n{font-size:var(--t-3);flex:none;width:26px}
   .estante-c .d{max-height:none;opacity:1;margin:0;flex:1}
   .estante-c .q{margin:0}
+  /* A descrição escondida ocupava a linha e deixava o nome com 0 px. */
+  .estante-c .dd{display:none}
+  /* O nome da cor, na própria cor, não tinha contraste (castanho, roxo). */
+  .estante-c .cor-nome{color:inherit!important;opacity:.85!important}
 }
 
 /* ═══ CABEÇALHO DE PÁGINA — o mesmo gesto nas cinco ═══

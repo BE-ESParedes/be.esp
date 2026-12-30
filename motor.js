@@ -236,6 +236,17 @@ function cartaoRecurso(x, opcoes = {}) {
 }
 window.cartaoRecurso = cartaoRecurso;
 
+/* Um livro em papel sem endereço próprio leva ao catálogo, já com o título
+   pesquisado: a capa deixa de ser um beco. */
+function comCatalogo(x) {
+  if (temTexto(x.url) || !temTexto(x.titulo)) return x;
+  const base = (CONTEUDO.info || {}).opacSimples
+    || 'https://bibliotecas.cm-paredes.pt/Opac/Pages/Search/SimpleSearch.aspx';
+  return { ...x, cta: x.cta || 'Ver no catálogo',
+           url: base + '?SearchText=' + encodeURIComponent(x.titulo) };
+}
+window.comCatalogo = comCatalogo;
+
 /* ── ordem e estado ───────────────────────────────────────────────────
    Uma ficha com estado «rascunho» fica escrita mas não aparece no site —
    permite preparar conteúdo sem o publicar. O campo «ordem» (número)
@@ -544,9 +555,9 @@ function renderPlataformas(idAlvo, grupos) {
             const etiqueta = partes.shift() || '';
             return `
             <a class="asite" ${linkAttrs(p.url)}>
-              <span class="capa">
+              <span class="capa${/imagens\/sites\//.test(p.imagem || '') ? ' captura' : ''}">
                 ${temTexto(p.imagem)
-                  ? `<img src="${esc(caminho(p.imagem))}" alt="Logótipo de ${esc(nome)}" loading="lazy" decoding="async">`
+                  ? `<img src="${esc(caminho(p.imagem))}" alt="${esc(p.alt || 'Logótipo de ' + nome)}" loading="lazy" decoding="async">`
                   : `<span class="vazio">${icone(g.icone || 'globo', 24)}${esc(nome)}</span>`}
               </span>
               <span class="tx">
@@ -1492,4 +1503,18 @@ window.esc = esc; window.temTexto = temTexto; window.linkAttrs = linkAttrs; wind
   ligarPesquisa();
   ligarRevelacao();
   ligarMargem();
+  /* O salto para «pagina.html#seccao» acontece antes de o conteúdo existir e
+     para no sítio errado. Repete-se depois de desenhar, sem animação, a menos
+     que a pessoa já tenha começado a percorrer a página. */
+  const alvo = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (alvo) {
+    let mexeu = false;
+    const parar = () => { mexeu = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e =>
+      window.addEventListener(e, parar, { once: true, passive: true }));
+    const saltar = () => { if (!mexeu) alvo.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    saltar();
+    [250, 900].forEach(t => setTimeout(saltar, t));
+    window.addEventListener('load', saltar, { once: true });
+  }
 })();
