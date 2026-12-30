@@ -95,7 +95,7 @@ collections:
               - { name: frase, label: Frase, widget: text, required: false, hint: 'Uma linha. Aparece quando a faixa abre.' }
               - { name: url, label: Página, widget: string, required: true, hint: 'Ex.: ler.html' }
               - { name: cta, label: Texto do botão, widget: string, required: false }
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/areas, public_folder: imagens/areas, hint: 'Fotografia da Biblioteca. Exportar até 300 KB.' }
+              - { name: imagem, label: Fotografia de fundo (opcional), widget: image, required: false, media_folder: /imagens/areas, public_folder: imagens/areas, hint: 'Vazia, a área mostra a sua cor e o seu desenho. Com fotografia, a fotografia toma o lugar do desenho. Exportar até 300 KB.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
@@ -169,6 +169,32 @@ collections:
                       - { name: titulo, label: Título, widget: string }
                       - { name: autor, label: 'Autor (só nos que existem)', widget: string, required: false }
                       - { name: existe, label: Este livro existe, widget: boolean, required: false, default: true }
+
+      - name: opinioes
+        label: Lido por colegas, opiniões de alunos (Início)
+        file: content/opinioes.json
+        fields:
+          - name: opinioes
+            label: Opiniões
+            widget: object
+            hint: 'Opiniões de alunos sobre livros, em duas frases. A secção só aparece quando está publicada e tem pelo menos uma opinião. Publicar só com autorização: primeiro nome e inicial, sem fotografia.'
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: estado, label: Estado, widget: select, required: false, default: rascunho, options: [publicado, rascunho] }
+              - { name: votacaoTexto, label: Pergunta da votação do período, widget: string, required: false, hint: 'Ex.: Qual destes livros recomendavas a um colega?' }
+              - { name: votacaoUrl, label: Endereço da votação (Microsoft Forms), widget: string, required: false }
+              - name: itens
+                label: Opiniões
+                widget: list
+                required: false
+                label_singular: opinião
+                summary: '{{fields.titulo}}'
+                fields:
+                  - { name: titulo, label: Título do livro, widget: string }
+                  - { name: autor, label: Autor do livro, widget: string, required: false }
+                  - { name: texto, label: Opinião (duas frases), widget: text }
+                  - { name: aluno, label: 'Primeiro nome e inicial', widget: string, hint: 'Ex.: Maria S.' }
+                  - { name: ano, label: Ano de escolaridade, widget: string, required: false, hint: 'Ex.: 8.º ano. Sem a turma.' }
 
       - name: rotina
         label: Rotina semanal, o painel «hoje» (Início e Participar)
@@ -317,6 +343,8 @@ collections:
                   - { name: titulo, label: Nome, widget: string, required: true }
                   - { name: descricao, label: Para que serve, widget: string, required: false }
                   - { name: url, label: Endereço, widget: string, required: true }
+                  - { name: imagem, label: Imagem da página, widget: image, required: false, media_folder: /imagens/sites, public_folder: imagens/sites, hint: '640 por 400 píxeis.' }
+                  - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 

@@ -440,22 +440,30 @@
         {
           "titulo": "Rota do Românico, os monumentos",
           "descricao": "Mosteiros, igrejas e torres do Sousa, do Douro e do Tâmega.",
-          "url": "https://www.rotadoromanico.com/pt/monumentos/"
+          "url": "https://www.rotadoromanico.com/pt/monumentos/",
+          "imagem": "imagens/sites/rota-do-romanico.webp",
+          "alt": ""
         },
         {
           "titulo": "Parque das Serras do Porto",
           "descricao": "Geologia, percursos e a mineração romana de ouro.",
-          "url": "https://serrasdoporto.pt/"
+          "url": "https://serrasdoporto.pt/",
+          "imagem": "imagens/sites/serras-do-porto.webp",
+          "alt": ""
         },
         {
           "titulo": "Paredes em números, na PORDATA",
           "descricao": "Escolhe «Paredes» na lista de municípios.",
-          "url": "https://www.pordata.pt/municipios"
+          "url": "https://www.pordata.pt/municipios",
+          "imagem": "imagens/sites/pordata-municipios.webp",
+          "alt": ""
         },
         {
           "titulo": "Câmara Municipal de Paredes",
           "descricao": "Serviços, cultura e notícias do concelho.",
-          "url": "https://www.cm-paredes.pt/"
+          "url": "https://www.cm-paredes.pt/",
+          "imagem": "imagens/sites/camara-de-paredes.webp",
+          "alt": ""
         }
       ],
       "ordem": 7,

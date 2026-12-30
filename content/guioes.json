@@ -96,8 +96,8 @@
       "nivel": "Leitura e ciência",
       "descricao": "Atividades experimentais que partem de um livro.",
       "url": "https://www.rbe.mec.pt/np4/NewtonGostavadeLer.html",
-      "imagem": "",
-      "alt": ""
+      "imagem": "imagens/sites/newton-gostava-de-ler.webp",
+      "alt": "Página de entrada: Newton gostava de ler!"
     },
     {
       "titulo": "LIDERA",
@@ -107,8 +107,8 @@
       "nivel": "Leitura de jornalismo",
       "descricao": "Oficinas de literacia mediática e leitura crítica de conteúdos jornalísticos.",
       "url": "https://www.rbe.mec.pt/np4/lidera.html",
-      "imagem": "",
-      "alt": ""
+      "imagem": "imagens/sites/lidera.webp",
+      "alt": "Página de entrada: LIDERA"
     },
     {
       "titulo": "Plano Nacional de Formação Financeira",
@@ -118,8 +118,8 @@
       "nivel": "Literacia financeira",
       "descricao": "Materiais e o concurso Todos Contam.",
       "url": "https://www.rbe.mec.pt/np4/Plano-Nacional-Literacia-Financeira.html",
-      "imagem": "",
-      "alt": ""
+      "imagem": "imagens/sites/formacao-financeira.webp",
+      "alt": "Página de entrada: Plano Nacional de Formação Financeira"
     },
     {
       "titulo": "PÚBLICO na Escola",

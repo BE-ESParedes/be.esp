@@ -119,7 +119,7 @@ const FICHEIROS = [
   /* área LER — formatos de leitura (podem estar vazios até haver curadoria) */
   'livrosDigitais', 'audiolivros', 'podcasts', 'leituraAcessivel',
   /* camada editorial: montras por público, descoberta da semana e explicações */
-  'escolhas', 'semana', 'explica', 'areas', 'livrosSemana', 'desafio',
+  'escolhas', 'semana', 'explica', 'areas', 'livrosSemana', 'desafio', 'opinioes',
   /* área ENCONTRAR — organização física do fundo */
   'estantes',
   /* as regras de utilização da sala, do ponto 2.4.3 do Manual */
@@ -1270,10 +1270,10 @@ const ordenadas = () => (CONTEUDO.noticias || []).slice()
 const CHIP = { '#D8AC47': 'gold', '#2B2B2B': 'grafite' };
 function cardNoticia(n) {
   const dest = temTexto(n.url) ? n.url : 'participar.html';
+  /* Sem fotografia, a notícia mostra só o texto: a moldura vazia parecia erro. */
   return `<a class="noticia" ${linkAttrs(dest)}>
-    <span class="capa">${temTexto(n.imagem)
-      ? `<img src="${esc(caminho(n.imagem))}" alt="${esc(n.alt || n.titulo || '')}">`
-      : `<span class="vazio">${icone('camara', 22)}</span>`}</span>
+    ${temTexto(n.imagem) ? `<span class="capa"><img src="${esc(caminho(n.imagem))}"
+      alt="${esc(n.alt || n.titulo || '')}" loading="lazy" decoding="async"></span>` : ''}
     <span class="corpo">
       <span class="chip ${CHIP[n.cor] || ''}">${esc(n.categoria)}</span>
       <b>${esc(n.titulo)}</b>
@@ -1281,11 +1281,43 @@ function cardNoticia(n) {
       <time>${esc(n.data)}</time>
     </span></a>`;
 }
+/* ---------- listas recolhidas ----------
+   Mostra os primeiros e deixa o resto atrás de um botão que diz quantos são.
+   No telemóvel mostra menos, porque cada cartão ocupa a largura toda. */
+function recolher(el, largo, nome, estreito = 2) {
+  if (!el) return;
+  const antigo = el.nextElementSibling;
+  if (antigo && antigo.classList.contains('ver-mais')) antigo.remove();
+  const n = matchMedia('(max-width:620px)').matches ? estreito : largo;
+  const resto = [...el.children].slice(n);
+  if (!resto.length) return;
+  resto.forEach(x => x.classList.add('recolhido'));
+  const cx = document.createElement('p');
+  cx.className = 'ver-mais';
+  cx.innerHTML = '<button class="btn linha" type="button" aria-expanded="false"></button>';
+  const bt = cx.firstElementChild;
+  const aberto = () => bt.getAttribute('aria-expanded') === 'true';
+  const rotulo = () => { bt.textContent = aberto() ? 'Mostrar menos' : `Ver mais ${nome} (${resto.length})`; };
+  rotulo();
+  bt.addEventListener('click', () => {
+    const abrir = !aberto();
+    resto.forEach(x => x.classList.toggle('recolhido', !abrir));
+    bt.setAttribute('aria-expanded', String(abrir));
+    rotulo();
+    if (!abrir) cx.scrollIntoView({ block: 'center' });
+  });
+  el.after(cx);
+}
+window.recolher = recolher;
+
 function renderNoticias() {
   const casa = $('#home-news'); if (casa) casa.innerHTML = ordenadas().slice(0, 3).map(cardNoticia).join('');
   const todas = $('#all-news'); if (!todas) return;
   const cats = [...new Set(ordenadas().map(n => n.categoria).filter(Boolean))];
-  const pinta = c => todas.innerHTML = ordenadas().filter(n => !c || n.categoria === c).map(cardNoticia).join('');
+  const pinta = c => {
+    todas.innerHTML = ordenadas().filter(n => !c || n.categoria === c).map(cardNoticia).join('');
+    recolher(todas, 3, 'notícias', 2);
+  };
   const f = $('#filtro-noticias');
   if (f) {
     f.innerHTML = [`<button class="fchip active" data-c="">Todas</button>`]
@@ -1458,9 +1490,11 @@ function ligarFormulario() {
    Constrói um índice a partir do próprio conteúdo, pelo que não é preciso
    manter uma lista à parte: o que a equipa publicar entra na pesquisa. */
 function construirIndice(C) {
-  const ix = [];
-  const põe = (tipo, titulo, nota, url) => {
-    if (temTexto(titulo)) ix.push({ tipo, titulo, nota: nota || '', url: url || '#' });
+  const ix = [], i = C.info || {};
+  /* «chaves» é texto que conta para a pesquisa e não se mostra: a resposta
+     de uma pergunta frequente, o corpo de uma explicação. */
+  const põe = (tipo, titulo, nota, url, chaves) => {
+    if (temTexto(titulo)) ix.push({ tipo, titulo, nota: nota || '', url: url || '#', chaves: chaves || '' });
   };
   (C.noticias || []).forEach(n => põe('Notícia', n.titulo, n.data, n.url || 'participar.html'));
   agendaPorVir().forEach(a => põe('Agenda', a.titulo, [a.dia, a.mes, a.ano].filter(Boolean).join(' '), a.url || 'participar.html#calendario'));
@@ -1487,12 +1521,19 @@ function construirIndice(C) {
     (d.recursos || []).forEach(r => põe('Recurso', r.titulo,
       [d.nome, r.nivel].filter(temTexto).join(' · '), r.url || 'aprender.html#disciplinas'));
   });
-  (C.faq || []).forEach(f => põe('Pergunta frequente', f.pergunta, '', 'conhecer.html#agenda-faq'));
+  (C.faq || []).forEach((f, n) => põe('Pergunta frequente', f.pergunta, '',
+    'conhecer.html#agenda-faq=' + (f.id || 'p' + (n + 1)), f.resposta));
+  publicados('percursos').filter(x => !x.preparacao).forEach(x =>
+    põe('Percurso', x.rotulo, x.resumo, 'aprender.html#percurso-' + x.id));
+  publicados('explica').forEach(x => põe('Explicação', x.titulo, x.resumo, 'aprender.html#explica', x.corpo));
   (C.documentos || []).forEach(d => põe('Documento', d.titulo, '', d.url || 'conhecer.html#documentos'));
   (C.destaquesCatalogo || []).forEach(d => põe('Destaque', d.titulo, d.autor, 'encontrar.html'));
   (C.acessoRapido || []).forEach(a => põe('Serviço', a.rotulo, a.sub, a.url));
   if (C.desafioMes && C.desafioMes.titulo) põe('Desafio', C.desafioMes.titulo, '', C.desafioMes.url || 'aprender.html#literacia');
   PAGINAS.forEach(p => põe('Página', p.completo || p.rotulo, '', p.url));
+  põe('Serviço', 'Renovar ou reservar um livro', 'No catálogo, a partir de casa', 'encontrar.html#opac');
+  põe('Serviço', 'Livros digitais e audiolivros', 'Ler e ouvir em linha, sem sair de casa', 'ler.html#digital', 'ebooks podcasts ouvir');
+  põe('Serviço', 'Contactos da Biblioteca', [i.email, i.telefone].filter(temTexto).join(' · '), 'conhecer.html#contactos', 'telefone email morada');
   põe('Formulário', 'Sugerir a compra de um livro', 'Fala com a equipa', 'conhecer.html#contactos');
   põe('Formulário', 'Pedir apoio numa pesquisa', 'Serviço de referência', 'aprender.html');
   põe('Formulário', 'Reservar espaço para uma turma', 'Para docentes', 'aprender.html');
@@ -1500,22 +1541,57 @@ function construirIndice(C) {
 }
 /* Comparação sem acentos nem maiúsculas, para «matematica» encontrar «Matemática». */
 const semAcento = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+/* As palavras dos alunos e as do sítio nem sempre são as mesmas. À esquerda,
+   o início do que se escreve; à direita, o que se procura também. */
+const SINONIMOS = [
+  [/^renov|^prolong/, ['renovar', 'requisitar']],
+  [/^multa|^atras|^castig|^suspens/, ['fora do prazo', 'prazo']],
+  [/^devol|^entreg/, ['fora do prazo', 'requisitar']],
+  [/^emprest|^requisi|^levantar/, ['requisitar']],
+  [/^reserv/, ['reservar']],
+  [/^cita|^apa$|^referenc|^bibliogr|^plagi|^norma/, ['citar', 'cito', 'apa']],
+  [/^abert|^fechad|^abre$|^fecha$|^horas?$|^horario/, ['horario']],
+  [/^e-?book|^digita/, ['ebooks', 'digital', 'digitais']],
+  [/^ouvir|^audio/, ['audiolivro']],
+  [/^ia$|^chatgpt|^gpt|^inteligencia/, ['ia', 'inteligencia artificial']],
+  [/^exame|^prova/, ['exames', 'provas']],
+  [/^contact|^telefone|^e?-?mail/, ['contactar', 'contactos']],
+  [/^pais?$|^mae$|^encarregad|^famil/, ['encarregado', 'familia']],
+  [/^imagens?$|^fotos?$/, ['imagem']],
+  [/^sugeri|^sugest|^comprar/, ['sugerir', 'sugestao']],
+  [/^estudar|^teste/, ['teste', 'estudar']],
+];
+/* Palavras de ligação: contá-las trazia meio sítio para a lista. */
+const VAZIAS = new Set(('a o as os um uma de do da dos das e em no na nos nas ao aos que como para por com se me '
+  + 'eu posso quero onde qual quais ha meu minha livro livros').split(' '));
 function procurar(ix, termo) {
-  const q = semAcento(termo).trim();
+  const q = semAcento(termo).replace(/[?!.,;:«»"()]/g, ' ').trim();
   if (q.length < 2) return [];
-  const palavras = q.split(/\s+/);
+  const todas = q.split(/\s+/), uteis = todas.filter(w => !VAZIAS.has(w));
+  /* Cada palavra vale por si e pelos sinónimos; fica a melhor pontuação. */
+  const grupos = (uteis.length ? uteis : todas).map(w =>
+    [w, ...new Set(SINONIMOS.filter(([re]) => re.test(w)).flatMap(([, v]) => v))]);
+  const limpo = t => ' ' + semAcento(t).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  /* As palavras curtas («IA», «APA») só contam inteiras. */
+  const tem = (t, w) => t.includes(w.length <= 3 ? ' ' + w + ' ' : w);
   return ix.map(x => {
-    const t = semAcento(x.titulo), n = semAcento(x.nota), c = semAcento(x.tipo);
-    let p = 0;
-    palavras.forEach(w => {
-      if (t.startsWith(w)) p += 10;
-      else if (t.includes(w)) p += 6;
-      if (n.includes(w)) p += 2;
-      /* A categoria também conta: quem escreve «formulário» ou «guião» procura
-         um género de coisa, não um título. */
-      if (c.includes(w)) p += 3;
+    const t = limpo(x.titulo), n = limpo(x.nota), c = limpo(x.tipo), k = limpo(x.chaves);
+    let p = 0, certas = 0;
+    grupos.forEach(g => {
+      const v = Math.max(...g.map((w, i) => {
+        w = w.replace(/[^a-z0-9]+/g, ' ');
+        let y = 0;
+        if (tem(t, w)) y += t.startsWith(' ' + w) ? 10 : 6;
+        if (tem(n, w)) y += 2;
+        /* A categoria também conta: quem escreve «formulário» ou «guião» procura
+           um género de coisa, não um título. */
+        if (tem(c, w)) y += 3;
+        if (k.includes(' ' + w + (w.length <= 3 ? ' ' : ''))) y += 3;
+        return i ? y * .9 : y;
+      }));
+      if (v) { p += v; certas++; }
     });
-    return p ? { ...x, p } : null;
+    return p ? { ...x, p: p * certas / grupos.length } : null;
   }).filter(Boolean).sort((a, b) => b.p - a.p || a.titulo.length - b.titulo.length);
 }
 window.construirIndice = construirIndice; window.procurar = procurar;

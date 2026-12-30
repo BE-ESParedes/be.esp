@@ -12,7 +12,7 @@
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=6d1630b0">
+<link rel="stylesheet" href="estilos.css?v=1dc9fa84">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página CATÁLOGO — folha própria, na linguagem de A Biblioteca.
@@ -299,6 +299,9 @@
 .ctm-liga a{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-cartao);
   padding:var(--e-3);text-decoration:none;color:inherit}
 .ctm-liga a:hover{border-color:var(--menta);background:var(--menta-wash)}
+.ctm-liga a{overflow:hidden}
+.ctm-liga img{display:block;width:calc(100% + 2*var(--e-3));margin:calc(-1*var(--e-3)) calc(-1*var(--e-3)) var(--e-3);
+  max-width:none;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--linha)}
 .ctm-liga b{display:block;font-size:var(--t-peq);color:var(--tinta);line-height:var(--lh-sub)}
 .ctm-liga span{display:block;margin-top:var(--e-1);font-size:var(--t-micro);color:var(--cinza-legivel)}
 .ctm-passos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3)}
@@ -754,7 +757,8 @@ window.renderPagina = function(){
     if (!regiao) { document.getElementById('regiao').setAttribute('hidden', ''); return; }
     document.getElementById('regiao-livros').innerHTML = lista(regiao);
     document.getElementById('regiao-ligacoes').innerHTML = (regiao.ligacoes || []).map(l =>
-      `<a ${linkAttrs(l.url)}><b>${esc(l.titulo)}</b>${
+      `<a ${linkAttrs(l.url)}>${temTexto(l.imagem)
+        ? `<img src="${esc(caminho(l.imagem))}" alt="${esc(l.alt || '')}" loading="lazy" decoding="async">` : ''}<b>${esc(l.titulo)}</b>${
         temTexto(l.descricao) ? `<span>${esc(l.descricao)}</span>` : ''}</a>`).join('');
   })();
 
@@ -800,6 +804,6 @@ function extrairYouTube(u){
   return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u) ? u : '');
 }
 </script>
-<script src="motor.js?v=c2ff913b"></script>
+<script src="motor.js?v=d447ec08"></script>
 </body>
 </html>

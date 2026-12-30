@@ -5,7 +5,7 @@
       "frase": "Procura um livro, uma sugestão ou um recurso.",
       "url": "encontrar.html",
       "cta": "Procurar",
-      "imagem": "imagens/galeria/estantes.jpg",
+      "imagem": "",
       "alt": "",
       "ordem": 1,
       "estado": "publicado"
@@ -15,7 +15,7 @@
       "frase": "Pesquisa, estuda, encontra fontes e ferramentas.",
       "url": "aprender.html",
       "cta": "Aprender",
-      "imagem": "imagens/apoio/hero.jpg",
+      "imagem": "",
       "alt": "",
       "ordem": 2,
       "estado": "publicado"
@@ -25,7 +25,7 @@
       "frase": "Livros, audiolivros e outros formatos digitais.",
       "url": "ler.html",
       "cta": "Ler",
-      "imagem": "imagens/catalogo/hero.jpg",
+      "imagem": "",
       "alt": "",
       "ordem": 3,
       "estado": "publicado"
@@ -35,7 +35,7 @@
       "frase": "Vê o que está a acontecer na Biblioteca.",
       "url": "participar.html",
       "cta": "Participar",
-      "imagem": "imagens/atividades/hero.jpg",
+      "imagem": "",
       "alt": "",
       "ordem": 4,
       "estado": "publicado"
@@ -45,7 +45,7 @@
       "frase": "A Biblioteca, os serviços e como funciona.",
       "url": "conhecer.html",
       "cta": "Conhecer",
-      "imagem": "imagens/galeria/zona-de-sessoes.jpg",
+      "imagem": "",
       "alt": "",
       "ordem": 5,
       "estado": "publicado"

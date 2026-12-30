@@ -12,7 +12,7 @@
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=6d1630b0">
+<link rel="stylesheet" href="estilos.css?v=1dc9fa84">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página ACONTECE NA BIBLIOTECA (Atividades no menu).
@@ -274,28 +274,43 @@ a.vd:hover{transform:translateY(-4px);box-shadow:var(--sombra-lg);border-color:v
   .vmes:hover,a.vproj:hover,a.vexpo:hover,a.vconc:hover{transform:none}
   .vcarril{scroll-behavior:auto}
 }
-/* ═══ A BIBLIOTECA EM AÇÃO ═══
-   Componente editorial: não guarda conteúdo, resume o que já está na
-   página e leva à secção certa. */
-.vacao{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e-3)}
-.vacao-c{display:flex;flex-direction:column;gap:var(--e-1);background:var(--branco);
-  border:1px solid var(--linha);border-radius:var(--r-cartao);padding:12px;
-  text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
-a.vacao-c:hover{transform:translateY(-3px);border-color:var(--menta);
-  box-shadow:var(--sombra-lg);color:inherit}
-.vacao-c .est{display:inline-flex;align-items:center;gap:var(--e-2);font-size:var(--t-nano);font-weight:800;
-  letter-spacing:.05em;text-transform:uppercase;color:var(--dourado-txt)}
-.vacao-c .est .ponto{width:7px;height:7px;border-radius:50%;background:var(--menta-media);flex:none}
-.vacao-c.viva .est{color:var(--menta-escura)}
-.vacao-c.viva .est .ponto{background:#2E9E7B;
-  box-shadow:0 0 0 0 rgba(46,158,123,.7);animation:vpulsa 2.6s infinite}
-@keyframes vpulsa{0%{box-shadow:0 0 0 0 rgba(46,158,123,.6)}60%{box-shadow:0 0 0 8px rgba(46,158,123,0)}100%{box-shadow:0 0 0 0 rgba(46,158,123,0)}}
-.vacao-c b{font-size:var(--t-corpo);font-weight:700;line-height:var(--lh-sub);color:var(--tinta)}
-.vacao-c span.det{font-size:var(--t-peq);color:var(--cinza);line-height:var(--lh-cartao)}
-.vacao-c .ir{margin-top:auto;padding-top:var(--e-2);font-size:var(--t-micro);font-weight:700;color:var(--menta-escura)}
-@media(max-width:1000px){.vacao{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.vacao{grid-template-columns:1fr}}
-
+/* ═══ AS PRÓXIMAS DATAS ═══ três, em grande. */
+.vprox{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3);margin-top:var(--e-4)}
+.vprox-c{display:flex;flex-direction:column;background:var(--branco);border-radius:var(--r-cartao);
+  border:1px solid var(--linha);padding:var(--e-4);text-decoration:none;color:var(--tinta)}
+.vprox-c:first-child{background:var(--menta-escura);border-color:var(--menta-escura);color:#fff}
+a.vprox-c:hover{border-color:var(--menta);box-shadow:var(--sombra-lg)}
+.vprox-d{display:flex;align-items:baseline;gap:var(--e-2);margin-bottom:var(--e-3);font-weight:800;
+  font-size:var(--t-3);letter-spacing:-.02em}
+.vprox-d strong{font-size:clamp(48px,6vw,72px);line-height:.9;letter-spacing:-.05em}
+.vprox-c b{font-size:var(--t-corpo);line-height:var(--lh-sub)}
+.vprox-c small{margin-top:var(--e-1);font-size:var(--t-peq);opacity:.85}
+/* ═══ O QUE SE RECOLHE ═══ */
+.vano{border-top:1px solid var(--linha)}
+.vano:last-child{border-bottom:1px solid var(--linha)}
+.vano summary::-webkit-details-marker{display:none}
+.vano summary::after{content:"+";position:absolute;right:4px;top:var(--e-3);font-size:28px;font-weight:400;line-height:1;
+  color:var(--menta-txt)}
+.vano[open] summary::after{content:"\2212"}
+.vano summary{cursor:pointer;position:relative;padding:var(--e-3) var(--e-5) var(--e-3) 0;list-style:none;font-size:var(--t-3);font-weight:800;
+  letter-spacing:-.02em;color:var(--tinta)}
+.vano summary span{display:block;margin-top:var(--e-1);font-size:var(--t-peq);font-weight:400;letter-spacing:0;
+  color:var(--cinza);line-height:var(--lh-corpo)}
+.vano .vdest{padding-bottom:var(--e-4)}
+.vtres{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3)}
+@media(max-width:860px){.vtres{grid-template-columns:1fr}}
+@media(max-width:620px){
+  .vprox{grid-template-columns:1fr;gap:var(--e-2)}
+  .vprox-c{display:grid;grid-template-columns:104px 1fr;column-gap:var(--e-3);padding:var(--e-3)}
+  .vprox-d{flex-direction:column;gap:2px;grid-row:1 / span 2;margin:0;font-size:var(--t-peq);letter-spacing:0}
+  .vprox-c b{align-self:end}
+  /* Meses e temas numa fila que desliza, em vez de cinco linhas de caixas. */
+  .vmeses,.vtemas{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:var(--e-2);scrollbar-width:none;
+    margin-inline:calc(-1*var(--margem));padding:var(--e-1) var(--margem)}
+  .vtema{flex:none}
+  .vmes{flex:0 0 118px;min-height:0;padding:var(--e-3)}
+  .vmes .ic,.vmes .lema{display:none}
+}
 </style>
 </head>
 <body id="p-participar">
@@ -320,16 +335,14 @@ a.vacao-c:hover{transform:translateY(-3px);border-color:var(--menta);
        está a acontecer» na página inicial, e aqui repetia-o. O cartão «A
        acontecer agora», já a seguir, continua a dizer o que está a decorrer. -->
 
-  <!-- ═══ 2 · BIBLIOTECA EM AÇÃO ═══
-       Quatro linhas que dizem o estado da Biblioteca num relance. Não há
-       aqui conteúdo próprio nem cópias: cada cartão vai buscar o item mais
-       relevante às secções que já existem nesta página e leva-te lá. -->
+  <!-- ═══ 2 · AS PRÓXIMAS DATAS ═══
+       As três datas mais próximas, da agenda, dos concursos e das iniciativas.
+       Não há aqui conteúdo próprio: cada cartão leva à secção de onde vem. -->
   <section class="vsec de-papel para-menta" data-amb id="acao" data-assinatura data-seccao aria-labelledby="t-acao">
     <div class="vwrap">
       <div class="vfilete" data-revela></div>
-      <h2 class="vtit" data-revela id="t-acao">A Biblioteca em ação</h2>
-      <p class="vlead">O que está a acontecer, o que acabou de acontecer e o que vem a seguir.</p>
-      <div class="vacao" id="acao-lista"></div>
+      <h2 class="vtit" data-revela id="t-acao">As próximas datas</h2>
+      <div class="vprox" id="acao-lista"></div>
     </div>
   </section>
 
@@ -427,13 +440,19 @@ a.vacao-c:hover{transform:translateY(-3px);border-color:var(--menta);
       <div class="vfilete" data-revela></div>
       <h2 class="vtit" data-revela id="t-redes">Segue a Biblioteca</h2>
       <p class="vlead">Acompanha o dia a dia e recebe as novidades.</p>
-      <div class="grid2">
+      <div class="vtres">
         <div class="card" id="redes-card"></div>
         <div class="card">
           <span class="ico" id="ico-news"></span>
           <h3>Novidades por email</h3>
           <p>Recebe as novidades da Biblioteca no teu correio eletrónico.</p>
           <p style="margin-top:14px"><a class="btn primario" id="btn-news">Subscrever novidades</a></p>
+        </div>
+        <div class="card">
+          <span class="ico" id="ico-turma"></span>
+          <h3>O que a tua turma fez</h3>
+          <p>Vídeos, podcasts, infografias, cartazes: se nasceu de um trabalho na Biblioteca, pode ter lugar aqui.</p>
+          <p style="margin-top:14px"><a class="btn claro" href="conhecer.html#contactos">Falar com a Biblioteca</a></p>
         </div>
       </div>
     </div>
@@ -448,6 +467,7 @@ window.renderPagina = function(){
   const inf = CONTEUDO.info || {};
   const icoNews = document.getElementById('ico-news');
   if (icoNews) icoNews.innerHTML = icone('correio', 22);
+  document.getElementById('ico-turma').innerHTML = icone('camara', 22);
   const redes = document.getElementById('redes-card');
   if (redes) redes.innerHTML = icone('balao', 22)
     + `<h3>Redes sociais</h3><p>Acompanha o dia a dia da Biblioteca.</p>
@@ -469,58 +489,33 @@ window.renderPagina = function(){
   /* O painel «Hoje na Biblioteca» saiu com a sua secção a 25/08/2026:
      vive agora na página inicial, no topo de «O que está a acontecer». */
 
-  /* ── 2 · A Biblioteca em ação ──
-     Resume o estado da Biblioteca em quatro cartões. Cada um vai buscar o
-     item mais relevante a uma secção que JÁ existe nesta página e leva-te
-     lá — não há conteúdo duplicado, só uma leitura rápida do conjunto. */
+  /* ── 2 · As próximas datas ──
+     Da agenda conta o dia em que começa; dos concursos e iniciativas, o
+     último dia, e só quando o texto do prazo o diz: em «fevereiro» ou «ao
+     longo do ano» não há data que se possa pôr em grande. */
   (function () {
-    const el = document.getElementById('acao-lista'); if (!el) return;
-    const agora = new Date();
-
-    /* a decorrer: a rotina semanal de hoje */
-    const dia = agora.getDay(), mm = agora.getHours()*60 + agora.getMinutes();
-    const min = minutos;   /* do motor: aceita 08:00 e 8h00 */
-    const aDecorrer = (estadoBiblioteca(agora).pausa ? [] : CONTEUDO.rotina||[])
-      .filter(r => (r.dias||[]).includes(dia) && mm >= min(r.inicio) && mm < min(r.fim))[0];
-
-    /* a seguir: o próximo evento da agenda, pela mesma regra do Início */
-    const proximo = agendaPorVir()[0];
-
-    /* acabou de acontecer: a notícia mais recente */
-    const noticia = [...(CONTEUDO.noticias||[])]
-      .sort((a,b) => String(b.dataOrdenacao||'').localeCompare(String(a.dataOrdenacao||'')))[0];
-
-    /* os alunos estão a produzir: trabalhos já publicados, sem contar modelos */
-    const trabalhos = publicados('galeriaAlunos')
-      .flatMap(f => (f.itens||[]).filter(x => !x.exemplo && temTexto(x.titulo)));
-
-    const cartoes = [
-      aDecorrer && {viva:true, estado:'A acontecer agora',
-        titulo:aDecorrer.titulo, det:`${aDecorrer.inicio}–${aDecorrer.fim}`,
-        ir:'Ver o ano letivo da Biblioteca', url:'#calendario'},
-      proximo && {estado:proximo.aDecorrer ? 'A decorrer' : 'A seguir', titulo:proximo.titulo,
-        det:[`${proximo.dia} ${proximo.mes}`, proximo.local].filter(Boolean).join(' · '),
-        ir:'Ver o ano letivo da Biblioteca', url:'#calendario'},
-      noticia && {estado:'Acabou de acontecer', titulo:noticia.titulo,
-        det:noticia.data || '', ir:'Ver as novidades', url:'#novidades'},
-      {estado:'Os alunos criaram',
-       titulo: trabalhos.length
-         ? `${trabalhos.length} trabalho${trabalhos.length > 1 ? 's' : ''} publicado${trabalhos.length > 1 ? 's' : ''}`
-         : 'À espera do primeiro trabalho',
-       det: trabalhos.length
-         ? 'Vídeos, podcasts, booktrailers e cartazes feitos pelas turmas.'
-         : 'Fizeste alguma coisa na Biblioteca? Fala connosco e publicamos.',
-       ir:'Ver o que os alunos criaram', url:'#alunos'},
-    ].filter(Boolean);
-
-    if (!cartoes.length) { const sec = document.getElementById('acao'); if (sec) sec.setAttribute('hidden',''); return; }
-    el.innerHTML = cartoes.map(c => `
-      <a class="vacao-c${c.viva ? ' viva' : ''}" href="${esc(c.url)}">
-        <span class="est"><span class="ponto"></span>${esc(c.estado)}</span>
-        <b>${esc(c.titulo)}</b>
-        ${temTexto(c.det) ? `<span class="det">${esc(c.det)}</span>` : ''}
-        <span class="ir">${esc(c.ir)} &rarr;</span>
-      </a>`).join('');
+    const el = document.getElementById('acao-lista');
+    const hoje = dataISO(new Date());
+    const daAgenda = agendaPorVir().map(e => {
+      const m = NOMES.findIndex(x => x.startsWith(String(e.mes || '').slice(0, 3).toLowerCase()));
+      const ini = `${e.ano}-${String(m + 1).padStart(2, '0')}-${String(+e.dia).padStart(2, '0')}`;
+      return e.aDecorrer ? { d: e.ate, titulo: e.titulo, det: 'A decorrer', url: '#calendario' }
+        : { d: ini, titulo: e.titulo, det: e.local, url: '#calendario' };
+    });
+    const prazos = [...publicados('concursos').filter(x => x.estado !== 'terminado'), ...publicados('iniciativasNacionais')]
+      .filter(x => {
+        const [, m, d] = String(x.ate || '').split('-');
+        return d && String(x.prazo || x.quando || '').includes(`${+d} de ${NOMES[m - 1]}`);
+      }).map(x => ({ d: x.ate, titulo: x.nome, det: x.prazo || x.quando, url: '#concursos' }));
+    const chave = x => x.d + semAcento(x.titulo).slice(0, 10);
+    const vistos = new Set();
+    const lista = [...daAgenda, ...prazos].filter(x => x.d >= hoje)
+      .filter(x => !vistos.has(chave(x)) && vistos.add(chave(x)))
+      .sort((a, b) => a.d.localeCompare(b.d)).slice(0, 3);
+    if (!lista.length) { document.getElementById('acao').setAttribute('hidden', ''); return; }
+    el.innerHTML = lista.map(x => `<a class="vprox-c" href="${x.url}">
+        <span class="vprox-d"><strong>${+x.d.slice(8, 10)}</strong> ${NOMES[x.d.slice(5, 7) - 1]}</span>
+        <b>${esc(x.titulo)}</b>${temTexto(x.det) ? `<small>${esc(x.det)}</small>` : ''}</a>`).join('');
   })();
 
   /* ── 3 · Calendário do ano letivo ──
@@ -580,6 +575,8 @@ window.renderPagina = function(){
     const idx = CAL.findIndex(m => +m.ano === agora.getFullYear()
       && NOMES.indexOf(String(m.mes||'').toLowerCase()) === agora.getMonth());
     pintaMes(idx >= 0 ? idx : 0);
+    const escolhido = ml.children[mesAtivo];   /* no telemóvel os meses deslizam */
+    if (escolhido) ml.scrollLeft = escolhido.offsetLeft - ml.offsetLeft - 20;
     ml.addEventListener('click', e => {
       const b = e.target.closest('.vmes'); if (b) pintaMes([...ml.children].indexOf(b));
     });
@@ -616,7 +613,9 @@ window.renderPagina = function(){
     const pl = document.getElementById('projetos-lista'); if (!pl) return;
     const ESTADO = { ativo: 'Ativo', concluido: 'Concluído' };
     const lista = publicados('projetos')
-      .filter(p => p.estado !== 'arquivo' && !p.projetoDoAno);   /* esse tem caixa própria, em cima */
+      .filter(p => p.estado !== 'arquivo' && !p.projetoDoAno)
+      .sort((a, b) => (a.estado === 'concluido') - (b.estado === 'concluido'));  /* os que decorrem primeiro */
+       /* esse tem caixa própria, em cima */
     if (!lista.length) { pl.setAttribute('hidden', ''); return; }
     pl.innerHTML = lista.map(p => {
       const capa = temTexto(p.imagem)
@@ -630,6 +629,7 @@ window.renderPagina = function(){
       return temTexto(p.url) ? `<a class="vproj" ${linkAttrs(p.url)}>${dentro}</a>`
                              : `<div class="vproj">${dentro}</div>`;
     }).join('');
+    recolher(pl, 3, 'projetos', 2);
   })();
 
   /* ── o projeto do ano: o que vem a seguir, lido do calendário ── */
@@ -672,6 +672,7 @@ window.renderPagina = function(){
     const fora = desenha('iniciativas-lista',
       publicados('iniciativasNacionais').filter(x => dentroDoPrazo(x))
         .sort((a, b) => String(a.ate || '9999').localeCompare(String(b.ate || '9999'))));
+    recolher(document.getElementById('iniciativas-lista'), 3, 'iniciativas', 3);
     if (!daqui && !fora) document.getElementById('concursos').setAttribute('hidden', '');
   })();
 
@@ -685,10 +686,11 @@ window.renderPagina = function(){
   if (al) {
     const comTrabalhos = publicados('galeriaAlunos')
       .filter(f => (f.itens||[]).some(x => !x.exemplo && temTexto(x.titulo)));
+    /* Sem trabalhos publicados, a secção não aparece: o convite às turmas
+       está no fim da página, em «Segue a Biblioteca». */
+    if (!comTrabalhos.length) document.getElementById('alunos').setAttribute('hidden', '');
     al.innerHTML = !comTrabalhos.length
-      ? `<p class="cvazio">Este espaço é para o que as turmas fazem: vídeos, podcasts, booktrailers,
-           infografias e cartazes. Ainda não há trabalhos publicados este ano. Se a tua turma fez
-           alguma coisa que gostavas de mostrar, <a style="text-decoration:underline" href="conhecer.html#contactos">fala com a Biblioteca</a>.</p>`
+      ? ''
       : comTrabalhos.map(f => {
       const id = 'carril-' + (++conta);
       const itens = (f.itens||[]).filter(x => !x.exemplo && temTexto(x.titulo));
@@ -756,34 +758,32 @@ window.renderPagina = function(){
       <h4>${esc(x.titulo)}</h4>
       <p>${esc(x.texto || '')}</p></li>`).join('');
     pp.hidden = false;
+    recolher(pp, 3, 'sobre o projeto', 1);
   }
   renderDiapositivos('exposicoes-slides', 'exposicaoFotos');
 
   /* ── Arquivo: destaques por ano letivo ──
-     Só entram fotografias já validadas. As atividades sem fotografia
-     aparecem na mesma, com a moldura por preencher. */
+     Cada ano abre-se com um toque. Uma atividade sem fotografia mostra só o texto. */
   const arl = document.getElementById('arquivo-lista');
   if (arl) arl.innerHTML = (CONTEUDO.arquivoAnos||[]).map(a => {
     const cartoes = (a.destaques||[]).map(d => {
       const capa = temTexto(d.imagem)
         ? `<img src="${esc(caminho(d.imagem))}" alt="${esc(d.alt||'')}" loading="lazy">`
-        : `<span class="vazio">Fotografia por carregar</span>`;
-      const dentro = `<span class="capa">${capa}</span>
+        : '';
+      const dentro = `${capa ? `<span class="capa">${capa}</span>` : ''}
         <span class="tx"><span class="quando">${esc(d.quando)}</span>
           <h4>${esc(d.nome)}</h4><p>${esc(d.texto)}</p></span>`;
       return temTexto(d.url) ? `<a class="vd" ${linkAttrs(d.url)}>${dentro}</a>`
                              : `<div class="vd">${dentro}</div>`;
     }).join('');
-    return `<div class="vano-bloco">
-      <div class="vano-topo"><h3>${esc(a.ano)}</h3>
-        <span class="est">${esc(a.estado)}</span></div>
-      <p>${esc(a.texto)}</p>
+    return `<details class="vano">
+      <summary>${esc(a.ano)}<span>${esc(a.texto)}</span></summary>
       ${cartoes ? `<div class="vdest">${cartoes}</div>`
                 : `<p class="vsem">Sem registo fotográfico organizado. A documentação está no arquivo interno.</p>`}
-    </div>`;
+    </details>`;
   }).join('');
 };
 </script>
-<script src="motor.js?v=c2ff913b"></script>
+<script src="motor.js?v=d447ec08"></script>
 </body>
 </html>

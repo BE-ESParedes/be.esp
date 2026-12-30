@@ -334,6 +334,7 @@ a.card:hover{border-color:var(--menta)}
 .noticia{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-cartao);overflow:hidden;
   box-shadow:var(--sombra);display:grid;grid-template-columns:260px 1fr;text-decoration:none;transition:.15s;color:inherit}
 .noticia:hover{border-color:var(--menta)}
+.noticia:not(:has(.capa)){grid-template-columns:1fr}
 .noticia .capa{position:relative;display:block;aspect-ratio:var(--ar-foto);
   min-height:0;background:var(--menta-wash)}
 .noticia .capa img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
@@ -808,12 +809,23 @@ a.asite:hover .capa img{transform:scale(1.04)}
 a.asite:hover .capa img{transform:scale(1.03)}
 /* Captura da própria página: enche a moldura, ao contrário do logótipo. */
 .asite .capa.captura{padding:0}
-#plataformas .asite .capa,#disciplinas .asite .capa{aspect-ratio:16/10}
+#plataformas .asite .capa,#disciplinas .asite .capa,#docentes .asite .capa{aspect-ratio:16/10}
 /* Os logótipos cabem inteiros, também os que são mais altos do que largos. */
-#plataformas .asite .capa:not(.captura) img,#disciplinas .asite .capa:not(.captura) img{position:absolute;inset:var(--e-3);width:calc(100% - var(--e-3)*2);
+#plataformas .asite .capa:not(.captura) img,#disciplinas .asite .capa:not(.captura) img,#docentes .asite .capa:not(.captura) img{position:absolute;inset:var(--e-3);width:calc(100% - var(--e-3)*2);
   height:calc(100% - var(--e-3)*2)}
 .asite .capa.captura img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
   object-fit:cover;object-position:top}
+/* Sem imagem nem logótipo, a capa é o nome do recurso sobre uma cor da casa. */
+.asite .capa.capa-nome{padding:var(--e-3);display:flex;align-items:flex-end;justify-content:flex-start;
+  background:var(--menta-escura);color:#fff}
+.asite .capa.capa-nome span{font-size:var(--t-3);font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.asite .capa.capa-nome.cn-1{background:var(--dourado);color:var(--tinta)}
+.asite .capa.capa-nome.cn-2{background:var(--menta);color:var(--tinta)}
+.asite .capa.capa-nome.cn-3{background:var(--tinta);color:#fff}
+/* Listas longas: ver recolher(), no motor. */
+.recolhido{display:none!important}
+.ver-mais{margin:var(--e-3) 0 0}
 /* Numa grelha, o cartão deixa de ter largura fixa de carril. */
 .pl-grelha .asite,.aguioes .asite{flex:auto}
 

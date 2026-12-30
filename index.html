@@ -12,7 +12,7 @@
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=6d1630b0">
+<link rel="stylesheet" href="estilos.css?v=1dc9fa84">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página INÍCIO — componentes próprios.
@@ -86,52 +86,29 @@
    passaram a cartões) e .portico-descer com a sua animação. */
 
 /* ═══ AS CINCO ÁREAS ═══
-   Faixas que crescem ao aproximar, como a estante da coleção fazia com as
-   classes: o nome está sempre visível, a explicação e a fotografia entram
-   quando a faixa abre. Em telemóvel abrem todas, que é onde não há rato. */
+   Cinco capas, cada uma com a sua cor e o seu desenho, desde 30/12/2026:
+   eram cinco fotografias escuras da mesma sala, e não se distinguiam. Quem
+   puser uma fotografia no painel fica com ela em vez do desenho. */
 #areas{padding:var(--e-7) 0}
-.hareas-topo{display:grid;grid-template-columns:1fr 1fr;gap:var(--e-4) var(--e-5);
-  align-items:end;margin-bottom:var(--e-4)}
-.hareas-topo .cota{margin-bottom:var(--e-3)}
-.hareas-topo .lead{color:rgba(255,255,255,.74);max-width:44ch}
-.hareas{display:flex;gap:var(--e-2);height:clamp(300px,46vh,440px)}
-.harea{position:relative;flex:1 1 0;min-width:0;overflow:hidden;isolation:isolate;
-  border-radius:var(--r-bloco);text-decoration:none;display:flex;align-items:flex-end;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
-  transition:flex-grow var(--mov-lento) var(--curva)}
-.harea:hover,.harea:focus-visible{flex-grow:2.4;outline:none}
-.harea:focus-visible{box-shadow:0 0 0 3px var(--dourado)}
-/* Clareadas a 25/10/2026, a pedido do Carlos: a fotografia estava a 34% de
-   opacidade e o véu ia de .30 a .86, e mal se via o que mostrava. Passa a
-   88% (100% ao abrir) e o véu fica transparente em cima e escuro só na faixa
-   de baixo, onde o texto assenta. Ao abrir, o texto sobe para meio do cartão,
-   por isso entra uma segunda camada de véu (::after) que escurece essa banda.
-   Medido sobre os píxeis desenhados, nos cinco cartões, com o texto escondido
-   e no pior píxel: em repouso, números a menta >= 5,3:1 e nomes >= 8,0:1; ao
-   abrir, números >= 5,1:1, frase >= 8,0:1, «Ir» >= 6,8:1, nomes >= 8,3:1.
-   As fotografias ficaram 1,3 a 2,2 vezes mais claras. */
-.harea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
-  opacity:.88;transition:opacity var(--mov-lento) var(--curva),transform var(--mov-lento) var(--curva)}
-.harea:hover img,.harea:focus-visible img{opacity:1;transform:scale(1.05)}
-.harea-veu{position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(20,22,21,0) 0%,rgba(20,22,21,.10) 40%,
-    rgba(20,22,21,.62) 72%,rgba(20,22,21,.86) 100%)}
-.harea-veu::after{content:"";position:absolute;inset:0;opacity:0;
-  background:linear-gradient(180deg,rgba(20,22,21,0) 0%,rgba(20,22,21,0) 20%,
-    rgba(20,22,21,.66) 48%,rgba(20,22,21,.50) 75%,rgba(20,22,21,.20) 100%);
-  transition:opacity var(--mov-lento) var(--curva)}
-.harea:hover .harea-veu::after,.harea:focus-visible .harea-veu::after{opacity:1}
-.harea-tx{padding:var(--e-4) 20px;color:#fff;width:100%;min-width:0}
-.harea-num{display:block;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:var(--t-micro);
-  font-weight:700;letter-spacing:.1em;color:var(--menta);margin-bottom:var(--e-2)}
-.harea-tx b{display:block;font-size:var(--t-2);font-weight:800;letter-spacing:-.02em;
-  line-height:var(--lh-tit);white-space:nowrap}
-.harea-frase,.harea-ir{display:block;opacity:0;max-height:0;overflow:hidden;
-  transition:opacity var(--mov) var(--curva),max-height var(--mov) var(--curva)}
-.harea-frase{font-size:var(--t-peq);line-height:var(--lh-cartao);color:rgba(255,255,255,.86);max-width:34ch}
-.harea-ir{font-size:var(--t-micro);font-weight:800;color:var(--menta)}
-.harea:hover .harea-frase,.harea:focus-visible .harea-frase{opacity:1;max-height:84px;margin-top:var(--e-2)}
-.harea:hover .harea-ir,.harea:focus-visible .harea-ir{opacity:1;max-height:22px;margin-top:var(--e-2)}
+.hareas{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--e-3)}
+.harea{--fundo:var(--branco);--letra:var(--tinta);--a:var(--menta);--b:var(--dourado);--c:var(--menta-escura);
+  position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;min-height:372px;
+  border-radius:4px 12px 12px 4px;text-decoration:none;background:var(--fundo);color:var(--letra);
+  box-shadow:inset 9px 0 0 rgba(0,0,0,.13);transition:transform var(--mov) var(--curva)}
+.harea:hover{transform:translateY(-8px)}
+.harea:focus-visible{outline:3px solid var(--branco);outline-offset:4px}
+.harea-1{--fundo:var(--dourado);--a:var(--branco);--b:var(--menta-escura);--c:var(--tinta)}
+.harea-2{--fundo:var(--menta-escura);--letra:#fff;--a:var(--branco);--b:var(--dourado);--c:var(--menta)}
+.harea-3{--fundo:var(--menta);--a:var(--branco);--b:var(--dourado);--c:var(--menta-escura)}
+.harea-4{--fundo:var(--dourado-wash);--a:var(--menta);--b:var(--dourado);--c:var(--tinta)}
+.harea svg{display:block;width:100%;padding:22px 20px 0 29px;flex:none}
+.harea-tx{margin-top:auto;padding:var(--e-3) 18px var(--e-4) 29px;min-width:0}
+.harea-tx b{display:block;font-size:var(--t-2);font-weight:800;letter-spacing:-.025em;line-height:var(--lh-tit)}
+.harea-frase{display:block;margin-top:var(--e-2);font-size:var(--t-peq);line-height:var(--lh-cartao)}
+.harea.com-foto{color:#fff;background:var(--tinta)}
+.harea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.harea.com-foto::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(20,22,21,.2),rgba(20,22,21,.86) 72%)}
 
 /* ═══ EM CARTAZ ═══
    Ritmo editorial: fotografia grande de um lado, texto do outro, a
@@ -194,22 +171,12 @@
 }
 
 @media(max-width:980px){
-  .hareas-topo{grid-template-columns:1fr}
-  .hareas{height:auto;flex-direction:column;gap:var(--e-2)}
-  .harea{flex:none!important;min-height:112px}
-  /* Em telemóvel o texto está sempre à vista e cobre quase o cartão todo, por
-     isso a fotografia não pode clarear tanto. O véu antigo deixava o número de
-     Encontrar a 3,95:1, abaixo dos 4,5; este, mais igual de cima a baixo, dá
-     >= 4,9:1 nos números e >= 5,3:1 na frase, e a fotografia fica 1 a 5% mais
-     clara. Tocar não acende o cartão: a fotografia e o véu ficam iguais. */
-  .harea img,.harea:hover img,.harea:focus-visible img{opacity:.55}
-  .harea-veu{background:linear-gradient(180deg,rgba(20,22,21,.55) 0%,rgba(20,22,21,.50) 45%,
-    rgba(20,22,21,.70) 100%)}
-  .harea-veu::after{display:none}
-  .harea-tx b{white-space:normal}
-  .harea-frase,.harea-ir{opacity:1;max-height:none}
-  .harea-frase{margin-top:var(--e-2)}
-  .harea-ir{margin-top:var(--e-2)}
+  .hareas{grid-template-columns:1fr;gap:10px}
+  .harea{flex-direction:row;align-items:center;min-height:104px}
+  .harea:hover{transform:none}
+  .harea svg{order:2;width:112px;padding:8px 14px 8px 0}
+  .harea-tx{flex:1;margin:0;padding:var(--e-3) var(--e-2) var(--e-3) 25px}
+  .harea-frase{margin-top:var(--e-1)}
 }
 @media(max-width:900px){
   .col-topo{grid-template-columns:1fr}
@@ -314,6 +281,19 @@
   padding:var(--e-1) var(--e-2);border-radius:var(--r-botao);flex:none;white-space:nowrap}
 .hmarca.agora{background:var(--menta);color:var(--tinta)}
 .hmarca.breve{background:var(--dourado-wash);border:1px solid var(--dourado-linha);color:var(--tinta)}
+.hcasa-tit{margin:0 0 var(--e-2);font-size:var(--t-3);font-weight:800;letter-spacing:-.02em}
+.hcasa{list-style:none;margin:0;padding:0}
+.hcasa a{display:flex;align-items:center;gap:var(--e-3);min-height:52px;text-decoration:none;
+  color:var(--tinta);font-weight:700;font-size:var(--t-corpo);border-top:1px solid var(--linha)}
+.hcasa li:first-child a{border-top:0}
+.hcasa a:hover{color:var(--menta-txt)}
+.hcasa svg{color:var(--menta-txt);flex:none}
+.hopin{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-3);margin:0;padding:0;list-style:none}
+.hopin li{background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-cartao);padding:var(--e-4)}
+.hopin blockquote{margin:0 0 var(--e-3);font-size:var(--t-corpo);line-height:var(--lh-corpo)}
+.hopin b,.hopin span{display:block;font-size:var(--t-peq)}
+.hopin span{color:var(--cinza-legivel)}
+@media(max-width:760px){.hopin{grid-template-columns:1fr}}
 .hvazio{margin:12px 0 0;color:var(--cinza);font-size:var(--t-peq);line-height:var(--lh-corpo)}
 .hagenda h3{font-size:var(--t-corpo);font-weight:800;margin:0 0 12px;color:var(--tinta);
   text-transform:uppercase;letter-spacing:.05em}
@@ -495,6 +475,18 @@
     </div>
   </section>
 
+  <!-- ═══ LIDO POR COLEGAS ═══
+       Opiniões de alunos em duas frases (opinioes.json). Escondida enquanto
+       não houver opiniões publicadas, com autorização, no painel. -->
+  <section class="hsec de-areia para-areia" data-amb id="opinioes" aria-labelledby="t-opi" hidden>
+    <div class="wrap">
+      <h2 class="sec-title" id="t-opi"></h2>
+      <div class="rule"></div>
+      <ul class="hopin" id="opinioes-lista"></ul>
+      <p class="hsem-bts" id="opinioes-voto" hidden></p>
+    </div>
+  </section>
+
   <!-- ═══ O QUE TE TRAZ CÁ? ═══
        Quatro atalhos por necessidade, a 29/12/2026. As cinco áreas dizem
        como o site está arrumado; isto responde a quem chega com uma coisa
@@ -584,25 +576,34 @@ window.renderPagina = function(){
   })();
 
   /* ── as cinco áreas ──
-     Cada área é uma faixa que cresce ao aproximar. O conteúdo vem de
-     areas.json e edita-se no painel: nome, frase, fotografia de fundo. */
+     Nome, frase e, se houver, fotografia vêm de areas.json. O desenho vai
+     pela página de destino, para acompanhar a área se a ordem mudar. */
+  const DESENHOS = {
+    /* lombadas numa prateleira, com uma a sair, e a lupa */
+    'encontrar.html': '<path fill="var(--c)" d="M0 148h200v8H0z"/><path fill="var(--a)" d="M8 48h24v100H8z"/><path fill="var(--c)" d="M36 34h18v114H36z"/><path fill="var(--b)" d="M58 60h28v88H58z"/><path fill="var(--a)" d="M90 42h16v106H90z"/><path fill="var(--c)" d="m112 146 26-94 20 6-26 94z"/><path fill="var(--b)" d="M58 74h28v7H58z" opacity=".5"/><circle cx="140" cy="60" r="36" fill="var(--fundo)" stroke="var(--c)" stroke-width="10"/><path stroke="var(--c)" stroke-width="14" stroke-linecap="round" d="m168 90 22 24"/><path fill="var(--b)" d="M126 46h28v7h-28zm0 14h20v7h-20z"/>',
+    /* folhas de trabalho, com uma marca e o lápis */
+    'aprender.html': '<path fill="var(--b)" d="m30 26 96-14 18 128-96 14z"/><path fill="var(--a)" d="M34 20h104v132H34z"/><path fill="var(--c)" d="M50 40h54v9H50zm0 24h72v5H50zm0 14h72v5H50zm0 42h72v5H50zm0 14h40v5H50z"/><path fill="var(--fundo)" d="M46 90h82v18H46z"/><path fill="var(--c)" d="M50 96h64v5H50z"/><path fill="var(--b)" d="m112 122 58-82 20 14-58 82z"/><path fill="var(--c)" d="m170 40 8-12 20 14-8 12zM112 122l20 14-26 16z"/>',
+    /* o livro aberto */
+    'ler.html': '<path fill="var(--b)" d="M4 140 14 38h172l10 102z"/><path fill="var(--a)" d="M100 48C78 26 44 24 18 32v98c26-8 60-6 82 14z"/><path fill="var(--c)" d="M100 48c22-22 56-24 82-16v98c-26-8-60-6-82 14z"/><path fill="none" stroke="var(--fundo)" stroke-width="5" stroke-linecap="round" d="M34 54c18-3 36 0 50 9M34 74c18-3 36 0 50 9M34 94c18-3 36 0 50 9M116 63c14-9 32-12 50-9M116 83c14-9 32-12 50-9M116 103c8-5 17-8 27-9"/><path fill="var(--b)" d="M150 22h16v44l-8-9-8 9z"/>',
+    /* vozes que se cruzam */
+    'participar.html': '<path fill="var(--c)" d="M8 22h112a10 10 0 0 1 10 10v54a10 10 0 0 1-10 10H48l-24 24V96H18A10 10 0 0 1 8 86z"/><path fill="var(--b)" d="M86 66h98a10 10 0 0 1 10 10v52a10 10 0 0 1-10 10h-4v22l-22-22H86a10 10 0 0 1-10-10V76a10 10 0 0 1 10-10z"/><path fill="var(--a)" d="M26 42h84v8H26zm0 18h40v8H26z"/><path fill="var(--c)" d="M94 86h82v8H94zm0 18h56v8H94z"/>',
+    /* a porta da Biblioteca, aberta */
+    'conhecer.html': '<path fill="var(--c)" d="M46 8h108v148H46z"/><path fill="var(--b)" d="M56 18h88v138H56z"/><path fill="var(--a)" d="m56 18 58 18v138l-58-18z" transform="translate(0 -4)"/><circle cx="104" cy="98" r="5" fill="var(--c)"/><path fill="var(--c)" d="M126 60h10v44h-10z" opacity=".25"/><path fill="var(--c)" d="M0 156h200v6H0z"/>',
+  };
   (function () {
     const el = document.getElementById('areas-lista'); if (!el) return;
     const lista = publicados('areas');
     if (!lista.length) { const sec = document.getElementById('areas'); if (sec) sec.setAttribute('hidden',''); return; }
-    el.innerHTML = lista.map((x, i) => `
-      <a class="harea" href="${esc(x.url || '#')}" style="--n:${i}">
-        ${temTexto(x.imagem)
-          ? `<img src="${esc(caminho(x.imagem))}" alt="" loading="lazy" decoding="async">`
-          : ''}
-        <span class="harea-veu"></span>
-        <span class="harea-tx">
-          <span class="harea-num">${String(i + 1).padStart(2, '0')}</span>
-          <b>${esc(x.nome || '')}</b>
-          <span class="harea-frase">${esc(x.frase || '')}</span>
-          <span class="harea-ir">${esc(x.cta || 'Ir')} &rarr;</span>
-        </span>
-      </a>`).join('');
+    el.innerHTML = lista.map((x, i) => {
+      const foto = temTexto(x.imagem), des = DESENHOS[x.url];
+      return `
+      <a class="harea harea-${i % 5}${foto ? ' com-foto' : ''}" href="${esc(x.url || '#')}">
+        ${foto ? `<img src="${esc(caminho(x.imagem))}" alt="" loading="lazy" decoding="async">`
+          : des ? `<svg viewBox="0 0 200 172" aria-hidden="true" focusable="false">${des}</svg>` : ''}
+        <span class="harea-tx"><b>${esc(x.nome || '')}</b>
+          <span class="harea-frase">${esc(x.frase || '')}</span></span>
+      </a>`;
+    }).join('');
   })();
 
   /* ── em cartaz ──
@@ -610,17 +611,16 @@ window.renderPagina = function(){
      ritmo editorial. A composição alterna de lado a cada entrada. */
   const cz = document.getElementById('cartazes');
   if (cz) {
-    const lista = publicados('banners');
+    /* Fechada, o relógio da abertura já o diz: o cartaz do horário só volta
+       quando a Biblioteca abrir. */
+    const lista = publicados('banners').filter(b => !b.estadoAoVivo || estadoBiblioteca().aberta);
     /* O lado da fotografia passou a ser escolha do painel a 25/08/2026. A
        alternância automática servia enquanto os cartazes eram todos iguais;
        agora um deles é uma faixa e os outros têm lados pedidos. Sem escolha
        feita, mantém-se a alternância de sempre. */
-    /* Numa interrupção letiva, o cartaz do horário não pode dizer «aberta». */
-    const emPausa = !!estadoBiblioteca().pausa;
     const dentro = b => `
       ${temTexto(b.tag) ? `<span class="cartaz-tag">${esc(b.tag)}</span>` : ''}
-      <h3 class="tit-2">${b.estadoAoVivo && emPausa
-        ? 'A Biblioteca está <em>fechada</em>' : (b.titulo || '')}</h3>
+      <h3 class="tit-2">${b.titulo || ''}</h3>
       ${temTexto(b.texto) ? `<p>${esc(b.texto)}</p>` : ''}
       ${b.projetoDoAno && projetoASeguir()
         ? `<p><strong>A seguir:</strong> ${esc(projetoASeguir())}.</p>` : ''}
@@ -743,6 +743,25 @@ window.renderPagina = function(){
     });
   })();
 
+  /* ── lido por colegas ── */
+  (function () {
+    const o = CONTEUDO.opinioes || {};
+    const itens = (o.itens || []).filter(x => temTexto(x.texto) && temTexto(x.titulo));
+    if (o.estado !== 'publicado' || !itens.length) return;
+    document.getElementById('t-opi').textContent = o.titulo || 'Lido por colegas';
+    const el = document.getElementById('opinioes-lista');
+    el.innerHTML = itens.map(x => `<li><blockquote>${esc(x.texto)}</blockquote>
+      <b>${esc(x.titulo)}</b>${temTexto(x.autor) ? `<span>${esc(x.autor)}</span>` : ''}
+      <span>${esc([x.aluno, x.ano].filter(temTexto).join(', '))}</span></li>`).join('');
+    recolher(el, 3, 'opiniões', 2);
+    if (temTexto(o.votacaoUrl)) {
+      const v = document.getElementById('opinioes-voto');
+      v.innerHTML = `<a class="btn linha" ${linkAttrs(o.votacaoUrl)}>${esc(o.votacaoTexto || 'Votar')}</a>`;
+      v.hidden = false;
+    }
+    document.getElementById('opinioes').hidden = false;
+  })();
+
   /* ── Hoje na Biblioteca ──
      Versão curta do painel da página Atividades: lê a mesma rotina semanal
      e o relógio do navegador. Ao fim de semana diz que está fechada. */
@@ -755,6 +774,15 @@ window.renderPagina = function(){
     const linhas = est.pausa ? [] : (CONTEUDO.rotina||[]).filter(r => (r.dias||[]).includes(dia))
       .sort((a,b) => min(a.inicio) - min(b.inicio));
     const aberta = linhas.some(r => mm >= min(r.inicio) && mm < min(r.fim));
+    /* Fechada, diz-se uma vez, em cima; aqui fica o que funciona de casa. */
+    if (!est.aberta) {
+      hp.innerHTML = `<h3 class="hcasa-tit">De casa também podes</h3><ul class="hcasa">${[
+        ['livro', 'Procurar e renovar no catálogo', 'encontrar.html#opac'],
+        ['monitor', 'Ler e ouvir livros digitais', 'ler.html#digital'],
+        ['ficheiro', 'Avançar num trabalho, passo a passo', 'aprender.html#percurso-trabalho'],
+        ['correio', 'Escrever à Biblioteca', 'conhecer.html#contactos'],
+      ].map(([ic, t, u]) => `<li><a href="${u}">${icone(ic, 20)}<span>${t}</span></a></li>`).join('')}</ul>`;
+    } else {
     const cabeca = `<p class="hestado"><span class="hponto${aberta ? ' on' : ''}" aria-hidden="true"></span>
       ${aberta ? 'Aberta agora' : 'Fechada agora'}
       <small>${esc(DIAS[dia])}</small></p>`;
@@ -769,13 +797,8 @@ window.renderPagina = function(){
             <b>${esc(r.titulo)}</b>
             ${cls ? `<span class="hmarca ${cls}">${esc(txt)}</span>` : ''}</div>`;
         }).join('')
-      : `<p class="hvazio">${est.pausa
-          ? `${esc(est.pausa.nome || 'Interrupção letiva')}.` + (est.proximo
-              ? ` O espaço volta a abrir ${est.proximo.quando}, às ${Math.floor(est.proximo.abre / 60)}h${
-                  String(est.proximo.abre % 60).padStart(2, '0')}.` : '')
-          : dia === 0 || dia === 6
-          ? `Fim de semana. ${esc((CONTEUDO.info || {}).horario || '')}.`
-          : 'Sem atividades marcadas para hoje.'}</p>`);
+      : '<p class="hvazio">Sem atividades marcadas para hoje.</p>');
+    }
   }
 
   /* ── Pesquisa ──────────────────────────────────────────────────────────
@@ -792,6 +815,6 @@ window.renderPagina = function(){
      serve esta página e a de Encontrar e se refresca de minuto a minuto. */
 };
 </script>
-<script src="motor.js?v=c2ff913b"></script>
+<script src="motor.js?v=d447ec08"></script>
 </body>
 </html>

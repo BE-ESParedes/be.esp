@@ -12,7 +12,7 @@
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=6d1630b0">
+<link rel="stylesheet" href="estilos.css?v=1dc9fa84">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página APOIO AO ESTUDO (Recursos no menu).
@@ -418,6 +418,9 @@ window.renderPagina = function(){
     const n = Math.max(0, P.findIndex(p => p.id === alvo && !p.preparacao));
     mostrar(n);
   }
+  /* Quem chega de outra página, por exemplo da pesquisa, vai direito ao percurso. */
+  if (/^#percurso-/.test(location.hash)) [50, 600].forEach(t => setTimeout(() =>
+    document.getElementById('objetivos').scrollIntoView({behavior:'instant'}), t));
   /* As ligações internas #percurso-xxx trocam o painel sem recarregar. */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#percurso-"]'); if (!a) return;
@@ -430,22 +433,16 @@ window.renderPagina = function(){
   });
 
   /* ── Cartão de sítio, partilhado pelas disciplinas e pela área de docentes ──
-     A moldura mostra a imagem da página de destino. Enquanto essa imagem não
-     for carregada pelo painel, mostra o endereço — nunca fica em branco. */
-  function dominio(u){
-    try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u || ''; }
-  }
-  function cartaoSite(x){
+     A moldura mostra a imagem da página de destino. Sem imagem,
+     mostra o nome do recurso sobre uma cor da casa: nunca fica em branco. */
+  function cartaoSite(x, n = 0){
     const nome = x.titulo || x.nome || '';
     const capa = temTexto(x.imagem)
       ? `<img src="${esc(caminho(x.imagem))}" alt="${esc(x.alt||'Página inicial de '+nome)}" loading="lazy">`
-      : `<span class="vazio">
-           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-             <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/>
-             <circle cx="5.5" cy="6.5" r=".6"/><circle cx="8" cy="6.5" r=".6"/></svg>
-           ${esc(dominio(x.url))}</span>`;
-    const dentro = `<span class="capa${/imagens\/sites\//.test(x.imagem||'') ? ' captura' : ''}">${capa}</span>
+      : `<span>${esc(nome)}</span>`;
+    const dentro = `<span class="capa${
+      /imagens\/sites\//.test(x.imagem||'') ? ' captura'
+        : temTexto(x.imagem) ? '' : ' capa-nome cn-' + n % 4 + '" aria-hidden="true'}">${capa}</span>
       <span class="tx">
         ${x.area ? `<span class="etiq">${esc(x.area)}</span>` : ''}
         <h4>${esc(nome)}</h4>
@@ -615,6 +612,6 @@ window.renderPagina = function(){
 
 };
 </script>
-<script src="motor.js?v=c2ff913b"></script>
+<script src="motor.js?v=d447ec08"></script>
 </body>
 </html>

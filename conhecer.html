@@ -12,7 +12,7 @@
 <link rel="icon" href="imagens/logo/favicon.ico"><link rel="icon" type="image/svg+xml" href="imagens/logo/icone-app.svg">
 <link rel="apple-touch-icon" href="imagens/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#F8F8F8">
-<link rel="stylesheet" href="estilos.css?v=6d1630b0">
+<link rel="stylesheet" href="estilos.css?v=1dc9fa84">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Página A BIBLIOTECA — folha própria.
@@ -636,7 +636,7 @@ window.renderPagina = function(){
   const fl = document.getElementById('faq-lista');
   if (fl) {
     fl.innerHTML = (CONTEUDO.faq||[]).map((f,n) =>
-      `<div class="item"${temTexto(f.id) ? ` data-faq="${esc(f.id)}"` : ''}>
+      `<div class="item" data-faq="${esc(f.id || 'p' + (n + 1))}">
          <button type="button" aria-expanded="false" aria-controls="r-${n}">
            ${esc(f.pergunta)}<span class="mais" aria-hidden="true">+</span></button>
          <p class="resp" id="r-${n}" hidden>${esc(f.resposta)}</p>
@@ -703,6 +703,6 @@ window.renderPagina = function(){
          <h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('');
 };
 </script>
-<script src="motor.js?v=c2ff913b"></script>
+<script src="motor.js?v=d447ec08"></script>
 </body>
 </html>
