@@ -744,7 +744,10 @@ window.renderPagina = function(){
         const n = (at + d + anos.length) % anos.length;
         mostra(n); tabs.children[n].focus();
       });
-      mostra(0);
+      /* encontrar.html?ano=8#obras abre logo o separador do 8.º ano: é o
+         endereço dos códigos QR impressos. Sem ele, abre o primeiro. */
+      const pedido = new URLSearchParams(location.search).get('ano');
+      mostra(Math.max(0, anos.findIndex(e => pedido && String(e.nome).startsWith(pedido + '.'))));
     }
 
     const regiao = todas.find(e => e.grupo === 'regiao');
