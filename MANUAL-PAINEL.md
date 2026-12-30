@@ -1,6 +1,6 @@
 # Anexo · Referência do painel de edição
 
-**Os 53 formulários, campo a campo.** Este anexo é para consultar, não para ler
+**Os 55 formulários, campo a campo.** Este anexo é para consultar, não para ler
 de uma ponta à outra. Cada formulário diz onde é que o seu conteúdo aparece no
 site, o que é preciso preencher e o que é opcional.
 
@@ -48,7 +48,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Lado da fotografia** — escolha · opcional
     Em branco alterna sozinho, um para cada lado.
   - **Mostrar o estado da Biblioteca** — sim/não · opcional · por omissão: `False`
-    Em vez dos botões, mostra se está aberta ou fechada agora e as regras da sala. Use num cartaz só.
+    Em vez dos botões, mostra que está aberta agora e as regras da sala. Com a Biblioteca fechada, este cartaz sai do topo sozinho. Use num cartaz só.
   - **A imagem é um logótipo** — sim/não · opcional · por omissão: `False`
     Assenta a imagem inteira no fundo da página, sem a cortar numa caixa.
   - **Imagem esbatida ao fundo** — sim/não · opcional · por omissão: `False`
@@ -74,9 +74,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Página** — texto curto · obrigatório
     Ex.: ler.html
   - **Texto do botão** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Fotografia da Biblioteca. Exportar até 300 KB.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
+  - **Fotografia de fundo** — imagem · opcional
+    Larga e horizontal, da própria Biblioteca. Exportar até 300 KB.
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
 
@@ -95,10 +94,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Explicação** — texto curto · obrigatório
   - **Ícone** — escolha · obrigatório
   - **Para onde leva** — texto curto · obrigatório
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Livros da semana (Início e Encontrar)
 
@@ -109,30 +104,71 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/livrosSemana.json`
 
 - **Livros** — lista · obrigatório
-  Quatro livros do acervo, trocados semanalmente. Sugestão: dois do 3.º ciclo e dois do secundário. O cartão mostra a etiqueta «Livro» sobre a capa e, por baixo, só o para quem, o título e o autor. Escreva mais do que quatro se quiser: o site mostra os quatro primeiros por ordem.
+  Livros do acervo que a equipa quer pôr à frente. Todas as segundas-feiras o Início escolhe sozinho quatro livros, tirados daqui, dos Livros em destaque e das Sugestões de leitura. Também entram no «Surpreende-me». Um livro sem capa não entra na escolha automática. Para fixar os quatro primeiros desta lista, abra «4 · Ler», «O que estamos a descobrir», e ponha os livros em «manual».
   - **Título** — texto curto · obrigatório
   - **Autor** — texto curto · opcional
   - **Capa** — imagem · opcional
-    Exportar até 300 KB. Sem capa, o cartão mostra um marcador discreto.
+    Vertical, inteira. Exportar até 300 KB. Sem capa, o livro não entra na escolha automática do Início.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
   - **Para quem** — texto curto · opcional
     Ex.: 3.º ciclo; Secundário; Adultos e professores.
   - **Género** — texto curto · opcional
-  - **Porque recomendamos (não aparece neste cartão)** — texto longo · opcional
-    O cartão dos destaques da semana mostra só o para quem, o título e o autor, para as capas ficarem à frente. Esta frase fica guardada e não se perde: serve se um dia o livro passar para «Livros em destaque», na página Ler, onde a razão aparece.
+  - **Porque recomendamos** — texto longo · opcional
+    Uma ou duas frases. Aparece no «Surpreende-me», no Início. O cartão da semana mostra só o para quem, o título e o autor.
   - **Endereço (opcional)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
 
-### Rotina semanal, o painel «hoje» (Início e Participar)
+### Este livro existe?, o desafio da semana (Início)
 
-**Onde aparece:** em Início e Participar
+**Onde aparece:** em Início
+
+**Ficheiro:** `content/desafio.json`
+
+- **Desafio** — grupo · obrigatório
+  Cada ronda dura uma semana e muda sozinha à segunda-feira. Quando acabam, recomeça. Confirme que os títulos inventados não existem mesmo e não os atribua a autores reais.
+  - **Título** — texto curto · obrigatório
+  - **O que se pede** — texto curto · obrigatório
+  - **Frase final** — texto longo · opcional
+  - **Estado** — escolha · opcional · por omissão: `publicado`
+  - **Rondas** — lista · obrigatório
+    - **Cinco livros, dois deles inventados** — lista · obrigatório
+      - **Título** — texto curto · obrigatório
+      - **Autor (só nos que existem)** — texto curto · opcional
+      - **Este livro existe** — sim/não · opcional · por omissão: `True`
+
+### Lido por colegas, opiniões de alunos (Início)
+
+**Onde aparece:** em Início
+
+**Ficheiro:** `content/opinioes.json`
+
+- **Opiniões** — grupo · obrigatório
+  Opiniões de alunos sobre livros, em duas frases. A secção só aparece quando está publicada e tem pelo menos uma opinião. Publicar só com autorização: primeiro nome e inicial, sem fotografia.
+  - **Título** — texto curto · obrigatório
+  - **Estado** — escolha · opcional · por omissão: `rascunho`
+  - **Pergunta da votação do período** — texto curto · opcional
+    Ex.: Qual destes livros recomendavas a um colega?
+  - **Endereço da votação (Microsoft Forms)** — texto curto · opcional
+  - **Opiniões** — lista · opcional
+    - **Título do livro** — texto curto · obrigatório
+    - **Autor do livro** — texto curto · opcional
+    - **Opinião (duas frases)** — texto longo · obrigatório
+    - **Primeiro nome e inicial** — texto curto · obrigatório
+      Ex.: Maria S.
+    - **Ano de escolaridade** — texto curto · opcional
+      Ex.: 8.º ano. Sem a turma.
+
+### Rotina semanal, o painel «hoje» (Início)
+
+**Onde aparece:** em Início
 
 **Tem hoje:** 3 itens
 
 **Ficheiro:** `content/rotina.json`
 
 - **Linhas do horário** — lista · obrigatório
+  Dá ao Início as horas de abertura de cada dia e o que há em cada hora. Fora do horário, o painel mostra o que se pode fazer a partir de casa. As férias e os feriados estão em «Informação geral e contactos», Interrupções.
   - **Título** — texto curto · obrigatório
   - **Começa às** — texto curto · obrigatório
     Formato 24 horas: 08:30
@@ -140,14 +176,9 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Formato 24 horas: 16:00
   - **Dias (1=segunda … 5=sexta)** — lista · obrigatório
     - **Dia** — número · obrigatório
-  - **Onde** — texto curto · opcional
-  - **Tipo** — texto curto · opcional
-  - **Nota** — texto curto · opcional
-  - **Frequência (ex.: mensal)** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
+  - **Onde (só para a equipa, não aparece no site)** — texto curto · opcional
+  - **Tipo (só para a equipa, não aparece no site)** — texto curto · opcional
+  - **Nota (só para a equipa, não aparece no site)** — texto curto · opcional
 
 ### Regras de utilização do espaço
 
@@ -184,7 +215,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Designação** — texto curto · obrigatório
   - **Cor da classe** — texto curto · opcional
     Código como #388E3C, igual ao da sinalética.
-  - **Onde fica na Biblioteca** — texto curto · opcional
   - **Nome da cor** — texto curto · opcional
     Como se diz na sinalética: castanho, lilás, vermelho, amarelo, verde, azul, rosa, amarelo acastanhado, roxo.
   - **O que lá está** — texto curto · opcional
@@ -193,13 +223,9 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     A frase que aparece em letra pequena quando o bloco da coleção abre, em Encontrar.
   - **Exemplares** — número · opcional
     Desenha a largura do bloco na estante da página inicial.
-  - **Notações principais** — texto curto · opcional
+  - **Notações principais (só para a equipa, não aparece no site)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Biblioteca Digital
 
@@ -210,7 +236,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/bibliotecaDigital.json`
 
 - **Recursos** — lista · obrigatório
-  Recursos em linha verificados pela Biblioteca.
+  Recursos em linha verificados pela Biblioteca. Aparecem na pesquisa do site e podem ser escolhidos em «O que estamos a descobrir». Os cartões da página Ler estão em «Plataformas de leitura».
   - **Nome** — texto curto · obrigatório
   - **Descrição breve** — texto longo · obrigatório
   - **Tipo** — escolha · obrigatório
@@ -249,6 +275,9 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     - **Nome** — texto curto · obrigatório
     - **Para que serve** — texto curto · opcional
     - **Endereço** — texto curto · obrigatório
+    - **Imagem da página** — imagem · opcional
+      A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.
+    - **Descrição da imagem (acessibilidade)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
 
@@ -274,25 +303,22 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 *Apoio ao estudo e à pesquisa: percursos, disciplinas, cidadania e a área de docentes.*
 
-### Acesso rápido (aparece em Aprender)
+### Acesso rápido (aparece na pesquisa)
 
-**Onde aparece:** em aparece em Aprender
+**Onde aparece:** em Aprender
 
 **Tem hoje:** 6 itens
 
 **Ficheiro:** `content/acessoRapido.json`
 
 - **Atalhos** — lista · obrigatório
-  Os atalhos grandes logo abaixo dos banners.
+  Serviços que a pesquisa do site encontra. Já não têm cartões numa página: os atalhos do Início estão em «O que te traz cá?».
   - **Título** — texto curto · obrigatório
   - **Subtítulo** — texto curto · opcional
   - **Texto do botão** — texto curto · opcional
     Ex.: Pesquisar, Abrir, Consultar.
   - **Ícone** — escolha · opcional
   - **Cor do cartão** — escolha · opcional
-  - **Imagem de fundo (opcional)** — imagem · opcional
-    Opcional. Exportar até 300 KB.
-  - **Descrição da imagem** — texto curto · opcional
   - **Ligação** — texto curto · opcional
 
 ### Aprender por disciplina
@@ -316,11 +342,9 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     - **Para que serve** — texto longo · opcional
       Uma frase.
     - **Endereço** — texto curto · opcional
-    - **Logótipo ou imagem** — imagem · opcional
-      Exportar até 300 KB.
+    - **Imagem da página** — imagem · opcional
+      A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.
     - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
 
@@ -364,8 +388,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Etiqueta** — texto curto · opcional
     Ex.: Referencial oficial, Guião, Recursos selecionados.
   - **Ícone** — escolha · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
+  - **Imagem da página** — imagem · opcional
+    A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
     O que se vê na imagem, para quem não a vê.
   - **Posição** — número · opcional
@@ -403,10 +427,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Número. Menor aparece primeiro; em branco vai para o fim.
   - **Estado** — escolha · opcional · por omissão: `publicado`
     Em rascunho fica escrito mas não aparece no site.
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Literacia digital
 
@@ -421,10 +441,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Título** — texto curto · obrigatório
   - **Texto** — texto longo · obrigatório
   - **Ícone** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Trabalhar com a Biblioteca (docentes)
 
@@ -451,9 +467,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Só se o destino não for um formulário. Ex.: #objetivos
   - **Assunto do correio** — texto curto · opcional
     Preenche o assunto quando não houver formulário.
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
 
@@ -486,10 +499,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Número. Menor aparece primeiro; em branco vai para o fim.
   - **Estado** — escolha · opcional · por omissão: `publicado`
     Em rascunho fica escrito mas não aparece no site.
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 
 ## 4 · Ler
@@ -504,6 +513,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 
 - **A descoberta da semana** — grupo · obrigatório
   Quatro escolhas da equipa, uma por formato. Aparecem as quatro na página Ler e as duas primeiras no Início. São referências, não cópias.
+  - **Livros da semana, no Início** — escolha · opcional · por omissão: `automatica`
+    Automática: quatro livros diferentes todas as segundas-feiras, tirados dos Livros da semana, dos Livros em destaque e das Sugestões de leitura. Manual: ficam sempre os quatro primeiros de Livros da semana.
   - **Período** — texto curto · opcional
     Ex.: Setembro de 2026. Só para a equipa se orientar.
   - **Frase de abertura** — texto longo · opcional
@@ -528,6 +539,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/sugestoesLeitura.json`
 
 - **Faixas** — lista · obrigatório
+  As listas por ano de escolaridade, na página Ler. Os livros com capa entram também na escolha semanal do Início e no «Surpreende-me».
   - **Nome da faixa** — texto curto · obrigatório
   - **Subtítulo** — texto curto · opcional
   - **Livros** — lista · obrigatório
@@ -551,7 +563,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/destaquesLer.json`
 
 - **Livros** — lista · obrigatório
-  Quatro livros em papel, no topo da página Ler. Confirme a cota no catálogo antes de a escrever: é ela que leva o aluno à estante.
+  Livros em papel, no topo da página Ler. Entram também na escolha semanal do Início e no «Surpreende-me». Confirme a cota no catálogo antes de a escrever: é ela que leva o aluno à estante.
   - **Título** — texto curto · obrigatório
   - **Autor** — texto curto · opcional
   - **Cota** — texto curto · opcional
@@ -586,8 +598,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Separe por · . O PRIMEIRO pedaço vira a etiqueta do cartão, porque é o que decide se a pessoa pode usar aquilo; o resto fica em letra pequena. Ex.: Acesso livre · Sem registo · ePub, Kindle, HTML
   - **Endereço** — texto curto · obrigatório
     Confirme que abre antes de gravar. Um endereço morto é pior do que nenhum.
-  - **Logótipo da plataforma** — imagem · opcional
-    O logótipo da plataforma, mostrado inteiro sobre branco — já não é fundo do cartão, por isso pode ser largo ou quadrado. Exportar até 300 KB.
+  - **Imagem da página** — imagem · opcional
+    A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
   - **Posição** — número · opcional
   - **Estado** — escolha · opcional · por omissão: `publicado`
@@ -601,7 +613,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/livrosDigitais.json`
 
 - **Livros digitais** — lista · obrigatório
-  Obras completas de acesso livre e legal, para ler no ecrã.
+  Obras completas de acesso livre e legal, para ler no ecrã. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.
   - **Título** — texto curto · obrigatório
   - **Autor** — texto curto · opcional
   - **Capa** — imagem · opcional
@@ -640,7 +652,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/audiolivros.json`
 
 - **Audiolivros** — lista · obrigatório
-  Histórias para ouvir, de fontes legais.
+  Histórias para ouvir, de fontes legais. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.
   - **Título** — texto curto · obrigatório
   - **Autor** — texto curto · opcional
   - **Capa** — imagem · opcional
@@ -682,7 +694,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/podcasts.json`
 
 - **Podcasts** — lista · obrigatório
-  Conversas sobre livros, autores e ideias.
+  Conversas sobre livros, autores e ideias. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.
   - **Título** — texto curto · obrigatório
   - **Autor ou emissora** — texto curto · opcional
   - **Imagem** — imagem · opcional
@@ -722,7 +734,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/leituraAcessivel.json`
 
 - **Leitura acessível** — lista · obrigatório
-  Recursos e formatos para diferentes formas de aceder à leitura.
+  Recursos e formatos para diferentes formas de aceder à leitura. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.
   - **Título** — texto curto · obrigatório
   - **Autor ou entidade** — texto curto · opcional
   - **Imagem** — imagem · opcional
@@ -766,7 +778,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/noticias.json`
 
 - **Notícias** — lista · obrigatório
-  O que JÁ aconteceu. O que vai acontecer vai para a Agenda.
+  O que JÁ aconteceu. O que vai acontecer vai para a Agenda. Não há rascunho: ao guardar, a notícia sai logo. As três mais recentes aparecem no Início.
   - **Título** — texto curto · obrigatório
   - **Data** — data · obrigatório
     Define a ordem. A mais recente aparece primeiro.
@@ -775,10 +787,10 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Categoria** — escolha · obrigatório
   - **Resumo** — texto longo · obrigatório
   - **Fotografia** — imagem · opcional
-    Só com consentimento RGPD registado. Exportar até 300 KB.
+    Opcional: sem fotografia, a notícia mostra só o texto. Só com consentimento RGPD registado. Exportar até 300 KB.
   - **Descrição da imagem (acessibilidade)** — texto curto · opcional
     O que se vê na imagem, para quem não a vê.
-  - **Emoji (se não houver fotografia)** — texto curto · opcional · por omissão: `📖`
+  - **Emoji (já não aparece no site)** — texto curto · opcional · por omissão: `📖`
   - **Cor (se não houver fotografia)** — escolha · opcional
   - **Ligação (opcional)** — texto curto · opcional
   - **É um exemplo por substituir** — sim/não · opcional · por omissão: `False`
@@ -792,7 +804,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/agenda.json`
 
 - **Eventos** — lista · obrigatório
-  O que VAI acontecer.
+  O que VAI acontecer. Alimenta «As próximas datas», em Participar, com os prazos dos concursos e das iniciativas. Sai sozinho quando a data passa.
   - **Dia** — texto curto · obrigatório
     Ex.: 14
   - **Mês** — escolha · obrigatório
@@ -804,10 +816,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Local e hora** — texto curto · opcional
     Ex.: Biblioteca · 14h30
   - **Ligação (opcional)** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Calendário do ano letivo
 
@@ -828,10 +836,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     - **Público-alvo** — texto curto · obrigatório
     - **Domínio do PAA** — escolha · obrigatório
     - **Tema** — escolha · obrigatório
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Temas do calendário
 
@@ -845,10 +849,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Identificador** — texto curto · obrigatório
   - **Nome** — texto curto · obrigatório
   - **Ícone** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Exposições
 
@@ -859,7 +859,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/exposicoes.json`
 
 - **Exposições** — lista · obrigatório
-  Norma editorial – 8 fotografias por exposição.
+  O registo de cada exposição, que a pesquisa do site encontra. As fotografias que se veem na página estão em «Exposições · fotografias».
   - **Título** — texto curto · obrigatório
   - **Período** — texto curto · obrigatório
     Ex.: Março de 2026
@@ -867,8 +867,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Fotografias** — lista · opcional
     - **Fotografia** — imagem · opcional
     - **Descrição da imagem** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
 
 ### Exposições · fotografias
 
@@ -899,6 +897,7 @@ Para mudar uma página, abre-se o grupo com o nome dela.
 **Ficheiro:** `content/galeriaAlunos.json`
 
 - **Faixas** — lista · obrigatório
+  A secção só aparece em Participar quando houver pelo menos um trabalho verdadeiro. Até lá fica escondida.
   - **Nome da faixa** — texto curto · obrigatório
   - **Ícone** — texto curto · opcional
   - **Subtítulo** — texto curto · opcional
@@ -961,10 +960,8 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Para quem** — texto curto · obrigatório
   - **Descrição** — texto longo · obrigatório
   - **Último dia** — data · opcional
-    Depois deste dia o cartão sai do site sozinho.
+    Aparece em «As próximas datas» e, depois deste dia, o cartão sai do site sozinho.
   - **Ligação** — texto curto · opcional
-  - **Imagem** — imagem · opcional
-  - **Descrição da imagem** — texto curto · opcional
 
 ### Iniciativas de fora (Participar)
 
@@ -984,12 +981,10 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Prazo ou data** — texto curto · opcional
     Como se lê no cartão. Ex.: Até 24 de março.
   - **Último dia** — data · opcional
-    Depois deste dia a iniciativa sai do site sozinha.
+    Aparece em «As próximas datas» e, depois deste dia, o cartão sai do site sozinho.
   - **Estado** — escolha · opcional · por omissão: `publicado`
     Em rascunho fica escrita mas não aparece no site.
   - **Ligação oficial** — texto curto · opcional
-  - **Imagem** — imagem · opcional
-    Opcional. Exportar até 300 KB.
   - **Ícone** — escolha · opcional
 
 ### Palavras em Ação · apresentação
@@ -1094,9 +1089,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Número** — texto curto · obrigatório
   - **Título** — texto curto · obrigatório
   - **Texto** — texto longo · obrigatório
-  - **Ilustração** — imagem · opcional
-    Opcional. Exportar até 300 KB.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
 
 ### Perguntas frequentes
 
@@ -1111,10 +1103,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Só para ligar diretamente a esta resposta: conhecer.html#agenda-faq=familias. Não mudar «familias»: é usado no Início.
   - **Pergunta** — texto curto · obrigatório
   - **Resposta** — texto longo · obrigatório
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Equipa da Biblioteca
 
@@ -1130,9 +1118,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
     Duas letras: CC, CF, AO.
   - **Função** — texto curto · obrigatório
   - **Detalhe (abre na janela)** — texto longo · obrigatório
-  - **Fotografia** — imagem · opcional
-    Opcional. Exportar até 300 KB.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
 
 ### Documentos oficiais
 
@@ -1147,10 +1132,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Título** — texto curto · obrigatório
   - **Ligação de partilha do OneDrive** — texto curto · opcional
     Vazio = aparece como «brevemente disponível».
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 ### Projetos da escola
 
@@ -1201,15 +1182,15 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Lugares** — texto curto · obrigatório
   - **Código RBE** — texto curto · obrigatório
   - **Atendimento (curto)** — texto curto · opcional
-  - **Atendimento (versão longa)** — texto longo · opcional
+  - **Atendimento, versão longa (guardado, não aparece no site)** — texto longo · opcional
   - **Cota de exemplo** — texto curto · opcional
     Alimenta o infográfico «Da cota à estante», em Encontrar. Confirme-a no catálogo.
-  - **Vídeo do tutorial (YouTube)** — texto curto · opcional
-  - **Equipa** — lista · obrigatório
+  - **Equipa (guardado, não aparece no site)** — lista · obrigatório
+    A equipa que se vê em Conhecer está em «6 · Conhecer», «Equipa da Biblioteca».
     - **Função** — texto curto · obrigatório
     - **Nome** — texto curto · obrigatório
-  - **Missão (texto completo)** — texto longo · obrigatório
-  - **Missão (versão curta)** — texto longo · obrigatório
+  - **Missão, texto completo (guardado, não aparece no site)** — texto longo · obrigatório
+  - **Missão, versão curta (guardado, não aparece no site)** — texto longo · obrigatório
   - **Instagram** — texto curto · opcional
   - **Facebook** — texto curto · opcional
   - **Canal de YouTube** — texto curto · opcional
@@ -1263,10 +1244,6 @@ Para mudar uma página, abre-se o grupo com o nome dela.
   - **Ligações** — lista · obrigatório
     - **Nome** — texto curto · obrigatório
     - **Ligação** — texto curto · opcional
-  - **Logótipo da plataforma** — imagem · opcional
-    Exportar até 300 KB. O painel escreve o caminho sozinho.
-  - **Descrição da imagem (acessibilidade)** — texto curto · opcional
-    O que se vê na imagem, para quem não a vê.
 
 
 ## Sem efeito no site — a decidir

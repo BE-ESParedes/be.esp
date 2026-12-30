@@ -73,7 +73,7 @@ collections:
                   - { name: url, label: Ligação, widget: string, required: false }
               - { name: faixa, label: Ocupar a largura toda, widget: boolean, required: false, default: false, hint: 'A imagem passa a fundo de largura inteira e o texto assenta por cima, à esquerda. Serve para logótipos largos.' }
               - { name: lado, label: Lado da fotografia, widget: select, required: false, options: ['', esquerda, direita], hint: 'Em branco alterna sozinho, um para cada lado.' }
-              - { name: estadoAoVivo, label: Mostrar o estado da Biblioteca, widget: boolean, required: false, default: false, hint: 'Em vez dos botões, mostra se está aberta ou fechada agora e as regras da sala. Use num cartaz só.' }
+              - { name: estadoAoVivo, label: Mostrar o estado da Biblioteca, widget: boolean, required: false, default: false, hint: 'Em vez dos botões, mostra que está aberta agora e as regras da sala. Com a Biblioteca fechada, este cartaz sai do topo sozinho. Use num cartaz só.' }
               - { name: logotipo, label: A imagem é um logótipo, widget: boolean, required: false, default: false, hint: 'Assenta a imagem inteira no fundo da página, sem a cortar numa caixa.' }
               - { name: marcaDagua, label: Imagem esbatida ao fundo, widget: boolean, required: false, default: false }
               - { name: projetoDoAno, label: É o projeto do ano, widget: boolean, required: false, default: false, hint: 'Junta ao cartaz a linha «A seguir», tirada do calendário do ano.' }
@@ -95,8 +95,7 @@ collections:
               - { name: frase, label: Frase, widget: text, required: false, hint: 'Uma linha. Aparece quando a faixa abre.' }
               - { name: url, label: Página, widget: string, required: true, hint: 'Ex.: ler.html' }
               - { name: cta, label: Texto do botão, widget: string, required: false }
-              - { name: imagem, label: Fotografia de fundo (opcional), widget: image, required: false, media_folder: /imagens/areas, public_folder: imagens/areas, hint: 'Vazia, a área mostra a sua cor e o seu desenho. Com fotografia, a fotografia toma o lugar do desenho. Exportar até 300 KB.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
+              - { name: imagem, label: 'Fotografia de fundo', widget: image, required: false, media_folder: /imagens/areas, public_folder: imagens/areas, hint: 'Larga e horizontal, da própria Biblioteca. Exportar até 300 KB.' }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
@@ -117,15 +116,13 @@ collections:
               - { name: icone, label: Ícone, widget: select, options: [livro, ficheiro, calendario, camara, monitor, maos, lupa, alvo, estrela, globo, local, auscultador, pessoas] }
               - { name: url, label: Para onde leva, widget: string }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atalhos, public_folder: imagens/atalhos, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: livrosSemana
         label: Livros da semana (Início e Encontrar)
         file: content/livrosSemana.json
         fields:
           - name: livrosSemana
-            hint: 'Livros do acervo. O Início começa por estes e vai rodando sozinho todas as semanas (ver «O que estamos a descobrir»). Sugestão: dois do 3.º ciclo e dois do secundário. O cartão mostra a etiqueta «Livro» sobre a capa e, por baixo, só o para quem, o título e o autor. Escreva mais do que quatro se quiser: o site mostra os quatro primeiros por ordem.'
+            hint: 'Livros do acervo que a equipa quer pôr à frente. Todas as segundas-feiras o Início escolhe sozinho quatro livros, tirados daqui, dos Livros em destaque e das Sugestões de leitura. Também entram no «Surpreende-me». Um livro sem capa não entra na escolha automática. Para fixar os quatro primeiros desta lista, abra «4 · Ler», «O que estamos a descobrir», e ponha os livros em «manual».'
             label: Livros
             widget: list
             label_singular: livro
@@ -133,11 +130,11 @@ collections:
             fields:
               - { name: titulo, label: Título, widget: string, required: true }
               - { name: autor, label: Autor, widget: string, required: false }
-              - { name: imagem, label: Capa, widget: image, required: false, media_folder: /imagens/capas, public_folder: imagens/capas, hint: 'Exportar até 300 KB. Sem capa, o cartão mostra um marcador discreto.' }
+              - { name: imagem, label: Capa, widget: image, required: false, media_folder: /imagens/capas, public_folder: imagens/capas, hint: 'Vertical, inteira. Exportar até 300 KB. Sem capa, o livro não entra na escolha automática do Início.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: publico, label: Para quem, widget: string, required: false, hint: 'Ex.: 3.º ciclo; Secundário; Adultos e professores.' }
               - { name: genero, label: Género, widget: string, required: false }
-              - { name: porque, label: "Porque recomendamos (não aparece neste cartão)", widget: text, required: false, hint: 'O cartão dos destaques da semana mostra só o para quem, o título e o autor, para as capas ficarem à frente. Esta frase fica guardada e não se perde: serve se um dia o livro passar para «Livros em destaque», na página Ler, onde a razão aparece.' }
+              - { name: porque, label: 'Porque recomendamos', widget: text, required: false, hint: 'Uma ou duas frases. Aparece no «Surpreende-me», no Início. O cartão da semana mostra só o para quem, o título e o autor.' }
               - { name: url, label: Endereço (opcional), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
@@ -197,11 +194,12 @@ collections:
                   - { name: ano, label: Ano de escolaridade, widget: string, required: false, hint: 'Ex.: 8.º ano. Sem a turma.' }
 
       - name: rotina
-        label: Rotina semanal, o painel «hoje» (Início e Participar)
+        label: Rotina semanal, o painel «hoje» (Início)
         file: content/rotina.json
         icon: clock
         fields:
           - name: rotina
+            hint: 'Dá ao Início as horas de abertura de cada dia e o que há em cada hora. Fora do horário, o painel mostra o que se pode fazer a partir de casa. As férias e os feriados estão em «Informação geral e contactos», Interrupções.'
             label: Linhas do horário
             widget: list
             label_singular: Linha
@@ -211,13 +209,10 @@ collections:
               - { name: inicio, label: Começa às, widget: string, hint: 'Formato 24 horas: 08:30' }
               - { name: fim, label: Termina às, widget: string, hint: 'Formato 24 horas: 16:00' }
               - { name: dias, label: 'Dias (1=segunda … 5=sexta)', widget: list, field: { name: dia, label: Dia, widget: number, value_type: int, min: 1, max: 5 } }
-              - { name: local, label: Onde, widget: string, required: false }
-              - { name: tipo, label: Tipo, widget: string, required: false }
-              - { name: nota, label: Nota, widget: string, required: false }
-              - { name: frequencia, label: 'Frequência (ex.: mensal)', widget: string, required: false }
+              - { name: local, label: 'Onde (só para a equipa, não aparece no site)', widget: string, required: false }
+              - { name: tipo, label: 'Tipo (só para a equipa, não aparece no site)', widget: string, required: false }
+              - { name: nota, label: 'Nota (só para a equipa, não aparece no site)', widget: string, required: false }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atividades, public_folder: imagens/atividades, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: regrasSala
         label: Regras de utilização do espaço
@@ -256,24 +251,21 @@ collections:
               - { name: classe, label: Classe (CDU), widget: string, required: true }
               - { name: designacao, label: Designação, widget: string, required: true }
               - { name: cor, label: Cor da classe, widget: string, required: false, hint: 'Código como #388E3C, igual ao da sinalética.' }
-              - { name: onde, label: Onde fica na Biblioteca, widget: string, required: false }
               - { name: nomeCor, label: Nome da cor, widget: string, required: false, hint: 'Como se diz na sinalética: castanho, lilás, vermelho, amarelo, verde, azul, rosa, amarelo acastanhado, roxo.' }
               - { name: oque, label: O que lá está, widget: string, required: false, hint: 'As matérias mais representadas, separadas por · — ajuda quem não sabe o que é «Classe 3».' }
               - { name: descricao, label: Descrição por extenso, widget: text, required: false, hint: 'A frase que aparece em letra pequena quando o bloco da coleção abre, em Encontrar.' }
               - { name: exemplares, label: Exemplares, widget: number, required: false, value_type: int, hint: 'Desenha a largura do bloco na estante da página inicial.' }
-              - { name: notacoes, label: Notações principais, widget: string, required: false }
+              - { name: notacoes, label: 'Notações principais (só para a equipa, não aparece no site)', widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/estantes, public_folder: imagens/estantes, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: bibliotecaDigital
         label: Biblioteca Digital
         file: content/bibliotecaDigital.json
         fields:
           - name: bibliotecaDigital
-            hint: Recursos em linha verificados pela Biblioteca.
+            hint: 'Recursos em linha verificados pela Biblioteca. Aparecem na pesquisa do site e podem ser escolhidos em «O que estamos a descobrir». Os cartões da página Ler estão em «Plataformas de leitura».'
             label: Recursos
             widget: list
             label_singular: recurso
@@ -343,7 +335,7 @@ collections:
                   - { name: titulo, label: Nome, widget: string, required: true }
                   - { name: descricao, label: Para que serve, widget: string, required: false }
                   - { name: url, label: Endereço, widget: string, required: true }
-                  - { name: imagem, label: Imagem da página, widget: image, required: false, media_folder: /imagens/sites, public_folder: imagens/sites, hint: '640 por 400 píxeis.' }
+                  - { name: imagem, label: 'Imagem da página', widget: image, required: false, media_folder: /imagens/sites, public_folder: imagens/sites, hint: 'A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.' }
                   - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
@@ -377,11 +369,11 @@ collections:
     files:
 
       - name: acessoRapido
-        label: Acesso rápido (aparece em Aprender)
+        label: Acesso rápido (aparece na pesquisa)
         file: content/acessoRapido.json
         fields:
           - name: acessoRapido
-            hint: Os atalhos grandes logo abaixo dos banners.
+            hint: 'Serviços que a pesquisa do site encontra. Já não têm cartões numa página: os atalhos do Início estão em «O que te traz cá?».'
             label: Atalhos
             widget: list
             label_singular: atalho
@@ -403,8 +395,6 @@ collections:
                   - { label: 'Neutra (branco)', value: '' }
                   - { label: 'Menta', value: menta }
                   - { label: 'Dourado', value: dourado }
-              - { name: imagem, label: Imagem de fundo (opcional), widget: image, required: false, media_folder: /imagens/cartoes, public_folder: imagens/cartoes, hint: 'Opcional. Exportar até 300 KB.' }
-              - { name: alt, label: Descrição da imagem, widget: string, required: false }
               - { name: url, label: Ligação, widget: string, required: false }
 
       - name: disciplinas
@@ -432,10 +422,8 @@ collections:
                   - { name: nivel, label: Para quem, widget: string, required: false, hint: 'Ex.: 3.º ciclo; Secundário; 7.º ao 12.º ano; Docentes.' }
                   - { name: descricao, label: Para que serve, widget: text, required: false, hint: 'Uma frase.' }
                   - { name: url, label: Endereço, widget: string, required: false }
-                  - { name: imagem, label: Logótipo ou imagem, widget: image, required: false, media_folder: /imagens/logos, public_folder: imagens/logos, hint: 'Exportar até 300 KB.' }
+                  - { name: imagem, label: 'Imagem da página', widget: image, required: false, media_folder: /imagens/sites, public_folder: imagens/sites, hint: 'A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.' }
                   - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/disciplinas, public_folder: imagens/disciplinas }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
@@ -490,7 +478,7 @@ collections:
                 required: false
                 options: [alvo, ficheiro, estrela, escudo, cerebro, monitor, lupa, livro, balao]
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/guioes, public_folder: imagens/guioes, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
+              - { name: imagem, label: 'Imagem da página', widget: image, required: false, media_folder: /imagens/sites, public_folder: imagens/sites, hint: 'A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
@@ -537,8 +525,6 @@ collections:
 
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int, hint: 'Número. Menor aparece primeiro; em branco vai para o fim.' }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho], hint: 'Em rascunho fica escrito mas não aparece no site.' }
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/apoio, public_folder: imagens/apoio, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: literaciaPercurso
         label: Literacia digital
@@ -556,8 +542,6 @@ collections:
               - { name: texto, label: Texto, widget: text }
               - { name: icone, label: Ícone, widget: string, required: false }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/apoio, public_folder: imagens/apoio, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: docentes
         label: Trabalhar com a Biblioteca (docentes)
@@ -580,8 +564,6 @@ collections:
               - { name: campoLink, label: Que formulário usa, widget: select, required: false, options: ['', linkArticulacao, linkSalaAula, linkMarcacao, linkSugestao, linkFormulario], hint: 'O endereço vem de «Informação geral». Deixe vazio se usar a Ligação direta abaixo.' }
               - { name: url, label: Ligação direta, widget: string, required: false, hint: 'Só se o destino não for um formulário. Ex.: #objetivos' }
               - { name: assunto, label: Assunto do correio, widget: string, required: false, hint: 'Preenche o assunto quando não houver formulário.' }
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/apoio, public_folder: imagens/apoio, hint: 'Exportar até 300 KB.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
 
@@ -613,8 +595,6 @@ collections:
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int, hint: 'Número. Menor aparece primeiro; em branco vai para o fim.' }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho], hint: 'Em rascunho fica escrito mas não aparece no site.' }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/explica, public_folder: imagens/explica, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
   # ─────────────────────────────────────────────────────────────
   - name: ler
@@ -655,6 +635,7 @@ collections:
         icon: book
         fields:
           - name: sugestoesLeitura
+            hint: 'As listas por ano de escolaridade, na página Ler. Os livros com capa entram também na escolha semanal do Início e no «Surpreende-me».'
             label: Faixas
             widget: list
             label_singular: Faixa
@@ -682,7 +663,7 @@ collections:
         file: content/destaquesLer.json
         fields:
           - name: destaquesLer
-            hint: 'Quatro livros em papel, no topo da página Ler. Confirme a cota no catálogo antes de a escrever: é ela que leva o aluno à estante.'
+            hint: 'Livros em papel, no topo da página Ler. Entram também na escolha semanal do Início e no «Surpreende-me». Confirme a cota no catálogo antes de a escrever: é ela que leva o aluno à estante.'
             label: Livros
             widget: list
             label_singular: livro
@@ -715,7 +696,7 @@ collections:
               - { name: descricao, label: Descrição, widget: text, required: false, hint: 'Uma ou duas frases. O que lá está e para que serve.' }
               - { name: meta, label: Condições de acesso, widget: string, required: false, hint: 'Separe por · . O PRIMEIRO pedaço vira a etiqueta do cartão, porque é o que decide se a pessoa pode usar aquilo; o resto fica em letra pequena. Ex.: Acesso livre · Sem registo · ePub, Kindle, HTML' }
               - { name: url, label: Endereço, widget: string, required: true, hint: 'Confirme que abre antes de gravar. Um endereço morto é pior do que nenhum.' }
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/plataformas, public_folder: imagens/plataformas, hint: 'O logótipo da plataforma, mostrado inteiro sobre branco — já não é fundo do cartão, por isso pode ser largo ou quadrado. Exportar até 300 KB.' }
+              - { name: imagem, label: 'Imagem da página', widget: image, required: false, media_folder: /imagens/sites, public_folder: imagens/sites, hint: 'A imagem da página de destino, 640 por 400 píxeis, guardada na pasta imagens/sites: enche a moldura. Vazia, o cartão mostra o nome sobre uma cor. Só com autorização de quem publica o sítio.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
               - { name: ordem, label: Posição, widget: number, required: false, value_type: int }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho] }
@@ -725,7 +706,7 @@ collections:
         file: content/livrosDigitais.json
         fields:
           - name: livrosDigitais
-            hint: Obras completas de acesso livre e legal, para ler no ecrã.
+            hint: 'Obras completas de acesso livre e legal, para ler no ecrã. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.'
             label: Livros digitais
             widget: list
             label_singular: livro digital
@@ -753,7 +734,7 @@ collections:
         file: content/audiolivros.json
         fields:
           - name: audiolivros
-            hint: Histórias para ouvir, de fontes legais.
+            hint: 'Histórias para ouvir, de fontes legais. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.'
             label: Audiolivros
             widget: list
             label_singular: audiolivro
@@ -783,7 +764,7 @@ collections:
         file: content/podcasts.json
         fields:
           - name: podcasts
-            hint: Conversas sobre livros, autores e ideias.
+            hint: 'Conversas sobre livros, autores e ideias. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.'
             label: Podcasts
             widget: list
             label_singular: podcast
@@ -812,7 +793,7 @@ collections:
         file: content/leituraAcessivel.json
         fields:
           - name: leituraAcessivel
-            hint: Recursos e formatos para diferentes formas de aceder à leitura.
+            hint: 'Recursos e formatos para diferentes formas de aceder à leitura. A ficha só aparece no site quando é escolhida em «O que estamos a descobrir», e mostra a capa, o título e o autor. Os outros campos ficam guardados.'
             label: Leitura acessível
             widget: list
             label_singular: recurso
@@ -848,7 +829,7 @@ collections:
         file: content/noticias.json
         fields:
           - name: noticias
-            hint: O que JÁ aconteceu. O que vai acontecer vai para a Agenda.
+            hint: 'O que JÁ aconteceu. O que vai acontecer vai para a Agenda. Não há rascunho: ao guardar, a notícia sai logo. As três mais recentes aparecem no Início.'
             label: Notícias
             widget: list
             label_singular: notícia
@@ -865,9 +846,9 @@ collections:
                 # estavam em notícias publicadas e o painel não as conseguia mostrar.
                 options: [Leitura, Concurso, Formação, Exposição, Projeto, Visita, Aviso, Encontros, Biblioteca]
               - { name: resumo, label: Resumo, widget: text }
-              - { name: imagem, label: Fotografia, widget: image, required: false, media_folder: /imagens/noticias, public_folder: imagens/noticias, hint: 'Só com consentimento RGPD registado. Exportar até 300 KB.' }
+              - { name: imagem, label: Fotografia, widget: image, required: false, media_folder: /imagens/noticias, public_folder: imagens/noticias, hint: 'Opcional: sem fotografia, a notícia mostra só o texto. Só com consentimento RGPD registado. Exportar até 300 KB.' }
               - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
-              - { name: emoji, label: Emoji (se não houver fotografia), widget: string, required: false, default: '📖' }
+              - { name: emoji, label: 'Emoji (já não aparece no site)', widget: string, required: false, default: '📖' }
               - name: cor
                 label: Cor (se não houver fotografia)
                 widget: select
@@ -884,7 +865,7 @@ collections:
         file: content/agenda.json
         fields:
           - name: agenda
-            hint: O que VAI acontecer.
+            hint: 'O que VAI acontecer. Alimenta «As próximas datas», em Participar, com os prazos dos concursos e das iniciativas. Sai sozinho quando a data passa.'
             label: Eventos
             widget: list
             label_singular: evento
@@ -901,8 +882,6 @@ collections:
               - { name: local, label: Local e hora, widget: string, required: false, hint: 'Ex.: Biblioteca · 14h30' }
               - { name: url, label: Ligação (opcional), widget: string, required: false }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/agenda, public_folder: imagens/agenda, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: calendarioAno
         label: Calendário do ano letivo
@@ -931,8 +910,6 @@ collections:
                   - { name: dominio, label: Domínio do PAA, widget: select, options: [A, B, C, D] }
                   - { name: tema, label: Tema, widget: select, options: [leitura, arte, digital, cidadania, investigacao, escrita] }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atividades, public_folder: imagens/atividades, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: temasAtividades
         label: Temas do calendário
@@ -949,15 +926,13 @@ collections:
               - { name: nome, label: Nome, widget: string }
               - { name: icone, label: Ícone, widget: string, required: false }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/atividades, public_folder: imagens/atividades, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: exposicoes
         label: Exposições
         file: content/exposicoes.json
         fields:
           - name: exposicoes
-            hint: Norma editorial – 8 fotografias por exposição.
+            hint: 'O registo de cada exposição, que a pesquisa do site encontra. As fotografias que se veem na página estão em «Exposições · fotografias».'
             label: Exposições
             widget: list
             label_singular: exposição
@@ -975,7 +950,6 @@ collections:
                   - { name: ficheiro, label: Fotografia, widget: image, required: false, media_folder: /imagens/exposicoes, public_folder: imagens/exposicoes }
                   - { name: alt, label: Descrição da imagem, widget: string, required: false }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/exposicoes, public_folder: imagens/exposicoes, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
 
       - name: exposicaoFotos
         label: 'Exposições · fotografias'
@@ -1000,6 +974,7 @@ collections:
         icon: video
         fields:
           - name: galeriaAlunos
+            hint: 'A secção só aparece em Participar quando houver pelo menos um trabalho verdadeiro. Até lá fica escondida.'
             label: Faixas
             widget: list
             label_singular: Faixa
@@ -1075,10 +1050,8 @@ collections:
               - { name: quando, label: Quando, widget: string }
               - { name: quem, label: Para quem, widget: string }
               - { name: texto, label: Descrição, widget: text }
-              - { name: ate, label: Último dia, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false, hint: 'Depois deste dia o cartão sai do site sozinho.' }
+              - { name: ate, label: Último dia, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false, hint: 'Aparece em «As próximas datas» e, depois deste dia, o cartão sai do site sozinho.' }
               - { name: url, label: Ligação, widget: string, required: false }
-              - { name: imagem, label: Imagem, widget: image, required: false }
-              - { name: alt, label: Descrição da imagem, widget: string, required: false }
 
       - name: iniciativasNacionais
         label: Iniciativas de fora (Participar)
@@ -1101,15 +1074,14 @@ collections:
               - { name: descricao, label: Descrição, widget: text }
               - { name: publico, label: Para quem, widget: string, required: false, hint: 'Ex.: 3.º ciclo e secundário.' }
               - { name: prazo, label: Prazo ou data, widget: string, required: false, hint: 'Como se lê no cartão. Ex.: Até 24 de março.' }
-              - { name: ate, label: Último dia, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false, hint: 'Depois deste dia a iniciativa sai do site sozinha.' }
+              - { name: ate, label: Último dia, widget: datetime, required: false, format: 'YYYY-MM-DD', date_format: 'DD-MM-YYYY', time_format: false, hint: 'Aparece em «As próximas datas» e, depois deste dia, o cartão sai do site sozinho.' }
               - { name: estado, label: Estado, widget: select, required: false, default: publicado, options: [publicado, rascunho], hint: 'Em rascunho fica escrita mas não aparece no site.' }
               - { name: url, label: Ligação oficial, widget: string, required: false }
-              - { name: imagem, label: Imagem, widget: image, required: false, media_folder: /imagens/projetos, public_folder: imagens/projetos, hint: 'Opcional. Exportar até 300 KB.' }
               - name: icone
                 label: Ícone
                 widget: select
                 required: false
-                options: [livro, globo, escudo, cerebro, estrela, bandeira, maos, alvo, camara, microfone, pessoas]
+                options: [livro, ficheiro, globo, escudo, cerebro, estrela, bandeira, maos, alvo, camara, microfone, pessoas]
 
       - name: apresentacaoProjeto
         label: 'Palavras em Ação · apresentação'
@@ -1228,8 +1200,6 @@ collections:
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
 
-              - { name: imagem, label: Ilustração, widget: image, required: false, media_folder: /imagens/passos, public_folder: imagens/passos, hint: 'Opcional. Exportar até 300 KB.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
 
       - name: faq
         label: Perguntas frequentes
@@ -1245,8 +1215,6 @@ collections:
               - { name: pergunta, label: Pergunta, widget: string }
               - { name: resposta, label: Resposta, widget: text }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/faq, public_folder: imagens/faq, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: equipaBE
         label: Equipa da Biblioteca
@@ -1264,8 +1232,6 @@ collections:
               - { name: funcao, label: Função, widget: string }
               - { name: detalhe, label: 'Detalhe (abre na janela)', widget: text }
 
-              - { name: imagem, label: Fotografia, widget: image, required: false, media_folder: /imagens/equipa, public_folder: imagens/equipa, hint: 'Opcional. Exportar até 300 KB.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
 
       - name: documentos
         label: Documentos oficiais
@@ -1281,8 +1247,6 @@ collections:
               - { name: titulo, label: Título, widget: string }
               - { name: url, label: Ligação de partilha do OneDrive, widget: string, required: false, hint: 'Vazio = aparece como «brevemente disponível».' }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/documentos, public_folder: imagens/documentos, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
       - name: projetosEscola
         label: Projetos da escola
@@ -1344,19 +1308,19 @@ collections:
               - { name: lugares, label: Lugares, widget: string }
               - { name: codigoRBE, label: Código RBE, widget: string }
               - { name: atendimento, label: Atendimento (curto), widget: string, required: false }
-              - { name: atendimentoLongo, label: Atendimento (versão longa), widget: text, required: false }
+              - { name: atendimentoLongo, label: 'Atendimento, versão longa (guardado, não aparece no site)', widget: text, required: false }
               - { name: cotaExemplo, label: Cota de exemplo, widget: string, required: false, hint: 'Alimenta o infográfico «Da cota à estante», em Encontrar. Confirme-a no catálogo.' }
-              - { name: videoTutorial, label: Vídeo do tutorial (YouTube), widget: string, required: false }
               - name: equipa
-                label: Equipa
+                label: Equipa (guardado, não aparece no site)
+                hint: 'A equipa que se vê em Conhecer está em «6 · Conhecer», «Equipa da Biblioteca».'
                 widget: list
                 label_singular: pessoa
                 summary: '{{fields.nome}} — {{fields.funcao}}'
                 fields:
                   - { name: funcao, label: Função, widget: string }
                   - { name: nome, label: Nome, widget: string }
-              - { name: missao, label: Missão (texto completo), widget: text }
-              - { name: missaoCurta, label: Missão (versão curta), widget: text }
+              - { name: missao, label: 'Missão, texto completo (guardado, não aparece no site)', widget: text }
+              - { name: missaoCurta, label: 'Missão, versão curta (guardado, não aparece no site)', widget: text }
               - { name: instagram, label: Instagram, widget: string, required: false }
               - { name: facebook, label: Facebook, widget: string, required: false }
               - { name: youtube, label: Canal de YouTube, widget: string, required: false }
@@ -1411,8 +1375,6 @@ collections:
                   - { name: nome, label: Nome, widget: string }
                   - { name: url, label: Ligação, widget: string, required: false }
 
-              - { name: imagem, label: Logótipo da plataforma, widget: image, required: false, media_folder: /imagens/equipa, public_folder: imagens/equipa, hint: 'Exportar até 300 KB. O painel escreve o caminho sozinho.' }
-              - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false, hint: 'O que se vê na imagem, para quem não a vê.' }
 
   # ─────────────────────────────────────────────────────────────
   - name: sem_efeito

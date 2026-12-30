@@ -6,8 +6,6 @@
       "acao": "Pesquisar",
       "icone": "livro",
       "cor": "",
-      "imagem": "",
-      "alt": "",
       "url": "https://bibliotecas.cm-paredes.pt/Opac/Pages/Search/SimpleSearch.aspx"
     },
     {
@@ -16,8 +14,6 @@
       "acao": "Explorar",
       "icone": "monitor",
       "cor": "menta",
-      "imagem": "",
-      "alt": "",
       "url": "ler.html#digital=ler"
     },
     {
@@ -26,8 +22,6 @@
       "acao": "Abrir",
       "icone": "lupa",
       "cor": "dourado",
-      "imagem": "",
-      "alt": "",
       "url": "aprender.html"
     },
     {
@@ -36,8 +30,6 @@
       "acao": "Consultar",
       "icone": "relogio",
       "cor": "menta",
-      "imagem": "",
-      "alt": "",
       "url": "conhecer.html#horario"
     },
     {
@@ -46,8 +38,6 @@
       "acao": "Ver agenda",
       "icone": "calendario",
       "cor": "dourado",
-      "imagem": "",
-      "alt": "Ilustração com ícones de calendário e de atividades",
       "url": "participar.html#calendario"
     },
     {
@@ -56,8 +46,6 @@
       "acao": "Contactar",
       "icone": "correio",
       "cor": "",
-      "imagem": "",
-      "alt": "Ilustração com ícones de conversa e de mensagens",
       "url": "conhecer.html#contactos"
     }
   ]

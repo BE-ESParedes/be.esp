@@ -1,6 +1,6 @@
 # Manual do Site da Biblioteca Escolar
 
-**Escola Secundária de Paredes · versão de 26 de agosto de 2026**
+**Escola Secundária de Paredes · versão de 30 de dezembro de 2026**
 
 ---
 
@@ -201,13 +201,13 @@ em *GitHub → Settings → Developer settings → Tokens* e gere outra.
 ## 6. Conhecer o painel
 
 O painel **segue a estrutura do site**: uma secção por página, pela ordem do
-menu, mais duas no fim. São **53 formulários** ao todo, e cada um corresponde a
+menu, mais duas no fim. São **55 formulários** ao todo, e cada um corresponde a
 um ficheiro de conteúdo. Para mudar uma página, abre-se a secção com o nome
 dela — não é preciso saber em que género de conteúdo ela cai.
 
 | Secção | O que lá está | Formulários |
 |---|---|---|
-| **1 · Início** | A primeira página: topo, áreas, atalhos e destaques do dia | 6 |
+| **1 · Início** | A primeira página: topo, áreas, atalhos, livros da semana, desafio e opiniões | 8 |
 | **2 · Encontrar** | Estantes, catálogo, obras de cada ano, Paredes e o exemplo da cota | 4 |
 | **3 · Aprender** | Percursos, disciplinas, cidadania e área de docentes | 8 |
 | **4 · Ler** | O que se dá a ler e a ouvir, em papel e em ecrã | 8 |
@@ -219,7 +219,7 @@ dela — não é preciso saber em que género de conteúdo ela cai.
 ### Campos que se repetem por todo o painel
 
 Estes aparecem em dezenas de formulários e querem sempre dizer o mesmo. Ficam
-explicados uma vez, para não se repetirem 53 vezes.
+explicados uma vez, para não se repetirem 55 vezes.
 
 | Campo | O que é | O que escrever |
 |---|---|---|
@@ -234,9 +234,9 @@ explicados uma vez, para não se repetirem 53 vezes.
 | **Texto do botão** (`cta`) | O que o botão diz | Um verbo: «Abrir», «Ver», «Requisitar». |
 | **Destacar** | Marca este item para aparecer também noutro sítio | Caixa de sim/não. |
 
-### Onde estão os 53 formulários, campo a campo
+### Onde estão os 55 formulários, campo a campo
 
-Este manual explica as operações do dia a dia. A lista completa dos **52
+Este manual explica as operações do dia a dia. A lista completa dos **55
 formulários com todos os seus campos** está no anexo:
 
 **[Anexo · Referência do painel de edição](MANUAL-PAINEL.md)**
@@ -342,13 +342,19 @@ guardada e deixa de aparecer. É quase sempre melhor do que apagar.
 
 > **GESTÃO NORMAL**
 
+**Os quatro livros do Início mudam sozinhos todas as segundas-feiras.** O site
+tira-os dos três formulários abaixo, sem repetir até dar a volta à lista. O
+botão «Surpreende-me» usa os mesmos livros. Só entram os que têm **capa**. Para
+fixar os quatro primeiros dos *Livros da semana*, abra **4 · Ler** → **O que
+estamos a descobrir** e ponha *Livros da semana, no Início* em `manual`.
+
 Há **três sítios diferentes** com livros, e convém não os trocar:
 
 | Formulário | Onde aparece |
 |---|---|
-| **Livros da semana** (secção 1) | Na entrada, no bloco «destaques da semana», e em Encontrar |
-| **Livros em destaque** (secção 4) | Em Ler, nos marcadores grandes, e em Encontrar |
-| **Sugestões de leitura** (secção 4) | Em Ler |
+| **Livros da semana** (secção 1) | Em Encontrar e, à vez, na entrada |
+| **Livros em destaque** (secção 4) | Em Ler, em Encontrar e, à vez, na entrada |
+| **Sugestões de leitura** (secção 4) | Em Ler e, à vez, na entrada |
 
 Em qualquer deles:
 
@@ -359,17 +365,12 @@ Em qualquer deles:
    distingue uma sugestão de uma lista.
 4. **Publish**, esperar, confirmar.
 
-> **Onde é que a frase do porquê se lê.** Desde 31 de agosto de 2026 os cartões
-> dos **destaques da semana** mostram só a etiqueta do formato sobre a capa e,
-> por baixo, o para quem, o título e o autor. São seis cartões seguidos: com a
-> frase de cada um, a página passava a ser uma parede de texto por baixo das
-> capas, e eram as capas que se queriam ver. A frase continua a aparecer nos
-> **Livros em destaque** e nas **Sugestões de leitura**, na página Ler, onde há
-> um cartão de cada vez e espaço para a ler. Escreva-a na mesma: fica guardada,
-> e é o que distingue a Biblioteca de uma lista.
+> **Onde é que a frase do porquê se lê.** Nos **Livros em destaque** e nas
+> **Sugestões de leitura**, na página Ler, e no «Surpreende-me», no Início. O
+> cartão dos livros da semana mostra só o para quem, o título e o autor.
 
-> Um livro sem capa **não desaparece**: aparece com o título escrito na lombada,
-> à espera da capa. Pode publicar primeiro e pôr a capa depois.
+> Em Ler e em Encontrar, um livro sem capa **não desaparece**: aparece com o
+> título escrito na lombada. No Início só entra depois de ter capa.
 
 ### 7.6 Acrescentar uma fonte a «Aprender por disciplina»
 
@@ -378,14 +379,19 @@ Em qualquer deles:
 1. Painel → **3 · Aprender** → **Aprender por disciplina**.
 2. Escolher a disciplina na lista.
 3. Em **Recursos**, acrescentar o nome, a **Etiqueta** (Gramática, Mapas…),
-   **Para quem** é, uma frase em **Para que serve** e o endereço. O logótipo é
-   opcional: sem ele, o cartão mostra o endereço.
+   **Para quem** é, uma frase em **Para que serve** e o endereço. A **Imagem da
+   página** é opcional: 640 por 400 píxeis, em `imagens/sites/`. Sem ela, o
+   cartão mostra o nome do recurso sobre uma cor. Use só imagens autorizadas
+   por quem publica o sítio.
 4. **Publish**, esperar, confirmar em **Aprender**, no separador da disciplina.
 
 Regra da casa, desde 29 de dezembro de 2026: três a cinco recursos por
 disciplina, gratuitos sempre que possível, a abrir a página que interessa e não
 a página inicial. Uma disciplina em **rascunho** não aparece. É o caso do
 Francês, à espera das escolhas do grupo.
+
+> O mesmo campo existe em *Paredes e a região* (Encontrar), *Referenciais e
+> programas* (Aprender) e *Plataformas de leitura* (Ler).
 
 ### 7.7 Alterar o horário, os contactos ou os endereços dos formulários
 
@@ -424,9 +430,37 @@ Francês, à espera das escolhas do grupo.
 2. Acrescentar o trabalho, com título, o que é, e a imagem.
 3. **Publish**, esperar, confirmar em **Participar**.
 
+A secção está escondida enquanto não houver nenhum trabalho publicado. Aparece
+sozinha com o primeiro.
+
 > ⚠️ **Só o primeiro nome e a inicial do apelido.** Nunca o nome completo,
 > nunca a turma junto ao nome, nunca contactos. E a imagem do trabalho só entra
 > com autorização registada. Ver o capítulo 14.
+
+### 7.10 Preparar o desafio «Este livro existe?»
+
+> **GESTÃO NORMAL** · aparece no Início e muda sozinho à segunda-feira.
+
+1. Painel → **1 · Início** → **Este livro existe?**.
+2. Cada **ronda** dura uma semana e tem cinco livros, dois deles inventados. Nos
+   inventados, desligue **Este livro existe** e deixe o autor vazio.
+3. Quando as rondas acabam, o site volta à primeira. Para o desafio não se
+   repetir, acrescente rondas novas.
+
+> Pesquise cada título inventado antes de o publicar, para ter a certeza de que
+> não existe mesmo, e não o atribua a um autor real.
+
+### 7.11 Publicar opiniões de alunos sobre livros
+
+> **GESTÃO NORMAL**, com a mesma regra dos trabalhos de alunos.
+
+1. Painel → **1 · Início** → **Lido por colegas**.
+2. Acrescentar cada opinião: livro, duas frases, primeiro nome e inicial, ano.
+3. Pôr o **Estado** em `publicado`. Em rascunho, ou sem opiniões, a secção não
+   aparece.
+
+Se houver uma votação do período no Microsoft Forms, escreva a pergunta e o
+endereço nos dois campos próprios.
 
 ---
 
@@ -443,6 +477,7 @@ Todas as imagens vivem na pasta `imagens/`, organizada por assunto:
 |---|---|
 | `imagens/capas/` | Capas de livros |
 | `imagens/logos/` | Logótipos de sítios e instituições |
+| `imagens/sites/` | Imagens das páginas para onde os cartões levam |
 | `imagens/noticias/` | Fotografias das notícias |
 | `imagens/banners/` | As faixas grandes da entrada |
 | `imagens/biblioteca/` | O espaço e as seis frentes de trabalho |
@@ -473,6 +508,7 @@ que se vê, para os ecrãs de alta densidade não mostrarem a imagem desfocada.
 | Uma fotografia de **exposição** | 1090 px | **1400 px** |
 | Uma fotografia da **galeria** | 720 px | **1400 px** |
 | Uma **faixa** do «Em cartaz» | 619 px | **1400 px** |
+| A **imagem de uma página** externa | 320 px | **640 px** |
 | A fotografia de uma **notícia** | 367 px | **1200 px** |
 | Um **logótipo** de um sítio | 277 px | **900 px** |
 | Uma **capa** de livro | 277 px | **700 px** |
@@ -675,7 +711,9 @@ Devolve **«Tudo verificado. Sem falhas.»** ou a lista do que está partido.
 - **Rever o horário** em *Informação geral*, e as datas em *Interrupções letivas e
   feriados*: nesses dias o site diz que a Biblioteca está fechada.
 - **Rever a agenda**: acrescentar o que vem aí. O que já passou sai sozinho do site.
-- **Trocar os destaques**: os livros da semana e os livros em destaque.
+- **Acrescentar livros** aos livros da semana e aos livros em destaque. A escolha
+  do Início roda sozinha.
+- **Acrescentar rondas ao desafio** «Este livro existe?».
 - **Abrir as ligações externas**, em setembro e em fevereiro, nos formulários
   *Aprender por disciplina*, *Cidadania*, *Referenciais e programas* e
   *Plataformas de leitura*. Depois, atualizar a data em *Informação geral* →
@@ -945,6 +983,11 @@ terceira vez, na mesma página, «vejam isto» — e a chamada que as desenhava 
 com ele. O formulário ficou para trás e editava conteúdo invisível. O ficheiro
 `content/escolhas.json` **continua guardado**, com as três montras escritas, para
 o caso de um dia se querer o bloco de volta.
+
+**A 30/12/2026 saíram do painel os campos de imagem que nenhuma página mostrava**
+e que estavam vazios (Agenda, Documentos, Equipa, Estantes, Perguntas
+frequentes e outros). Os campos que têm texto escrito e não aparecem no site
+ficaram, com esse aviso no nome.
 
 A *Palavras em Ação · apresentação*, em *5 · Participar*, deixou de ser de
 diapositivos a 29/12/2026: são cartões de texto, com imagem opcional.
