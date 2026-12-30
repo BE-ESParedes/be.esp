@@ -19,8 +19,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Significados, sinónimos e conjugação de verbos.",
           "url": "https://dicionario.priberam.org/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/priberam.webp",
+          "alt": "Página de entrada: Dicionário Priberam"
         },
         {
           "titulo": "Projecto Adamastor",
@@ -28,8 +28,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Clássicos da literatura em português, em livro digital para descarregar.",
           "url": "https://projectoadamastor.org/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/projecto-adamastor.webp",
+          "alt": "Página de entrada: Projecto Adamastor"
         },
         {
           "titulo": "RTP Ensina",
@@ -46,8 +46,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Os livros das Aprendizagens Essenciais que temos na estante, com a cota.",
           "url": "encontrar.html#obras",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/obras-do-teu-ano.webp",
+          "alt": "Página «Obras do teu ano», no sítio da Biblioteca"
         }
       ],
       "ordem": 1,
@@ -98,8 +98,8 @@
           "nivel": "Secundário",
           "descricao": "Audiolivros em domínio público, lidos por voluntários. A maior parte é em inglês.",
           "url": "https://librivox.org/",
-          "imagem": "imagens/logos/logotipo-librivox.png",
-          "alt": "Logótipo de LibriVox"
+          "imagem": "imagens/sites/librivox.webp",
+          "alt": "Página de entrada: LibriVox"
         },
         {
           "titulo": "Project Gutenberg",
@@ -107,8 +107,8 @@
           "nivel": "Secundário",
           "descricao": "Clássicos da literatura inglesa e americana no texto original.",
           "url": "https://www.gutenberg.org/",
-          "imagem": "imagens/logos/projeto-gutenberg.jpg",
-          "alt": "Logótipo de Project Gutenberg"
+          "imagem": "imagens/sites/project-gutenberg.webp",
+          "alt": "Página de entrada: Project Gutenberg"
         }
       ],
       "ordem": 3,
@@ -131,8 +131,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Leituras do Centro Virtual Cervantes para quem aprende espanhol, com exercícios. Em espanhol.",
           "url": "https://cvc.cervantes.es/aula/lecturas/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/cervantes-lecturas.webp",
+          "alt": "Página de entrada: Lecturas paso a paso"
         },
         {
           "titulo": "Centro Virtual Cervantes",
@@ -140,8 +140,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Materiais do Instituto Cervantes para aprender e ensinar espanhol. Em espanhol.",
           "url": "https://cvc.cervantes.es/ensenanza/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/centro-virtual-cervantes.webp",
+          "alt": "Página de entrada: Centro Virtual Cervantes"
         }
       ],
       "ordem": 5,
@@ -184,8 +184,8 @@
           "nivel": "Secundário",
           "descricao": "Páginas portuguesas da internet guardadas desde os anos 90, para estudar o passado recente.",
           "url": "https://arquivo.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/arquivo-pt.webp",
+          "alt": "Página de entrada: Arquivo.pt"
         },
         {
           "titulo": "RAIZ",
@@ -193,8 +193,8 @@
           "nivel": "Secundário",
           "descricao": "As coleções dos museus e monumentos nacionais, com fotografia e ficha de cada peça.",
           "url": "https://raiz.museusemonumentos.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/raiz.webp",
+          "alt": "Página de entrada: RAIZ"
         }
       ],
       "ordem": 6,
@@ -219,8 +219,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "As coleções do museu, da Antiguidade à arte moderna portuguesa.",
           "url": "https://gulbenkian.pt/museu/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/museu-gulbenkian.webp",
+          "alt": "Página de entrada: Museu Calouste Gulbenkian"
         },
         {
           "titulo": "Google Arts & Culture",
@@ -254,8 +254,8 @@
           "nivel": "Secundário",
           "descricao": "Artigos e textos de introdução à filosofia, em português.",
           "url": "https://criticanarede.com/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/critica-na-rede.webp",
+          "alt": "Página de entrada: Crítica na Rede"
         },
         {
           "titulo": "Ensaio filosófico no ensino secundário",
@@ -263,8 +263,8 @@
           "nivel": "Secundário",
           "descricao": "O regulamento e o modelo do concurso, que servem também de guia para escrever um ensaio.",
           "url": "https://www.rbe.mec.pt/np4/EnsaioFilosofico.html",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/ensaio-filosofico.webp",
+          "alt": "Página de entrada: Ensaio filosófico no ensino secundário"
         }
       ],
       "ordem": 8,
@@ -280,8 +280,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Informação em português sobre saúde psicológica e bem-estar.",
           "url": "https://eusinto.me/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/eu-sinto-me.webp",
+          "alt": "Página de entrada: eu sinto.me"
         }
       ],
       "ordem": 9,
@@ -306,8 +306,8 @@
           "nivel": "Secundário",
           "descricao": "A informação geográfica oficial de Portugal, reunida num só sítio.",
           "url": "https://snig.dgterritorio.gov.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/snig.webp",
+          "alt": "Página de entrada: SNIG"
         },
         {
           "titulo": "IPMA",
@@ -315,8 +315,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Previsão do tempo, clima e atividade sísmica.",
           "url": "https://www.ipma.pt/pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/ipma.webp",
+          "alt": "Página de entrada: IPMA"
         },
         {
           "titulo": "Parque das Serras do Porto",
@@ -324,8 +324,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "A paisagem protegida que inclui terras de Paredes: geologia, percursos e a mineração romana de ouro.",
           "url": "https://serrasdoporto.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/serras-do-porto.webp",
+          "alt": "Página de entrada: Parque das Serras do Porto"
         }
       ],
       "ordem": 10,
@@ -341,8 +341,8 @@
           "nivel": "Secundário",
           "descricao": "As estatísticas do Banco de Portugal, com gráficos que se podem descarregar.",
           "url": "https://bpstat.bportugal.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/bpstat.webp",
+          "alt": "Página de entrada: BPstat"
         },
         {
           "titulo": "PORDATA",
@@ -359,8 +359,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Educação para o consumo: sessões mensais em linha, com o professor.",
           "url": "https://www.rbe.mec.pt/np4/DECOJovem.html",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/decojovem.webp",
+          "alt": "Página de entrada: DECOJovem"
         }
       ],
       "ordem": 11,
@@ -403,8 +403,8 @@
           "nivel": "Docentes",
           "descricao": "Materiais para o ensino das ciências, em português.",
           "url": "https://www.casadasciencias.org/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/casa-das-ciencias.webp",
+          "alt": "Página de entrada: Casa das Ciências"
         },
         {
           "titulo": "ESERO Portugal",
@@ -412,8 +412,8 @@
           "nivel": "Docentes",
           "descricao": "O espaço como contexto para ensinar ciências e tecnologia.",
           "url": "https://www.esero.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/esero.webp",
+          "alt": "Página de entrada: ESERO Portugal"
         }
       ],
       "ordem": 12,
@@ -447,8 +447,8 @@
           "nivel": "7.º ao 12.º ano",
           "descricao": "Matemática interativa, feita em Portugal.",
           "url": "https://www.atractor.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/atractor.webp",
+          "alt": "Página de entrada: Atractor"
         }
       ],
       "ordem": 13,
@@ -482,8 +482,8 @@
           "nivel": "Ensino profissional",
           "descricao": "O perfil da tua qualificação e as unidades de formação que a compõem.",
           "url": "https://catalogo.snq.gov.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/catalogo-nacional-qualificacoes.webp",
+          "alt": "Página de entrada: Catálogo Nacional de Qualificações"
         }
       ],
       "ordem": 14,
@@ -543,8 +543,8 @@
           "nivel": "12.º ano",
           "descricao": "Informação oficial sobre o acesso ao ensino superior.",
           "url": "https://iesuperior.pt/",
-          "imagem": "",
-          "alt": ""
+          "imagem": "imagens/sites/ensino-superior.webp",
+          "alt": "Página de entrada: Instituto para o Ensino Superior"
         }
       ],
       "ordem": 16,
